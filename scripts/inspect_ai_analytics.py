@@ -1,5 +1,11 @@
 with open('ai-analytics.html', 'r', encoding='utf-8') as f:
     text = f.read()
 
-idx = text.find('id="kpi-container"')
-print(text[idx+3000:idx+4500])
+import re
+fetches = re.findall(r'fetch\(["\'`]([^"\'`]+)["\'`]', text)
+print("ai-analytics.html fetches:", fetches)
+
+imgs = re.findall(r'<img[^>]+>', text)
+print(f"ai-analytics.html total img tags: {len(imgs)}")
+for i in imgs:
+    print(" ", i[:100])

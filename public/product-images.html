@@ -1121,10 +1121,10 @@ function isBlacklistedProduct(p) {
             <div class="w-full h-32 md:h-36 bg-white rounded-xl border border-gray-100 p-2 flex items-center justify-center overflow-hidden mb-2 relative">
               <img
                 id="thumb-${p.id}"
-                src="${p.image_url || 'https://images.openfoodfacts.org/images/products/890/103/089/5436/front_en.3.400.jpg'}"
+                src="${p.image_url || '/images/deals/pulses.jpg'}"
                 alt="${p.title}"
                 loading="lazy"
-                onerror="this.src='https://images.openfoodfacts.org/images/products/890/103/089/5436/front_en.3.400.jpg'"
+                onerror="this.onerror=null; this.src='/images/deals/pulses.jpg';"
                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition"
               >
             </div>

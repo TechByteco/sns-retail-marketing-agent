@@ -20,14 +20,14 @@
   <meta property="og:site_name" content="SNS Marketing">
   <meta property="og:title" content="SNS Marketing &amp; Rani Hyper Market — Store Admin Dashboard">
   <meta property="og:description" content="Official SNS Marketing administration portal for Rani Hyper Market store managers, POS counter billing, and inventory control.">
-  <meta property="og:image" content="https://5.imimg.com/data5/SELLER/Default/2021/6/YQ/ZB/VC/52481281/ponni-boiled-rice-500x500.jpg">
+  <meta property="og:image" content="/images/hero/hero-basket.jpg">
 
   <!-- Twitter Card -->
   <meta property="twitter:card" content="summary_large_image">
   <meta property="twitter:url" content="https://rani-hyper-market.vercel.app/admin">
   <meta property="twitter:title" content="SNS Marketing &amp; Rani Hyper Market — Admin Dashboard">
   <meta property="twitter:description" content="SNS Marketing retail management and POS counter billing platform for Rani Hyper Market.">
-  <meta property="twitter:image" content="https://5.imimg.com/data5/SELLER/Default/2021/6/YQ/ZB/VC/52481281/ponni-boiled-rice-500x500.jpg">
+  <meta property="twitter:image" content="/images/hero/hero-basket.jpg">
 
   <!-- Schema.org WebApplication Markup -->
   <script type="application/ld+json">
@@ -3620,7 +3620,7 @@ let allProducts = [];
         address: '93, Sundara pandian street, Anwar complex, Near Kottai Karuppasamy Kovil, Bodinayakanur',
         hours: 'Mon - Sun: 7:00 AM - 10:00 PM',
         aboutUs: 'Welcome to RANI HYPER MARKET! Located at Anwar Complex, Sundara Pandian Street, Bodinayakanur. We provide top quality grocery, provisions, dairy, and household essentials with free delivery.',
-        heroImg: 'https://5.imimg.com/data5/SELLER/Default/2021/6/YQ/ZB/VC/52481281/ponni-boiled-rice-500x500.jpg'
+        heroImg: '/images/hero/hero-basket.jpg'
       };
 
       const finalData = Object.assign({}, defaultData, d);
@@ -5022,8 +5022,8 @@ let allProducts = [];
       const t = (title || '').toLowerCase();
 
       // Oral Care
-      if (t.includes('brush') || t.includes('toothbrush')) return 'https://5.imimg.com/data5/SELLER/Default/2023/8/337181517/XG/TU/XW/5251707/colgate-strong-teeth-toothpaste-800g-500x500.jpg';
-      if (t.includes('sensodyne') || t.includes('colgate') || t.includes('paste') || t.includes('pepsodent') || t.includes('close up') || t.includes('oral') || t.includes('dant kanti')) return 'https://5.imimg.com/data5/SELLER/Default/2023/8/337181517/XG/TU/XW/5251707/colgate-strong-teeth-toothpaste-800g-500x500.jpg';
+      if (t.includes('brush') || t.includes('toothbrush')) return '/images/brands/colgate.webp';
+      if (t.includes('sensodyne') || t.includes('colgate') || t.includes('paste') || t.includes('pepsodent') || t.includes('close up') || t.includes('oral') || t.includes('dant kanti')) return '/images/brands/colgate.webp';
 
       // Health & Relief
       if (t.includes('iodex') || t.includes('vicks') || t.includes('balm') || t.includes('amrutanjan') || t.includes('amurutanjan') || t.includes('pain') || t.includes('ointment') || t.includes('moov') || t.includes('volini')) return 'https://images.openfoodfacts.org/images/products/000/008/900/0014/front_en.3.400.jpg';
@@ -5037,17 +5037,17 @@ let allProducts = [];
       if (t.includes('milk') || t.includes('curd') || t.includes('dairy') || t.includes('arokya') || t.includes('amul') || t.includes('cavin') || t.includes('yogurt')) return 'https://images.openfoodfacts.org/images/products/890/126/201/0024/front_en.16.400.jpg';
 
       // Tea & Coffee
-      if (/\b(coffee|bru|nescafe|sunrise|filter coffee)\b/.test(t)) return 'https://5.imimg.com/data5/SELLER/Default/2023/1/VR/WP/QG/192043398/teadust1-500x500.jpg';
-      if (/\b(tea|chai|dustea|chakra gold|avt|taj mahal|red label|3 roses)\b/.test(t) || t.includes('dust tea') || t.includes('tea bag')) return 'https://5.imimg.com/data5/SELLER/Default/2023/1/VR/WP/QG/192043398/teadust1-500x500.jpg';
+      if (/\b(coffee|bru|nescafe|sunrise|filter coffee)\b/.test(t)) return '/images/brands/bru.webp';
+      if (/\b(tea|chai|dustea|chakra gold|avt|taj mahal|red label|3 roses)\b/.test(t) || t.includes('dust tea') || t.includes('tea bag')) return '/images/brands/bru.webp';
 
       // Beverages & Drinks
-      if (t.includes('juice') || t.includes('maaza') || t.includes('frooti') || t.includes('slice') || t.includes('mango') || t.includes('orange') || t.includes('lemon') || t.includes('squash')) return 'https://5.imimg.com/data5/SELLER/Default/2023/9/344161864/TQ/EU/TY/38768188/product-jpeg-500x500.png';
-      if (t.includes('coke') || t.includes('pepsi') || t.includes('soda') || t.includes('7up') || t.includes('bovonto') || t.includes('mirinda') || t.includes('fanta') || t.includes('sprite') || t.includes('drink') || t.includes('beverage')) return 'https://5.imimg.com/data5/SELLER/Default/2023/9/344161864/TQ/EU/TY/38768188/product-jpeg-500x500.png';
+      if (t.includes('juice') || t.includes('maaza') || t.includes('frooti') || t.includes('slice') || t.includes('mango') || t.includes('orange') || t.includes('lemon') || t.includes('squash')) return '/images/deals/pulses.jpg';
+      if (t.includes('coke') || t.includes('pepsi') || t.includes('soda') || t.includes('7up') || t.includes('bovonto') || t.includes('mirinda') || t.includes('fanta') || t.includes('sprite') || t.includes('drink') || t.includes('beverage')) return '/images/deals/pulses.jpg';
 
       // Rice, Pulses & Grains
-      if (t.includes('rice') || t.includes('ponni') || t.includes('basmati') || t.includes('arisi') || t.includes('seeraga')) return 'https://5.imimg.com/data5/SELLER/Default/2021/6/YQ/ZB/VC/52481281/ponni-boiled-rice-500x500.jpg';
-      if (t.includes('paruppu') || t.includes('parupu') || t.includes('dhall') || t.includes('dhal') || t.includes('uluthu') || t.includes('ulundhu') || t.includes('thuvaram') || t.includes('moong') || t.includes('toor') || t.includes('urad') || t.includes('payaru') || t.includes('gram') || t.includes('lentil')) return 'https://5.imimg.com/data5/SELLER/Default/2023/11/363842183/LM/TL/WW/175405/bopp-toor-dal-bag-500x500.jpg';
-      if (t.includes('sundal') || t.includes('channa') || t.includes('chana') || t.includes('pattani') || t.includes('kadalai') || t.includes('peas') || t.includes('chickpea')) return 'https://5.imimg.com/data5/SELLER/Default/2023/11/363842183/LM/TL/WW/175405/bopp-toor-dal-bag-500x500.jpg';
+      if (t.includes('rice') || t.includes('ponni') || t.includes('basmati') || t.includes('arisi') || t.includes('seeraga')) return '/images/hero/hero-basket.jpg';
+      if (t.includes('paruppu') || t.includes('parupu') || t.includes('dhall') || t.includes('dhal') || t.includes('uluthu') || t.includes('ulundhu') || t.includes('thuvaram') || t.includes('moong') || t.includes('toor') || t.includes('urad') || t.includes('payaru') || t.includes('gram') || t.includes('lentil')) return '/images/deals/pulses.jpg';
+      if (t.includes('sundal') || t.includes('channa') || t.includes('chana') || t.includes('pattani') || t.includes('kadalai') || t.includes('peas') || t.includes('chickpea')) return '/images/deals/pulses.jpg';
 
       // Flours & Vermicelli
       if (t.includes('semia') || t.includes('semiya') || t.includes('vermicelli') || t.includes('noodle') || t.includes('maggi') || t.includes('pasta') || t.includes('macaroni') || t.includes('chowmein')) return 'https://images.openfoodfacts.org/images/products/890/604/215/0029/front_en.3.400.jpg';
@@ -5062,15 +5062,15 @@ let allProducts = [];
       if (t.includes('salt') || t.includes('sugar') || t.includes('jaggery') || t.includes('vellam') || t.includes('panagkarkandu') || t.includes('kalkandu') || t.includes('sakkarai')) return 'https://upload.wikimedia.org/wikipedia/commons/4/4f/Open_and_close_Jaggery.jpg';
       if (t.includes('honey') || t.includes('thean') || t.includes('jam') || t.includes('kissan')) return 'https://images.openfoodfacts.org/images/products/890/120/702/5372/front_en.3.400.jpg';
       if (t.includes('pickle') || t.includes('urugai') || t.includes('achar') || t.includes('thokku')) return 'https://images.openfoodfacts.org/images/products/890/602/112/0418/front_en.5.400.jpg';
-      if (t.includes('appalam') || t.includes('papad') || t.includes('vadam')) return 'https://5.imimg.com/data5/SELLER/Default/2021/6/YQ/ZB/VC/52481281/ponni-boiled-rice-500x500.jpg';
+      if (t.includes('appalam') || t.includes('papad') || t.includes('vadam')) return '/images/hero/hero-basket.jpg';
 
       // Oils
       if (t.includes('coconut oil') || (t.includes('coconut') && !t.includes('biscuit'))) return 'https://images.openfoodfacts.org/images/products/890/108/800/1014/front_en.11.400.jpg';
       if (t.includes('oil') || t.includes('deepam') || t.includes('gingelly') || t.includes('sunflower') || t.includes('vanaspati') || t.includes('dalda') || t.includes('groundnut') || t.includes('sesame') || t.includes('mustard oil')) return 'https://images.openfoodfacts.org/images/products/890/400/180/0237/front_en.3.400.jpg';
 
       // Personal Care & Soaps
-      if (t.includes('shampoo') || t.includes('karthicka') || t.includes('meera') || t.includes('clinic') || t.includes('head & shoulders') || t.includes('sunsilk') || t.includes('dove shampoo') || t.includes('pantene') || t.includes('conditioner')) return 'https://5.imimg.com/data5/SELLER/Default/2022/9/TU/VG/WT/63187278/clinic-plus-shampoo-500x500.png';
-      if (t.includes('soap') || t.includes('bath') || t.includes('hamam') || t.includes('lifebuoy') || t.includes('medimix') || t.includes('lux') || t.includes('cinthol') || t.includes('sandal') || t.includes('pears') || t.includes('mysore sandal') || t.includes('dettol soap')) return 'https://5.imimg.com/data5/SELLER/Default/2024/5/417140327/QR/DA/QI/128348662/61pcvibnvgl-250x250.jpg';
+      if (t.includes('shampoo') || t.includes('karthicka') || t.includes('meera') || t.includes('clinic') || t.includes('head & shoulders') || t.includes('sunsilk') || t.includes('dove shampoo') || t.includes('pantene') || t.includes('conditioner')) return '/images/deals/pulses.jpg';
+      if (t.includes('soap') || t.includes('bath') || t.includes('hamam') || t.includes('lifebuoy') || t.includes('medimix') || t.includes('lux') || t.includes('cinthol') || t.includes('sandal') || t.includes('pears') || t.includes('mysore sandal') || t.includes('dettol soap')) return '/images/brands/surfexcel.jpg';
       if (t.includes('hair') || t.includes('thailam') || t.includes('amla') || t.includes('vatika') || t.includes('parachute') || t.includes('bajaj almond')) return 'https://images.openfoodfacts.org/images/products/890/108/800/1014/front_en.11.400.jpg';
       if (t.includes('cream') || t.includes('glow') || t.includes('fair') || t.includes('lotion') || t.includes('vaseline') || t.includes('talc') || t.includes('ponds') || t.includes('facewash') || t.includes('face wash') || t.includes('garnier') || t.includes('rose water') || t.includes('nivea') || t.includes('moisturizer')) return 'https://images.openfoodfacts.org/images/products/000/008/900/0014/front_en.3.400.jpg';
       if (t.includes('spray') || t.includes('fogg') || t.includes('deo') || t.includes('deodorant') || t.includes('perfume') || t.includes('scent') || t.includes('axe') || t.includes('wild stone')) return 'https://images.openfoodfacts.org/images/products/000/008/900/0014/front_en.3.400.jpg';
@@ -5087,11 +5087,11 @@ let allProducts = [];
       if (t.includes('detergent') || t.includes('surf') || t.includes('ariel') || t.includes('rin') || t.includes('tide') || t.includes('washing') || t.includes('wheel') || t.includes('ala') || t.includes('comfort') || t.includes('revive') || t.includes('ujala') || t.includes('fabric')) return 'https://images.openfoodfacts.org/images/products/890/910/600/7123/front_en.3.400.jpg';
       if (t.includes('dishwash') || t.includes('vim') || t.includes('pril') || t.includes('exo') || t.includes('scrub') || t.includes('utensil') || t.includes('scouring')) return 'https://images.openfoodfacts.org/images/products/890/910/600/7123/front_en.3.400.jpg';
       if (t.includes('cleaner') || t.includes('harpic') || t.includes('lizol') || t.includes('colin') || t.includes('phenyl') || t.includes('bleach') || t.includes('floor') || t.includes('toilet') || t.includes('glass cleaner')) return 'https://images.openfoodfacts.org/images/products/890/910/600/7123/front_en.3.400.jpg';
-      if (t.includes('hit') || t.includes('all out') || t.includes('good knight') || t.includes('mortein') || t.includes('mosquito') || t.includes('coil') || t.includes('cockroach') || t.includes('chalk')) return 'https://5.imimg.com/data5/SELLER/Default/2023/9/347492193/YV/RF/OC/58276089/714vzdjkr6l-sl1500-500x500.jpg';
-      if (t.includes('agarbatti') || t.includes('agarbathi') || t.includes('sambrani') || t.includes('camphor') || t.includes('pooja') || t.includes('dhoop') || t.includes('mangaldeep') || t.includes('cycle') || t.includes('karpooram')) return 'https://5.imimg.com/data5/SELLER/Default/2023/9/347492193/YV/RF/OC/58276089/714vzdjkr6l-sl1500-500x500.jpg';
+      if (t.includes('hit') || t.includes('all out') || t.includes('good knight') || t.includes('mortein') || t.includes('mosquito') || t.includes('coil') || t.includes('cockroach') || t.includes('chalk')) return '/images/brands/goodknight.webp';
+      if (t.includes('agarbatti') || t.includes('agarbathi') || t.includes('sambrani') || t.includes('camphor') || t.includes('pooja') || t.includes('dhoop') || t.includes('mangaldeep') || t.includes('cycle') || t.includes('karpooram')) return '/images/brands/goodknight.webp';
 
       // Default Retail Stand-up Clear Grocery Pouch
-      return 'https://5.imimg.com/data5/SELLER/Default/2023/11/363842183/LM/TL/WW/175405/bopp-toor-dal-bag-500x500.jpg';
+      return '/images/deals/pulses.jpg';
     }
 
     function renderInventoryList(items) {
@@ -5139,7 +5139,7 @@ let allProducts = [];
         return `
           <div class="glass p-3 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/90 transition shadow-sm">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${finalImg}" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shadow-sm flex-shrink-0">
+              <img src="${finalImg}" onerror="this.onerror=null; this.src='/images/deals/pulses.jpg';" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shadow-sm flex-shrink-0">
               <div class="truncate min-w-0">
                 <h4 class="font-extrabold text-gray-900 text-xs flex items-center gap-1.5 truncate">
                   <span class="truncate">${p.title}</span>
@@ -6373,7 +6373,7 @@ let allProducts = [];
         return `
           <div class="glass p-2.5 rounded-xl border border-gray-200/80 flex items-center justify-between gap-2 hover:border-emerald-300 hover:bg-white transition shadow-2xs">
             <div class="flex items-center gap-2 min-w-0">
-              <img src="${img}" class="w-10 h-10 rounded-lg object-cover border border-gray-100 flex-shrink-0">
+              <img src="${img}" onerror="this.onerror=null; this.src='/images/deals/pulses.jpg';" class="w-10 h-10 rounded-lg object-cover border border-gray-100 flex-shrink-0">
               <div class="truncate">
                 <h5 class="font-bold text-gray-900 text-xs truncate" title="${p.title}">${p.title}</h5>
                 <div class="flex items-center gap-1.5 text-[10px]">

@@ -146,6 +146,46 @@
     }
   ]
   </script>
+
+  <script>
+    function getBrandSvgFallback(brandName) {
+      const colors = {
+        'Aashirvaad': ['#f59e0b', '#d97706'],
+        'Aachi': ['#ef4444', '#dc2626'],
+        'Amul': ['#3b82f6', '#1d4ed8'],
+        'Surf Excel': ['#06b6d4', '#0284c7'],
+        'Colgate': ['#f43f5e', '#e11d48'],
+        'Bru': ['#a16207', '#78350f'],
+        'Fortune': ['#eab308', '#ca8a04'],
+        'Maggi': ['#facc15', '#eab308'],
+        'Parle': ['#f97316', '#c2410c'],
+        'Parachute': ['#14b8a6', '#0f766e'],
+        'Vim': ['#22c55e', '#15803d'],
+        'Good Knight': ['#6366f1', '#4338ca'],
+        'Brooke Bond': ['#b91c1c', '#7f1d1d'],
+        'GRB': ['#f59e0b', '#b45309']
+      };
+      const pair = colors[brandName] || ['#10b981', '#047857'];
+      const c1 = pair[0], c2 = pair[1];
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="120" height="80" viewBox="0 0 120 80"><defs><linearGradient id="g_${brandName.replace(/\s+/g, '')}" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="${c1}"/><stop offset="100%" stop-color="${c2}"/></linearGradient></defs><rect width="120" height="80" rx="16" fill="url(#g_${brandName.replace(/\s+/g, '')})"/><text x="60" y="46" font-family="-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif" font-size="13" font-weight="900" fill="#ffffff" text-anchor="middle">${brandName}</text></svg>`;
+      return 'data:image/svg+xml;utf8,' + encodeURIComponent(svg);
+    }
+
+    function handleBrandImgError(img, brandName, fallbackUrl) {
+      if (!img) return;
+      img.onerror = null;
+      if (fallbackUrl && img.src !== fallbackUrl) {
+        img.src = fallbackUrl;
+        img.onerror = function() {
+          img.onerror = null;
+          img.src = getBrandSvgFallback(brandName);
+        };
+      } else {
+        img.src = getBrandSvgFallback(brandName);
+      }
+    }
+  </script>
+
 </head>
 <body class="bg-[#F7F1E6] text-[#1D2921] antialiased selection:bg-[#214A38] selection:text-white font-tamil">
 
@@ -626,7 +666,7 @@
         
         <a href="/store?search=aashirvaad" class="brand-grid-item" title="Aashirvaad">
           <div class="brand-logo-box">
-            <img src="/images/brands/e16b4eb3-b6d3-4858-bfe6-dd6b5599e4a7-Aashirvaad.jpg" alt="Aashirvaad" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/e16b4eb3-b6d3-4858-bfe6-dd6b5599e4a7-Aashirvaad.jpg';">
+            <img src="/images/brands/aashirvaad.jpg" alt="Aashirvaad" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Aashirvaad', 'https://nationalhypermart.com/wp-content/uploads/2026/02/e16b4eb3-b6d3-4858-bfe6-dd6b5599e4a7-Aashirvaad.jpg');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Aashirvaad</span>
           <span class="text-[10px] text-[#536259]">Atta &amp; Flours</span>
@@ -634,7 +674,7 @@
 
         <a href="/store?search=aachi" class="brand-grid-item" title="Aachi">
           <div class="brand-logo-box">
-            <img src="/images/brands/7c344540-6bc2-4226-91a6-18a3d9c799da-blob.webp" alt="Aachi" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/7c344540-6bc2-4226-91a6-18a3d9c799da-blob.webp';">
+            <img src="/images/brands/aachi.webp" alt="Aachi" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Aachi', 'https://nationalhypermart.com/wp-content/uploads/2026/02/7c344540-6bc2-4226-91a6-18a3d9c799da-blob.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Aachi</span>
           <span class="text-[10px] text-[#536259]">Spices &amp; Masala</span>
@@ -642,7 +682,7 @@
 
         <a href="/store?search=amul" class="brand-grid-item" title="Amul">
           <div class="brand-logo-box">
-            <img src="/images/brands/6bcfd86b-3830-4bfc-8619-986ee84581fc-blob.webp" alt="Amul" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/6bcfd86b-3830-4bfc-8619-986ee84581fc-blob.webp';">
+            <img src="/images/brands/amul.webp" alt="Amul" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Amul', 'https://nationalhypermart.com/wp-content/uploads/2026/02/6bcfd86b-3830-4bfc-8619-986ee84581fc-blob.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Amul</span>
           <span class="text-[10px] text-[#536259]">Dairy Provisions</span>
@@ -650,7 +690,7 @@
 
         <a href="/store?search=surf%20excel" class="brand-grid-item" title="Surf Excel">
           <div class="brand-logo-box">
-            <img src="/images/brands/5b6fb9e9-f62f-4909-a58f-567d9fe586f5-Surfexcel.jpg" alt="Surf Excel" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/5b6fb9e9-f62f-4909-a58f-567d9fe586f5-Surfexcel.jpg';">
+            <img src="/images/brands/surfexcel.jpg" alt="Surf Excel" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Surf Excel', 'https://nationalhypermart.com/wp-content/uploads/2026/02/5b6fb9e9-f62f-4909-a58f-567d9fe586f5-Surfexcel.jpg');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Surf Excel</span>
           <span class="text-[10px] text-[#536259]">Detergents</span>
@@ -658,7 +698,7 @@
 
         <a href="/store?search=colgate" class="brand-grid-item" title="Colgate">
           <div class="brand-logo-box">
-            <img src="/images/brands/f52e9dee-0865-4847-8beb-853d7b6f8aac-Colgate.webp" alt="Colgate" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/f52e9dee-0865-4847-8beb-853d7b6f8aac-Colgate.webp';">
+            <img src="/images/brands/colgate.webp" alt="Colgate" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Colgate', 'https://nationalhypermart.com/wp-content/uploads/2026/02/f52e9dee-0865-4847-8beb-853d7b6f8aac-Colgate.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Colgate</span>
           <span class="text-[10px] text-[#536259]">Oral Care</span>
@@ -666,7 +706,7 @@
 
         <a href="/store?search=bru" class="brand-grid-item" title="Bru">
           <div class="brand-logo-box">
-            <img src="/images/brands/494d3b17-b09f-448b-b491-b0ee6e64407a-Bru.webp" alt="Bru" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/494d3b17-b09f-448b-b491-b0ee6e64407a-Bru.webp';">
+            <img src="/images/brands/bru.webp" alt="Bru" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Bru', 'https://nationalhypermart.com/wp-content/uploads/2026/02/494d3b17-b09f-448b-b491-b0ee6e64407a-Bru.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Bru</span>
           <span class="text-[10px] text-[#536259]">Filter Coffee</span>
@@ -674,7 +714,7 @@
 
         <a href="/store?search=fortune" class="brand-grid-item" title="Fortune">
           <div class="brand-logo-box">
-            <img src="/images/brands/37cb9c9b-7724-4cbc-adbc-51ee91ba017e-blob-4.webp" alt="Fortune" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/37cb9c9b-7724-4cbc-adbc-51ee91ba017e-blob-4.webp';">
+            <img src="/images/brands/fortune.webp" alt="Fortune" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Fortune', 'https://nationalhypermart.com/wp-content/uploads/2026/02/37cb9c9b-7724-4cbc-adbc-51ee91ba017e-blob-4.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Fortune</span>
           <span class="text-[10px] text-[#536259]">Edible Oils</span>
@@ -682,7 +722,7 @@
 
         <a href="/store?search=maggi" class="brand-grid-item" title="Maggi">
           <div class="brand-logo-box">
-            <img src="/images/brands/b89abe51-5964-44ee-a576-40d16275ceaa-Maggie.jpg" alt="Maggi" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/b89abe51-5964-44ee-a576-40d16275ceaa-Maggie.jpg';">
+            <img src="/images/brands/maggi.jpg" alt="Maggi" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Maggi', 'https://nationalhypermart.com/wp-content/uploads/2026/02/b89abe51-5964-44ee-a576-40d16275ceaa-Maggie.jpg');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Maggi</span>
           <span class="text-[10px] text-[#536259]">Instant Noodles</span>
@@ -690,7 +730,7 @@
 
         <a href="/store?search=parle" class="brand-grid-item" title="Parle">
           <div class="brand-logo-box">
-            <img src="/images/brands/2286f3cb-335a-4fed-81d8-cf5d946f637b-blob.webp" alt="Parle" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/2286f3cb-335a-4fed-81d8-cf5d946f637b-blob.webp';">
+            <img src="/images/brands/parle.webp" alt="Parle" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Parle', 'https://nationalhypermart.com/wp-content/uploads/2026/02/2286f3cb-335a-4fed-81d8-cf5d946f637b-blob.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Parle</span>
           <span class="text-[10px] text-[#536259]">Biscuits</span>
@@ -698,7 +738,7 @@
 
         <a href="/store?search=parachute" class="brand-grid-item" title="Parachute">
           <div class="brand-logo-box">
-            <img src="/images/brands/c93b11b1-5b5c-47a4-a2cc-69f388a272e3-Parachute.jpg" alt="Parachute" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/c93b11b1-5b5c-47a4-a2cc-69f388a272e3-Parachute.jpg';">
+            <img src="/images/brands/parachute.jpg" alt="Parachute" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Parachute', 'https://nationalhypermart.com/wp-content/uploads/2026/02/c93b11b1-5b5c-47a4-a2cc-69f388a272e3-Parachute.jpg');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Parachute</span>
           <span class="text-[10px] text-[#536259]">Coconut Oil</span>
@@ -706,7 +746,7 @@
 
         <a href="/store?search=vim" class="brand-grid-item" title="Vim">
           <div class="brand-logo-box">
-            <img src="/images/brands/86e6d9c5-48c4-46b9-aab7-f7c6a9bd91c2-Vim.jpg" alt="Vim" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/86e6d9c5-48c4-46b9-aab7-f7c6a9bd91c2-Vim.jpg';">
+            <img src="/images/brands/vim.jpg" alt="Vim" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Vim', 'https://nationalhypermart.com/wp-content/uploads/2026/02/86e6d9c5-48c4-46b9-aab7-f7c6a9bd91c2-Vim.jpg');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Vim</span>
           <span class="text-[10px] text-[#536259]">Dishwash Bar</span>
@@ -714,7 +754,7 @@
 
         <a href="/store?search=good%20knight" class="brand-grid-item" title="Good Knight">
           <div class="brand-logo-box">
-            <img src="/images/brands/621a9559-45cb-4539-ac6a-6bc7a749e4c1-Goodknight.webp" alt="Good Knight" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/621a9559-45cb-4539-ac6a-6bc7a749e4c1-Goodknight.webp';">
+            <img src="/images/brands/goodknight.webp" alt="Good Knight" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Good Knight', 'https://nationalhypermart.com/wp-content/uploads/2026/02/621a9559-45cb-4539-ac6a-6bc7a749e4c1-Goodknight.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Good Knight</span>
           <span class="text-[10px] text-[#536259]">Repellents</span>
@@ -722,7 +762,7 @@
 
         <a href="/store?search=brooke%20bond" class="brand-grid-item" title="Brooke Bond">
           <div class="brand-logo-box">
-            <img src="/images/brands/ff6a598d-abe6-43a8-84ac-8b486833046c-brookbond-1.webp" alt="Brooke Bond" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/ff6a598d-abe6-43a8-84ac-8b486833046c-brookbond-1.webp';">
+            <img src="/images/brands/brookebond.webp" alt="Brooke Bond" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'Brooke Bond', 'https://nationalhypermart.com/wp-content/uploads/2026/02/ff6a598d-abe6-43a8-84ac-8b486833046c-brookbond-1.webp');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">Brooke Bond</span>
           <span class="text-[10px] text-[#536259]">3 Roses Tea</span>
@@ -730,7 +770,7 @@
 
         <a href="/store?search=grb" class="brand-grid-item" title="GRB">
           <div class="brand-logo-box">
-            <img src="/images/brands/fedf2c52-297a-4012-a310-2297a790f1df-GRB.jpg" alt="GRB" loading="lazy" onerror="this.onerror=null; this.src='https://nationalhypermart.com/wp-content/uploads/2026/02/fedf2c52-297a-4012-a310-2297a790f1df-GRB.jpg';">
+            <img src="/images/brands/grb.jpg" alt="GRB" loading="lazy" class="h-10 w-auto object-contain transition group-hover:scale-105" onerror="handleBrandImgError(this, 'GRB', 'https://nationalhypermart.com/wp-content/uploads/2026/02/fedf2c52-297a-4012-a310-2297a790f1df-GRB.jpg');">
           </div>
           <span class="text-xs font-bold text-[#1D2921]">GRB</span>
           <span class="text-[10px] text-[#536259]">Pure Ghee</span>
