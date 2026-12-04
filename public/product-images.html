@@ -190,20 +190,20 @@
 
     <div class="glass p-4 rounded-2xl">
       <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center justify-between">
-        <span>Updated This Session</span>
-        <i class="fa-solid fa-cloud-arrow-up text-blue-600"></i>
+        <span>User Updated (Untouched)</span>
+        <i class="fa-solid fa-lock text-emerald-600"></i>
       </div>
-      <div class="text-xl md:text-2xl font-black text-blue-600 mt-1" id="kpi-updated">0 Items</div>
-      <div class="text-[11px] text-gray-500 font-semibold mt-0.5">Directly Synced</div>
+      <div class="text-xl md:text-2xl font-black text-emerald-600 mt-1" id="kpi-updated">0 Items</div>
+      <div class="text-[11px] text-gray-500 font-semibold mt-0.5">Held &amp; Protected</div>
     </div>
 
     <div class="glass p-4 rounded-2xl">
       <div class="text-[11px] font-bold text-gray-500 uppercase tracking-wider flex items-center justify-between">
-        <span>Storage Target</span>
-        <i class="fa-solid fa-database text-purple-600"></i>
+        <span>Auto Generated (Search)</span>
+        <i class="fa-solid fa-wand-magic-sparkles text-amber-500"></i>
       </div>
-      <div class="text-xl md:text-2xl font-black text-gray-900 mt-1">SQLite &amp; JSON</div>
-      <div class="text-[11px] text-purple-600 font-semibold mt-0.5">ProductImageMaster</div>
+      <div class="text-xl md:text-2xl font-black text-amber-600 mt-1" id="kpi-autogen">0 Items</div>
+      <div class="text-[11px] text-amber-700 font-semibold mt-0.5" id="kpi-unupdated-sub">First Search Image</div>
     </div>
 
     <div class="glass p-4 rounded-2xl">
@@ -258,9 +258,11 @@
             <option value="health">💊 Health &amp; Wellness</option>
           </select>
 
-          <select id="image-status-filter" onchange="renderProductsGrid()" class="px-3.5 py-3 bg-white border border-gray-200 rounded-2xl text-xs font-bold text-gray-700 focus:outline-none focus:border-emerald-500">
+          <select id="image-status-filter" onchange="resetStudioPagination(); renderProductsGrid()" class="px-3.5 py-3 bg-white border border-gray-200 rounded-2xl text-xs font-bold text-gray-700 focus:outline-none focus:border-emerald-500">
             <option value="all">All Items</option>
-            <option value="updated">Custom / Updated Only</option>
+            <option value="updated">User Updated / Held Only</option>
+            <option value="auto_generated">Auto Generated Only</option>
+            <option value="unupdated">Not Updated Only</option>
           </select>
 
           <!-- Grid / List Switcher -->
@@ -296,8 +298,13 @@
       <div class="text-xs font-bold text-gray-500" id="results-count-text">
         Loading catalog...
       </div>
-      <div class="text-xs text-gray-400">
-        Showing up to 100 items per view • Use search to locate any item
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="exportImageStatusReport('auto_generated')" class="px-2.5 py-1 bg-amber-50 hover:bg-amber-100 text-amber-800 border border-amber-200 rounded-lg text-[11px] font-bold transition cursor-pointer" title="Download CSV list of all Auto Generated products">
+          <i class="fa-solid fa-file-csv"></i> Export Auto-Gen List
+        </button>
+        <div class="text-xs text-gray-400">
+          Showing up to <span id="studio-limit-label">100</span> items per view • Use search to locate any item
+        </div>
       </div>
     </div>
 
@@ -312,7 +319,7 @@
         <thead>
           <tr class="border-b border-gray-200 text-gray-400 font-extrabold uppercase text-[10px]">
             <th class="py-3 px-3">Preview</th>
-            <th class="py-3 px-3">Product Name</th>
+            <th class="py-3 px-3">Product Name &amp; Status</th>
             <th class="py-3 px-3">Category</th>
             <th class="py-3 px-3">Barcode / GTIN</th>
             <th class="py-3 px-3">Price / MRP</th>
@@ -324,6 +331,13 @@
           <!-- Populated via JS -->
         </tbody>
       </table>
+    </div>
+
+    <!-- Load More Container -->
+    <div id="studio-load-more-wrap" class="mt-6 text-center hidden">
+      <button onclick="loadMoreStudioItems()" class="px-6 py-2.5 bg-white hover:bg-emerald-50 border border-emerald-300 text-emerald-700 text-xs font-black rounded-xl shadow-xs transition cursor-pointer">
+        <i class="fa-solid fa-angles-down"></i> Load Next 100 Products
+      </button>
     </div>
   </main>
 
@@ -602,6 +616,53 @@
     let cameraStream = null;
     let cameraFacingMode = 'environment';
     let updatedCount = 0;
+    let studioDisplayLimit = 100;
+
+    function resetStudioPagination() {
+      studioDisplayLimit = 100;
+    }
+
+    function loadMoreStudioItems() {
+      studioDisplayLimit += 100;
+      renderProductsGrid();
+    }
+
+    function updateStudioKpis() {
+      const userUpdatedTotal = allProducts.filter(p => p.isCustomUpdated || p.isUserUpdated).length;
+      const autoGenTotal = allProducts.filter(p => p.isAutoGenerated && !p.isCustomUpdated && !p.isUserUpdated).length;
+      const unupdatedTotal = Math.max(0, allProducts.length - userUpdatedTotal - autoGenTotal);
+      updatedCount = userUpdatedTotal;
+
+      const kpiUp = document.getElementById('kpi-updated');
+      if (kpiUp) kpiUp.textContent = `${userUpdatedTotal.toLocaleString('en-IN')} Items`;
+      const kpiAg = document.getElementById('kpi-autogen');
+      if (kpiAg) kpiAg.textContent = `${autoGenTotal.toLocaleString('en-IN')} Items`;
+      const kpiUnSub = document.getElementById('kpi-unupdated-sub');
+      if (kpiUnSub) kpiUnSub.textContent = unupdatedTotal > 0 ? `${unupdatedTotal.toLocaleString('en-IN')} pending` : 'First Search Image (100% Covered)';
+      const kpiTotal = document.getElementById('kpi-total');
+      if (kpiTotal) kpiTotal.textContent = `${allProducts.length.toLocaleString('en-IN')} Products`;
+    }
+
+    function exportImageStatusReport(mode) {
+      const rows = allProducts.filter(p => {
+        if (mode === 'auto_generated') return p.isAutoGenerated && !p.isCustomUpdated && !p.isUserUpdated;
+        if (mode === 'unupdated') return !p.isCustomUpdated && !p.isUserUpdated && !p.isAutoGenerated;
+        if (mode === 'updated') return p.isCustomUpdated || p.isUserUpdated;
+        return true;
+      });
+      const esc = (v) => '"' + String(v ?? '').replace(/"/g, '""') + '"';
+      const lines = ['id,barcode,title,status,image_url'];
+      rows.forEach(p => {
+        const st = (p.isCustomUpdated || p.isUserUpdated) ? 'user_updated' : (p.isAutoGenerated ? 'auto_generated' : 'unupdated');
+        lines.push([esc(p.id), esc(p.barcode || ''), esc(p.title || ''), esc(st), esc(p.image_url || '')].join(','));
+      });
+      const blob = new Blob([lines.join('\n')], { type: 'text/csv;charset=utf-8;' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `studio_${mode || 'all'}_products_${new Date().toISOString().slice(0, 10)}.csv`;
+      a.click();
+    }
 
     // Real-time tab sync
     const broadcastChannel = typeof BroadcastChannel !== 'undefined' ? new BroadcastChannel('nsn_product_updates') : null;
@@ -981,17 +1042,39 @@ function isBlacklistedProduct(p) {
             }
           } catch(e) {}
 
-          let customCount = 0;
           allProducts.forEach(p => {
             const customImg = overrides[p.id] || overrides[String(p.id)] || (p.barcode && overrides[String(p.barcode)]) || (p.title && overrides['title_' + p.title.toLowerCase().trim()]);
             const customCat = catOverrides[p.id] || catOverrides[String(p.id)] || (p.barcode && catOverrides[String(p.barcode)]);
+
+            const hasBakedUserImg = Boolean(
+              p.isUserUpdated ||
+              p.image_source === 'user_updated' ||
+              (!p.isAutoGenerated && p.image_source !== 'auto_generated' && typeof p.image_url === 'string' && !p.image_url.startsWith('http') && (p.image_url.includes('images/products/') || p.image_url.includes('uploads/')))
+            );
 
             if (customImg && typeof customImg === 'string' && customImg.trim() !== '') {
               p.image_url = customImg;
               p.image = customImg;
               p.isCustomUpdated = true;
+              p.isUserUpdated = true;
+              p.isAutoGenerated = false;
+              p.image_source = 'user_updated';
               p._holdLocked = true;
-              customCount++;
+            } else if (hasBakedUserImg) {
+              p.isCustomUpdated = true;
+              p.isUserUpdated = true;
+              p.isAutoGenerated = false;
+              p.image_source = 'user_updated';
+              p._holdLocked = true;
+            } else if (p.isAutoGenerated || p.image_source === 'auto_generated') {
+              p.isAutoGenerated = true;
+              p.isCustomUpdated = false;
+              p.isUserUpdated = false;
+              p.image_source = 'auto_generated';
+            } else {
+              p.isAutoGenerated = false;
+              p.isCustomUpdated = false;
+              p.isUserUpdated = false;
             }
             if (customCat) {
               p.category = customCat;
@@ -1000,10 +1083,7 @@ function isBlacklistedProduct(p) {
             }
           });
 
-          updatedCount = customCount;
-          const kpiUp = document.getElementById('kpi-updated');
-          if (kpiUp) kpiUp.textContent = `${updatedCount} Items`;
-          document.getElementById('kpi-total').textContent = `${allProducts.length.toLocaleString('en-IN')} Products`;
+          updateStudioKpis();
           updateHeaderCustomCount();
           renderProductsGrid();
         } else {
@@ -1077,18 +1157,36 @@ function isBlacklistedProduct(p) {
         }
 
         // Status match
-        if (statusFilter === 'updated' && !p.isCustomUpdated) return false;
+        if (statusFilter === 'updated' && !p.isCustomUpdated && !p.isUserUpdated) return false;
+        if (statusFilter === 'auto_generated' && (!p.isAutoGenerated || p.isCustomUpdated || p.isUserUpdated)) return false;
+        if (statusFilter === 'unupdated' && (p.isCustomUpdated || p.isUserUpdated || p.isAutoGenerated)) return false;
 
         return true;
       });
     }
 
+    function getStatusBadgeHtml(p) {
+      if (p.isCustomUpdated || p.isUserUpdated) {
+        return `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 inline-flex items-center gap-1 shadow-xs" title="Updated by you — kept untouched"><i class="fa-solid fa-lock"></i> Held &amp; Updated</span>`;
+      }
+      if (p.isAutoGenerated) {
+        return `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-amber-100 text-amber-800 border border-amber-300 inline-flex items-center gap-1 shadow-xs" title="Auto-populated from first web search image"><i class="fa-solid fa-wand-magic-sparkles"></i> Auto Generated</span>`;
+      }
+      return `<span class="px-2 py-0.5 rounded-full text-[9px] font-black bg-rose-100 text-rose-700 border border-rose-300 inline-flex items-center gap-1 shadow-xs"><i class="fa-solid fa-circle-exclamation"></i> Not Updated</span>`;
+    }
+
     function renderProductsGrid() {
       currentFilteredList = filterCatalog();
-      const displayList = currentFilteredList.slice(0, 100);
+      const displayList = currentFilteredList.slice(0, studioDisplayLimit);
 
       document.getElementById('results-count-text').textContent =
         `Showing ${displayList.length} of ${currentFilteredList.length.toLocaleString('en-IN')} matching products`;
+      const limitLbl = document.getElementById('studio-limit-label');
+      if (limitLbl) limitLbl.textContent = studioDisplayLimit.toLocaleString('en-IN');
+      const loadMoreWrap = document.getElementById('studio-load-more-wrap');
+      if (loadMoreWrap) {
+        loadMoreWrap.classList.toggle('hidden', currentFilteredList.length <= studioDisplayLimit);
+      }
 
       if (viewMode === 'grid') {
         document.getElementById('products-grid-container').classList.remove('hidden');
@@ -1116,15 +1214,15 @@ function isBlacklistedProduct(p) {
 
       container.innerHTML = list.map(p => `
         <div class="glass p-3 rounded-2xl flex flex-col justify-between hover:shadow-md hover:border-emerald-300 transition group relative">
-          ${p.isCustomUpdated ? `<span class="absolute top-2 left-2 z-10 px-2 py-0.5 rounded-full text-[9px] font-black bg-emerald-100 text-emerald-800 border border-emerald-300 flex items-center gap-1 shadow-xs"><i class="fa-solid fa-lock"></i> Held &amp; Updated</span>` : ''}
+          <div class="absolute top-2 left-2 z-10">${getStatusBadgeHtml(p)}</div>
           <div>
             <div class="w-full h-32 md:h-36 bg-white rounded-xl border border-gray-100 p-2 flex items-center justify-center overflow-hidden mb-2 relative">
               <img
                 id="thumb-${p.id}"
-                src="${p.image_url || '/images/deals/pulses.jpg'}"
+                src="${p.image_url || p.image_fallback || '/images/deals/pulses.jpg'}"
                 alt="${p.title}"
                 loading="lazy"
-                onerror="this.onerror=null; this.src='/images/deals/pulses.jpg';"
+                onerror="this.onerror=null; this.src='${p.image_fallback || '/images/deals/pulses.jpg'}';"
                 class="max-h-full max-w-full object-contain group-hover:scale-105 transition"
               >
             </div>
@@ -1175,10 +1273,13 @@ function isBlacklistedProduct(p) {
         <tr class="hover:bg-gray-50/60 transition">
           <td class="py-2.5 px-3">
             <div class="w-10 h-10 bg-white border border-gray-200 rounded-lg p-0.5 flex items-center justify-center overflow-hidden">
-              <img src="${p.image_url || ''}" alt="" class="max-h-full max-w-full object-contain">
+              <img src="${p.image_url || p.image_fallback || '/images/deals/pulses.jpg'}" onerror="this.onerror=null; this.src='${p.image_fallback || '/images/deals/pulses.jpg'}';" alt="" class="max-h-full max-w-full object-contain">
             </div>
           </td>
-          <td class="py-2.5 px-3 font-bold text-gray-900">${p.title}</td>
+          <td class="py-2.5 px-3 font-bold text-gray-900">
+            <div>${p.title}</div>
+            <div class="mt-1">${getStatusBadgeHtml(p)}</div>
+          </td>
           <td class="py-2.5 px-3">
             <select
               id="table-category-select-${p.id}"
@@ -1529,6 +1630,9 @@ function isBlacklistedProduct(p) {
           activeProductForModal.image_url = finalUrl;
           activeProductForModal.image = finalUrl;
           activeProductForModal.isCustomUpdated = true;
+          activeProductForModal.isUserUpdated = true;
+          activeProductForModal.isAutoGenerated = false;
+          activeProductForModal.image_source = 'user_updated';
           activeProductForModal._holdLocked = true;
 
           overrides[pId] = finalUrl;
@@ -1574,9 +1678,7 @@ function isBlacklistedProduct(p) {
         const thumb = document.getElementById(`thumb-${pId}`);
         if (thumb && finalUrl) thumb.src = finalUrl;
 
-        updatedCount = Object.keys(overrides).length;
-        const kpiUp = document.getElementById('kpi-updated');
-        if (kpiUp) kpiUp.textContent = `${updatedCount} Items`;
+        updateStudioKpis();
         updateHeaderCustomCount();
 
         statusText.className = 'text-xs font-bold text-center text-emerald-600 flex flex-col items-center gap-1.5 p-2 bg-emerald-50 rounded-xl border border-emerald-200';
@@ -1605,6 +1707,9 @@ function isBlacklistedProduct(p) {
         if (finalUrl) {
           activeProductForModal.image_url = finalUrl;
           activeProductForModal.isCustomUpdated = true;
+          activeProductForModal.isUserUpdated = true;
+          activeProductForModal.isAutoGenerated = false;
+          activeProductForModal.image_source = 'user_updated';
           activeProductForModal._holdLocked = true;
           const overrides = JSON.parse(localStorage.getItem('nsn_custom_images') || '{}');
           overrides[pId] = finalUrl;
@@ -1612,6 +1717,7 @@ function isBlacklistedProduct(p) {
           if (pBc) overrides[String(pBc)] = finalUrl;
           if (pTitle) overrides['title_' + pTitle.toLowerCase().trim()] = finalUrl;
           localStorage.setItem('nsn_custom_images', JSON.stringify(overrides));
+          updateStudioKpis();
         }
 
         statusText.className = 'text-xs font-bold text-center text-emerald-600';

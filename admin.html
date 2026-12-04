@@ -5139,7 +5139,7 @@ let allProducts = [];
         return `
           <div class="glass p-3 rounded-2xl flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 hover:bg-white/90 transition shadow-sm">
             <div class="flex items-center gap-3 min-w-0">
-              <img src="${finalImg}" onerror="this.onerror=null; this.src='/images/deals/pulses.jpg';" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shadow-sm flex-shrink-0">
+              <img src="${finalImg}" onerror="this.onerror=null; this.src='${p.image_fallback || '/images/deals/pulses.jpg'}';" class="w-12 h-12 rounded-xl object-cover border border-gray-100 shadow-sm flex-shrink-0">
               <div class="truncate min-w-0">
                 <h4 class="font-extrabold text-gray-900 text-xs flex items-center gap-1.5 truncate">
                   <span class="truncate">${p.title}</span>
@@ -6373,7 +6373,7 @@ let allProducts = [];
         return `
           <div class="glass p-2.5 rounded-xl border border-gray-200/80 flex items-center justify-between gap-2 hover:border-emerald-300 hover:bg-white transition shadow-2xs">
             <div class="flex items-center gap-2 min-w-0">
-              <img src="${img}" onerror="this.onerror=null; this.src='/images/deals/pulses.jpg';" class="w-10 h-10 rounded-lg object-cover border border-gray-100 flex-shrink-0">
+              <img src="${img}" onerror="this.onerror=null; this.src='${p.image_fallback || '/images/deals/pulses.jpg'}';" class="w-10 h-10 rounded-lg object-cover border border-gray-100 flex-shrink-0">
               <div class="truncate">
                 <h5 class="font-bold text-gray-900 text-xs truncate" title="${p.title}">${p.title}</h5>
                 <div class="flex items-center gap-1.5 text-[10px]">
