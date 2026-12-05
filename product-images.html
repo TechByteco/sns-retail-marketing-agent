@@ -238,24 +238,35 @@
         <!-- Filter Dropdown & View Mode -->
         <div class="flex items-center gap-2">
           <select id="category-filter" onchange="renderProductsGrid()" class="px-3.5 py-3 bg-white border border-gray-200 rounded-2xl text-xs font-bold text-gray-700 focus:outline-none focus:border-emerald-500">
-            <option value="all">All Categories</option>
-            <option value="rice">🌾 Rice &amp; Dhall</option>
-            <option value="atta">🍞 Atta &amp; Flours</option>
+            <option value="all">All Categories (28)</option>
+            <option value="rice">🌾 Rice, Dhall &amp; Pulses</option>
+            <option value="atta">🍞 Atta, Flours &amp; Sooji</option>
             <option value="oil">🌻 Cooking Oils &amp; Ghee</option>
-            <option value="masala">🌶️ Spices &amp; Masala</option>
-            <option value="tea">☕ Tea &amp; Coffee</option>
-            <option value="milk">🥛 Dairy &amp; Milk</option>
-            <option value="biscuit">🍪 Biscuits &amp; Bakery</option>
-            <option value="snacks">🍿 Snacks &amp; Namkeen</option>
-            <option value="instant">🍜 Noodles &amp; Instant</option>
-            <option value="soap">🧼 Personal Care &amp; Soaps</option>
+            <option value="masala">🌶️ Spices, Masala &amp; Seasonings</option>
+            <option value="sugar">🍯 Sugar, Jaggery &amp; Honey</option>
+            <option value="dryfruits">🥜 Dry Fruits, Nuts &amp; Dates</option>
+            <option value="milk">🥛 Dairy, Milk &amp; Butter</option>
+            <option value="frozen">🍨 Ice Cream &amp; Frozen Foods</option>
+            <option value="tea">☕ Tea, Coffee &amp; Health Drinks</option>
+            <option value="beverages">🥤 Beverages, Juices &amp; Water</option>
+            <option value="biscuit">🍪 Biscuits, Cakes &amp; Bakery</option>
+            <option value="chocolate">🍫 Chocolates, Candies &amp; Sweets</option>
+            <option value="snacks">🍿 Snacks, Chips &amp; Namkeen</option>
+            <option value="instant">🍜 Noodles, Pasta &amp; Breakfast</option>
+            <option value="sauces">🫙 Sauces, Pickles &amp; Spreads</option>
+            <option value="soap">🧼 Bath Soaps &amp; Handwash</option>
+            <option value="skincare">✨ Skin Care, Cosmetics &amp; Fragrances</option>
             <option value="haircare">🧴 Hair Care &amp; Shampoos</option>
-            <option value="oralcare">🪥 Oral Care</option>
-            <option value="cleaner">🧹 Cleaning &amp; Home</option>
-            <option value="beverages">🥤 Beverages &amp; Cold Drinks</option>
-            <option value="pooja">🪔 Pooja Needs</option>
+            <option value="oralcare">🪥 Oral Care &amp; Toothpastes</option>
+            <option value="feminine">🌸 Feminine Hygiene &amp; Care</option>
             <option value="baby">👶 Baby Care</option>
-            <option value="health">💊 Health &amp; Wellness</option>
+            <option value="health">💊 Health, OTC &amp; Wellness</option>
+            <option value="cleaner">🧹 Cleaning, Laundry &amp; Pest Control</option>
+            <option value="pooja">🪔 Pooja Needs &amp; Agarbatti</option>
+            <option value="stationery">✏️ Stationery &amp; Office Supplies</option>
+            <option value="utility">🏠 Home Utility, Kitchen &amp; Electrical</option>
+            <option value="fresh">🥚 Fresh Produce, Eggs &amp; Dried Fish</option>
+            <option value="grocery">🛒 General Grocery &amp; Staples</option>
           </select>
 
           <select id="image-status-filter" onchange="resetStudioPagination(); renderProductsGrid()" class="px-3.5 py-3 bg-white border border-gray-200 rounded-2xl text-xs font-bold text-gray-700 focus:outline-none focus:border-emerald-500">
@@ -282,12 +293,19 @@
         <span class="text-[11px] font-bold text-gray-400 uppercase tracking-wider shrink-0">Quick Filter:</span>
         <button onclick="setFilterCategory('all', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-emerald-600 text-white shadow-xs shrink-0">All</button>
         <button onclick="setFilterCategory('rice', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🌾 Rice &amp; Dhall</button>
-        <button onclick="setFilterCategory('oil', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🌻 Cooking Oils</button>
-        <button onclick="setFilterCategory('masala', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🌶️ Spices</button>
+        <button onclick="setFilterCategory('oil', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🌻 Oils &amp; Ghee</button>
+        <button onclick="setFilterCategory('masala', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🌶️ Spices &amp; Masala</button>
         <button onclick="setFilterCategory('tea', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">☕ Tea &amp; Coffee</button>
-        <button onclick="setFilterCategory('milk', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🥛 Dairy</button>
-        <button onclick="setFilterCategory('biscuit', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🍪 Biscuits</button>
-        <button onclick="setFilterCategory('soap', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🧼 Soaps</button>
+        <button onclick="setFilterCategory('milk', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🥛 Dairy &amp; Milk</button>
+        <button onclick="setFilterCategory('biscuit', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🍪 Biscuits &amp; Bakery</button>
+        <button onclick="setFilterCategory('chocolate', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🍫 Chocolates</button>
+        <button onclick="setFilterCategory('skincare', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">✨ Skin Care</button>
+        <button onclick="setFilterCategory('soap', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🧼 Bath Soaps</button>
+        <button onclick="setFilterCategory('cleaner', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🧹 Cleaning</button>
+        <button onclick="setFilterCategory('pooja', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🪔 Pooja</button>
+        <button onclick="setFilterCategory('stationery', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">✏️ Stationery</button>
+        <button onclick="setFilterCategory('dryfruits', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🥜 Dry Fruits</button>
+        <button onclick="setFilterCategory('sauces', this)" class="quick-pill px-3 py-1.5 rounded-full font-bold bg-white text-gray-600 hover:bg-gray-50 border border-gray-200 shrink-0">🫙 Sauces &amp; Pickles</button>
       </div>
     </div>
   </section>
@@ -670,47 +688,86 @@
     
     
     const STANDARD_CATEGORIES = [
-      { id: 'rice', name: 'Rice & Dhall', icon: '🌾' },
-      { id: 'atta', name: 'Atta & Flours', icon: '🍞' },
+      { id: 'rice', name: 'Rice, Dhall & Pulses', icon: '🌾' },
+      { id: 'atta', name: 'Atta, Flours & Sooji', icon: '🍞' },
       { id: 'oil', name: 'Cooking Oils & Ghee', icon: '🌻' },
-      { id: 'masala', name: 'Spices & Masala', icon: '🌶️' },
-      { id: 'tea', name: 'Tea & Coffee', icon: '☕' },
-      { id: 'milk', name: 'Dairy & Milk', icon: '🥛' },
-      { id: 'biscuit', name: 'Biscuits & Bakery', icon: '🍪' },
-      { id: 'snacks', name: 'Snacks & Namkeen', icon: '🍿' },
-      { id: 'instant', name: 'Noodles & Instant Food', icon: '🍜' },
-      { id: 'soap', name: 'Personal Care & Soaps', icon: '🧼' },
+      { id: 'masala', name: 'Spices, Masala & Seasonings', icon: '🌶️' },
+      { id: 'sugar', name: 'Sugar, Jaggery & Honey', icon: '🍯' },
+      { id: 'dryfruits', name: 'Dry Fruits, Nuts & Dates', icon: '🥜' },
+      { id: 'milk', name: 'Dairy, Milk & Butter', icon: '🥛' },
+      { id: 'frozen', name: 'Ice Cream & Frozen Foods', icon: '🍨' },
+      { id: 'tea', name: 'Tea, Coffee & Health Drinks', icon: '☕' },
+      { id: 'beverages', name: 'Beverages, Juices & Water', icon: '🥤' },
+      { id: 'biscuit', name: 'Biscuits, Cakes & Bakery', icon: '🍪' },
+      { id: 'chocolate', name: 'Chocolates, Candies & Sweets', icon: '🍫' },
+      { id: 'snacks', name: 'Snacks, Chips & Namkeen', icon: '🍿' },
+      { id: 'instant', name: 'Noodles, Pasta & Breakfast', icon: '🍜' },
+      { id: 'sauces', name: 'Sauces, Pickles & Spreads', icon: '🫙' },
+      { id: 'soap', name: 'Bath Soaps & Handwash', icon: '🧼' },
+      { id: 'skincare', name: 'Skin Care, Cosmetics & Fragrances', icon: '✨' },
       { id: 'haircare', name: 'Hair Care & Shampoos', icon: '🧴' },
       { id: 'oralcare', name: 'Oral Care & Toothpastes', icon: '🪥' },
-      { id: 'cleaner', name: 'Cleaning & Detergents', icon: '🧹' },
-      { id: 'beverages', name: 'Beverages & Soft Drinks', icon: '🥤' },
-      { id: 'pooja', name: 'Pooja Needs & Agarbatti', icon: '🪔' },
+      { id: 'feminine', name: 'Feminine Hygiene & Care', icon: '🌸' },
       { id: 'baby', name: 'Baby Care', icon: '👶' },
-      { id: 'health', name: 'Health & Wellness', icon: '💊' },
+      { id: 'health', name: 'Health, OTC & Wellness', icon: '💊' },
+      { id: 'cleaner', name: 'Cleaning, Laundry & Pest Control', icon: '🧹' },
+      { id: 'pooja', name: 'Pooja Needs & Agarbatti', icon: '🪔' },
+      { id: 'stationery', name: 'Stationery & Office Supplies', icon: '✏️' },
+      { id: 'utility', name: 'Home Utility, Kitchen & Electrical', icon: '🏠' },
+      { id: 'fresh', name: 'Fresh Produce, Eggs & Dried Fish', icon: '🥚' },
       { id: 'grocery', name: 'General Grocery & Staples', icon: '🛒' },
       { id: 'custom', name: '+ Custom Category...', icon: '✏️' }
     ];
 
+    const CATEGORY_ID_TO_NAME = Object.fromEntries(
+      STANDARD_CATEGORIES.filter(c => c.id !== 'custom').map(c => [c.id, c.name])
+    );
+
+    function parseStoreProductTitle(title) {
+      if (!title) return '';
+      let clean = String(title).trim();
+      clean = clean.replace(/^\s*(?:\d+(?:\.\d+)?\s*(?:k?g|gms?|mg|m?l|ltrs?|litres?|pcs?|pkts?|nos?|pgs?|pages?|tabs?|caps?|sheets?|sachets?|bars?|rolls?|rs|in|x|\*)?\s*)?\b(?:r|R)\b\s+/i, '');
+      clean = clean.replace(/\s*\([rctRCT]\)\s*$/, '').trim();
+      return (clean || title).toLowerCase();
+    }
+
+    function hasKeyword(text, keywords) {
+      return keywords.some(kw => {
+        const escaped = kw.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+        return new RegExp('(?:^|[^a-z0-9])' + escaped + '(?:$|[^a-z0-9])', 'i').test(text);
+      });
+    }
+
     function detectCategoryByTitle(title) {
       if (!title) return 'General Grocery & Staples';
-      const t = title.toLowerCase();
-      if (t.includes('tea') || t.includes('coffee') || t.includes('bru') || t.includes('nescafe') || t.includes('chai') || t.includes('avt') || t.includes('sunrise')) return 'Tea & Coffee';
-      if (t.includes('rice') || t.includes('dhall') || t.includes('dhal') || t.includes('paruppu') || t.includes('gram') || t.includes('urad') || t.includes('chana') || t.includes('toor') || t.includes('moong') || t.includes('lentil') || t.includes('ponni')) return 'Rice & Dhall';
-      if (t.includes('atta') || t.includes('flour') || t.includes('maida') || t.includes('rava') || t.includes('sooji') || t.includes('besan') || t.includes('wheat') || t.includes('mavu')) return 'Atta & Flours';
-      if (t.includes('oil') || t.includes('ghee') || t.includes('sunflower') || t.includes('gingelly') || t.includes('dalda') || t.includes('vanaspati') || t.includes('butter') || t.includes('deepam')) return 'Cooking Oils & Ghee';
-      if (t.includes('masala') || t.includes('chilli') || t.includes('chilly') || t.includes('turmeric') || t.includes('pepper') || t.includes('sambar') || t.includes('rasam') || t.includes('garam') || t.includes('aachi') || t.includes('sakthi') || t.includes('powder') || t.includes('salt') || t.includes('sugar') || t.includes('jeera') || t.includes('mustard')) return 'Spices & Masala';
-      if (t.includes('milk') || t.includes('curd') || t.includes('paneer') || t.includes('cheese') || t.includes('arokya') || t.includes('amul') || t.includes('cavin') || t.includes('dairy')) return 'Dairy & Milk';
-      if (t.includes('biscuit') || t.includes('cookie') || t.includes('rusk') || t.includes('marie') || t.includes('bourbon') || t.includes('britannia') || t.includes('parle') || t.includes('cake')) return 'Biscuits & Bakery';
-      if (t.includes('snack') || t.includes('chips') || t.includes('lays') || t.includes('kurkure') || t.includes('mixture') || t.includes('murukku') || t.includes('dates') || t.includes('namkeen')) return 'Snacks & Namkeen';
-      if (t.includes('maggi') || t.includes('noodle') || t.includes('pasta') || t.includes('vermicelli') || t.includes('semia') || t.includes('soup') || t.includes('yippee')) return 'Noodles & Instant Food';
-      if (t.includes('shampoo') || t.includes('conditioner') || t.includes('hair oil') || t.includes('clinic plus') || t.includes('sunsilk') || t.includes('meera') || t.includes('vatika')) return 'Hair Care & Shampoos';
-      if (t.includes('toothpaste') || t.includes('colgate') || t.includes('sensodyne') || t.includes('close up') || t.includes('brush') || t.includes('dabur red') || t.includes('pepsodent')) return 'Oral Care & Toothpastes';
-      if (t.includes('soap') || t.includes('dettol') || t.includes('lifebuoy') || t.includes('hamam') || t.includes('medimix') || t.includes('body wash') || t.includes('lux') || t.includes('cinthol') || t.includes('santoor')) return 'Personal Care & Soaps';
-      if (t.includes('surf') || t.includes('ariel') || t.includes('rin') || t.includes('tide') || t.includes('detergent') || t.includes('vim') || t.includes('harpic') || t.includes('lizol') || t.includes('cleaner') || t.includes('wash') || t.includes('dishwash') || t.includes('comfort') || t.includes('hit') || t.includes('good knight')) return 'Cleaning & Detergents';
-      if (t.includes('coke') || t.includes('pepsi') || t.includes('sprite') || t.includes('juice') || t.includes('bovonto') || t.includes('drink') || t.includes('soda') || t.includes('maaza') || t.includes('frooti') || t.includes('beverage')) return 'Beverages & Soft Drinks';
-      if (t.includes('agarbatti') || t.includes('camphor') || t.includes('dhoop') || t.includes('pooja') || t.includes('sambrani') || t.includes('incense') || t.includes('viboothi')) return 'Pooja Needs & Agarbatti';
-      if (t.includes('pampers') || t.includes('baby') || t.includes('mamy poko') || t.includes('cerelac') || t.includes('diaper') || t.includes('huggies')) return 'Baby Care';
-      if (t.includes('iodex') || t.includes('balm') || t.includes('vicks') || t.includes('bandage') || t.includes('tablet') || t.includes('zandu') || t.includes('amrutanjan') || t.includes('chyawanprash')) return 'Health & Wellness';
+      const t = parseStoreProductTitle(title);
+      if (hasKeyword(t, ['pampers', 'mamypoko', 'mamy poko', 'huggies', 'diaper', 'cerelac', 'lactogen', 'nan pro', 'baby soap', 'baby powder', 'baby oil', 'baby lotion', 'baby wipe', 'wipes', 'johnsons', 'johnson', 'farex', 'gripe water', 'woodwards'])) return 'Baby Care';
+      if (hasKeyword(t, ['whisper', 'stayfree', 'sofy', 'carefree', 'sanitary', 'napkin', 'panty liner', 'tampax', 'tampon', 'everteen'])) return 'Feminine Hygiene & Care';
+      if (hasKeyword(t, ['dairy milk', 'dairymilk', 'kitkat', 'kit kat', '5 star', '5star', 'fivestar', 'perk', 'munch', 'snickers', 'mars', 'twix', 'ferrero', 'gems', 'cadbury', 'chocolate', 'chocilate', 'choco', 'candy', 'candies', 'toffee', 'lollipop', 'alpenliebe', 'kopiko', 'mentos', 'center fresh', 'happydent', 'orbit', 'eclairs', 'milkybar', 'bar one', 'temptations', 'fuse', 'marshmallow', 'jelly', 'halwa', 'laddu', 'mysore pak', 'soan papdi', 'gulab jamun', 'rasagulla', 'kinder joy', 'pulse', 'mango bite', 'kachcha mango'])) return 'Chocolates, Candies & Sweets';
+      if (hasKeyword(t, ['ice cream', 'icecream', 'kulfi', 'cone', 'cornetto', 'magnum', 'kwality walls', 'arun ice', 'ibaco', 'frozen', 'nuggets', 'french fries', 'green peas', 'mccain', 'paneer'])) return 'Ice Cream & Frozen Foods';
+      if (hasKeyword(t, ['toothpaste', 'tooth paste', 'toothpowder', 'tooth powder', 'toothbrush', 'tooth brush', 'colgate', 'collgate', 'sensodyne', 'closeup', 'close up', 'pepsodent', 'dabur red', 'meswak', 'oral b', 'oral-b', 'mouthwash', 'listerine', 'vicco vajradanti', 'gopal tooth'])) return 'Oral Care & Toothpastes';
+      if (hasKeyword(t, ['shampoo', 'shampoos', 'shammpoo', 'conditioner', 'hair oil', 'hairoil', 'hair dye', 'hair colour', 'hair color', 'serum', 'clinic plus', 'sunsilk', 'head & shoulders', 'head and shoulders', 'pantene', 'dove hair', 'tresemme', 'meera', 'chik', 'karthika', 'vatika', 'parachute', 'navratna', 'indulekha', 'kesh king', 'bajaj almond', 'vvd', 'godrej expert', 'garnier color', 'streax', 'set wet', 'bryllcreem', 'hair gel', 'shikakai', 'seeyakai'])) return 'Hair Care & Shampoos';
+      if (hasKeyword(t, ['bath soap', 'soap', 'handwash', 'hand wash', 'body wash', 'bodywash', 'shower gel', 'lux', 'hamam', 'lifebuoy', 'dettol soap', 'medimix', 'santoor', 'cinthol', 'mysore sandal', 'pears', 'rexona', 'margo', 'chandrika', 'liril', 'dove soap', 'nivea soap', 'fiama', 'vivel', 'park avenue soap', 'savlon soap', 'neem soap', 'gokul santol'])) return 'Bath Soaps & Handwash';
+      if (hasKeyword(t, ['face wash', 'facewash', 'face cream', 'fair & lovely', 'fair and lovely', 'glow & lovely', 'ponds', 'nivea', 'vaseline', 'lotion', 'moisturizer', 'talc', 'talcum', 'powder', 'perfume', 'deo', 'deodorant', 'fogg', 'axe', 'engage', 'wild stone', 'yardley', 'denver', 'attar', 'kajal', 'kajail', 'eyeliner', 'lipstick', 'lip balm', 'nail polish', 'sindoor', 'bindi', 'kumkum', 'turmeric cream', 'vicco', 'lacto calamine', 'boroline', 'boroplus', 'sunscreen', 'garnier', 'lakme', 'himalaya', 'clean & clear', 'everyday cream', 'rose water', 'gulabari', 'shaving cream', 'razor', 'gillette', 'aftershave', 'blade'])) return 'Skin Care, Cosmetics & Fragrances';
+      if (hasKeyword(t, ['surf', 'surf excel', 'ariel', 'rin', 'tide', 'wheel', 'henk', 'henko', 'power soap', 'ujala', 'comfort', 'detergent', 'washing powder', 'liquid detergent', 'vim', 'pril', 'exo', 'dishwash', 'dish wash', 'scrub pad', 'scotch brite', 'harpic', 'lizol', 'domex', 'colin', 'phenyl', 'phenyle', 'bleaching', 'acid', 'hit', 'good knight', 'goodknight', 'mortein', 'all out', 'allout', 'maxo', 'odomos', 'coil', 'mosquito', 'odonil', 'air freshener', 'broom', 'mop', 'toilet brush', 'sponge', 'naphthalene', 'vanish', 'comfort', 'robin blue'])) return 'Cleaning, Laundry & Pest Control';
+      if (hasKeyword(t, ['agarbatti', 'agarbathi', 'bathi', 'incense', 'dhoop', 'camphor', 'karpooram', 'sambrani', 'pooja', 'puja', 'deepam', 'vilakku', 'agal', 'thiri', 'wick', 'wicks', 'viboothi', 'vibhuti', 'thiruneeru', 'kumkum', 'manjal', 'chandan', 'sandalwood', 'javadhu', 'panneer', 'match box', 'matchbox', 'matches', 'cycle brand', 'mangaldeep', 'moksh', 'kalas', 'homam', 'dasangam'])) return 'Pooja Needs & Agarbatti';
+      if (hasKeyword(t, ['note book', 'notebook', 'note', 'long size', 'pages', 'pgs', 'pen', 'pencil', 'eraser', 'sharpener', 'scale', 'ruler', 'marker', 'sketch', 'crayon', 'crayons', 'chart', 'a4 sheet', 'paper', 'file', 'folder', 'gum', 'fevicol', 'fevikwik', 'glue', 'tape', 'cello tape', 'stapler', 'staple', 'scissor', 'scissors', 'compass', 'geometry', 'calculator', 'slate', 'chalk', 'diary', 'register', 'envelope', 'stamp pad', 'ink', 'apsara', 'natraj', 'camlin', 'reynolds', 'cello', 'flair', 'classmate', 'saathi'])) return 'Stationery & Office Supplies';
+      if (hasKeyword(t, ['battery', 'batteries', 'eveready', 'duracell', 'nippo', 'bulb', 'led', 'tube light', 'torch', 'extension', 'plug', 'wire', 'lock', 'padlock', 'bucket', 'mug', 'tub', 'basket', 'hanger', 'clip', 'cloth clip', 'bottle', 'water bottle', 'tiffin', 'lunch box', 'steel', 'spoon', 'fork', 'knife', 'peeler', 'strainer', 'lighter', 'gas lighter', 'foil', 'aluminium foil', 'cling wrap', 'tissue', 'napkin paper', 'paper cup', 'paper plate', 'umbrella', 'raincoat', 'glove', 'apron', 'candle', 'candles', 'thermos', 'flask'])) return 'Home Utility, Kitchen & Electrical';
+      if (hasKeyword(t, ['iodex', 'zandu', 'amrutanjan', 'vicks', 'balm', 'inhaler', 'bandage', 'band aid', 'bandaid', 'eno', 'pudin hara', 'digene', 'gelusil', 'chyawanprash', 'ashwagandha', 'triphala', 'moov', 'volini', 'relispray', 'savlon liquid', 'dettol antiseptic', 'ors', 'electral', 'glucon d', 'glucose', 'isabgol', 'cough syrup', 'tablet', 'capsule', 'pain relief', 'cotton', 'first aid', 'thermometer', 'sanitizer', 'hand sanitizer'])) return 'Health, OTC & Wellness';
+      if (hasKeyword(t, ['egg', 'eggs', 'onion', 'tomato', 'potato', 'garlic', 'ginger', 'coconut', 'thengai', 'karuvadu', 'dry fish', 'dried fish', 'nethili', 'banana', 'lemon', 'lime', 'curry leaf', 'coriander leaf', 'mint', 'vegetables', 'fruit', 'fresh'])) return 'Fresh Produce, Eggs & Dried Fish';
+      if (hasKeyword(t, ['almond', 'badam', 'cashew', 'cashews', 'mundhiri', 'pistachio', 'pista', 'walnut', 'raisin', 'raisins', 'kishmish', 'dates', 'date', 'lion dates', 'kimia', 'fig', 'anjeer', 'apricot', 'dry fruit', 'dry fruits', 'mixed nuts', 'peanut', 'groundnut', 'verkadalai', 'pottukadalai'])) return 'Dry Fruits, Nuts & Dates';
+      if (hasKeyword(t, ['sugar', 'jaggery', 'vellam', 'karupatti', 'palm sugar', 'brown sugar', 'rock sugar', 'kalkandu', 'mishri', 'honey', 'dabur honey', 'lion honey', 'naattu sakkarai', 'nattu sakkarai', 'cane sugar'])) return 'Sugar, Jaggery & Honey';
+      if (hasKeyword(t, ['tea', 'coffee', 'bru', 'nescafe', 'sunrise', 'avt', 'chakra', 'taj mahal', 'red label', 'tata tea', '3 roses', 'kannan devan', 'levista', 'cothas', 'narayan', 'horlicks', 'boost', 'bournvita', 'complan', 'milo', 'pediasure', 'protinex', 'green tea', 'chai'])) return 'Tea, Coffee & Health Drinks';
+      if (hasKeyword(t, ['coca cola', 'coke', 'pepsi', 'sprite', 'fanta', 'mirinda', '7up', 'mountain dew', 'thums up', 'bovonto', 'maaza', 'frooti', 'slice', 'tropicana', 'real juice', 'paper boat', 'appY', 'appy fizz', 'red bull', 'sting', 'monster', 'soda', 'kinley', 'bisleri', 'aquafina', 'water', 'mineral water', 'buttermilk', 'lassi', 'badam milk', 'rose milk', 'cavin', 'smoodh', 'hersheys', 'tang', 'rasna', 'rooh afza', 'sharbat', 'nannari', 'soft drink', 'juice'])) return 'Beverages, Juices & Water';
+      if (hasKeyword(t, ['milk', 'curd', 'paneer', 'cheese', 'butter', 'amul', 'arokya', 'aavin', 'hatsun', 'dodla', 'milky mist', 'heritage', 'yogurt', 'dahi', 'lassi', 'condensed milk', 'milkmaid', 'cream', 'malai'])) return 'Dairy, Milk & Butter';
+      if (hasKeyword(t, ['pickle', 'oorugai', 'sauce', 'ketchup', 'kissan', 'maggi sauce', 'soya sauce', 'chilli sauce', 'tomato sauce', 'vinegar', 'jam', 'mixed fruit jam', 'peanut butter', 'mayo', 'mayonnaise', 'spread', 'nutella', 'chutney', 'thokku', 'paste', 'ginger garlic', 'tamarind paste', 'puli'])) return 'Sauces, Pickles & Spreads';
+      if (hasKeyword(t, ['maggi', 'yippee', 'top ramen', 'noodle', 'noodles', 'noodel', 'pasta', 'macaroni', 'vermicelli', 'semia', 'semiya', 'anil semia', 'bambino', 'mtr', 'oats', 'quaker', 'kelloggs', 'cornflakes', 'chocos', 'muesli', 'soup', 'knorr', 'idli batter', 'dosa batter', 'instant mix', 'gulab jamun mix', 'payasam mix', 'upma', 'poha', 'aval', 'corn flour', 'custard'])) return 'Noodles, Pasta & Breakfast';
+      if (hasKeyword(t, ['biscuit', 'biscuits', 'biscut', 'cookie', 'cookies', 'rusk', 'marie', 'marie gold', 'good day', 'bourbon', 'oreo', 'hide & seek', 'dark fantasy', 'milk bikis', 'treat', 'little hearts', 'tiger', 'parle', 'parle g', 'monaco', 'krackjack', '50 50', 'britannia', 'sunfeast', 'cake', 'plum cake', 'cup cake', 'muffin', 'bread', 'bun', 'croissant', 'wafer', 'cream biscuit'])) return 'Biscuits, Cakes & Bakery';
+      if (hasKeyword(t, ['chips', 'lays', 'bingo', 'kurkure', 'cheetos', 'pringles', 'uncle chipps', 'haldiram', 'bikano', 'mixture', 'murukku', 'thattai', 'seedai', 'sev', 'bhujia', 'boondi', 'chana', 'popcorn', 'act ii', 'puff', 'rings', 'extruded', 'fries', 'appalam', 'papad', 'pappadam', 'vadam', 'fryums', 'snack', 'namkeen'])) return 'Snacks, Chips & Namkeen';
+      if (hasKeyword(t, ['oil', 'ghee', 'sunflower', 'gold winner', 'fortune', 'svs', 'gingelly', 'sesame', 'idhayam', 'groundnut oil', 'mustard oil', 'olive oil', 'rice bran', 'dalda', 'vanaspati', 'grb', 'rkg', 'udhayam ghee', 'cow ghee', 'cooking oil', 'refined oil'])) return 'Cooking Oils & Ghee';
+      if (hasKeyword(t, ['atta', 'flour', 'maida', 'rava', 'sooji', 'besan', 'wheat', 'aashirvaad', 'pillsbury', 'mavu', 'rice flour', 'ragi flour', 'ragi', 'kambu', 'cholam', 'gram flour', 'cornflour', 'puttu', 'idiyappam', 'sattu'])) return 'Atta, Flours & Sooji';
+      if (hasKeyword(t, ['rice', 'ponni', 'basmati', 'sona masoori', 'idli rice', 'raw rice', 'boiled rice', 'matta', 'dhall', 'dhal', 'dal', 'paruppu', 'parupu', 'toor', 'thuvaram', 'urad', 'ulundu', 'uluthu', 'moong', 'pachai payaru', 'paasi', 'chana', 'channa', 'kadalai', 'rajma', 'lobia', 'karamani', 'horse gram', 'kollu', 'green gram', 'black gram', 'masoor', 'peas', 'sundal', 'millet', 'thinai', 'varagu', 'samai', 'kuthiraivali', 'udhayam', 'india gate', 'daawat'])) return 'Rice, Dhall & Pulses';
+      if (hasKeyword(t, ['masala', 'sambar', 'rasam', 'chilli', 'chilly', 'turmeric', 'manjal', 'pepper', 'milagu', 'jeera', 'cumin', 'seeragam', 'coriander', 'dhaniya', 'mallithool', 'mustard', 'kadugu', 'fenugreek', 'vendhayam', 'fennel', 'sombu', 'cardamom', 'elakkai', 'clove', 'lavangam', 'cinnamon', 'pattai', 'bay leaf', 'star anise', 'hing', 'asafoetida', 'perungayam', 'lg', 'aachi', 'aache', 'sakthi', 'everest', 'mdh', 'eastern', 'suhana', 'garam', 'biriyani', 'biryani', 'chicken 65', '65 masala', 'mutton', 'fish', 'curry powder', 'salt', 'sald', 'tata salt', 'crystal salt', 'rock salt', 'tamarind', 'saffron', 'kasuri methi', 'chole', 'pav bhaji', 'spice', 'masal'])) return 'Spices, Masala & Seasonings';
       return 'General Grocery & Staples';
     }
 
@@ -1125,34 +1182,49 @@ function isBlacklistedProduct(p) {
         // Query match
         const matchesQ = !q ||
           (p.title && p.title.toLowerCase().includes(q)) ||
+          (p.parsed_name && p.parsed_name.toLowerCase().includes(q)) ||
           (p.barcode && p.barcode.toLowerCase().includes(q)) ||
           (String(p.id).includes(q));
 
         if (!matchesQ) return false;
 
-        // Category match
+        // Category match using canonical 28-category taxonomy + title-parser fallback
         if (cat !== 'all') {
-          const t = (p.title || '').toLowerCase();
-          const c = (p.category || '').toLowerCase();
-          const directMatch = c && (c.includes(cat) || cat.includes(c));
-          if (!directMatch) {
-            if (cat === 'rice' && !t.includes('rice') && !t.includes('dhall') && !t.includes('dal') && !t.includes('gram')) return false;
-            if (cat === 'atta' && !t.includes('atta') && !t.includes('flour') && !t.includes('maida') && !t.includes('rava')) return false;
-            if (cat === 'oil' && !t.includes('oil') && !t.includes('ghee') && !t.includes('sunflower')) return false;
-            if (cat === 'tea' && !t.includes('tea') && !t.includes('coffee') && !t.includes('bru') && !t.includes('chai')) return false;
-            if (cat === 'masala' && !t.includes('masala') && !t.includes('powder') && !t.includes('chilli') && !t.includes('pepper')) return false;
-            if (cat === 'milk' && !t.includes('milk') && !t.includes('curd') && !t.includes('paneer') && !t.includes('dairy')) return false;
-            if (cat === 'biscuit' && !t.includes('biscuit') && !t.includes('cookies') && !t.includes('rusk')) return false;
-            if (cat === 'snacks' && !t.includes('snack') && !t.includes('chips') && !t.includes('mixture') && !t.includes('namkeen')) return false;
-            if (cat === 'instant' && !t.includes('noodle') && !t.includes('maggi') && !t.includes('pasta') && !t.includes('vermicelli')) return false;
-            if (cat === 'soap' && !t.includes('soap') && !t.includes('hamam') && !t.includes('lifebuoy') && !t.includes('dettol')) return false;
-            if (cat === 'haircare' && !t.includes('shampoo') && !t.includes('hair') && !t.includes('conditioner')) return false;
-            if (cat === 'oralcare' && !t.includes('toothpaste') && !t.includes('colgate') && !t.includes('sensodyne') && !t.includes('brush')) return false;
-            if (cat === 'cleaner' && !t.includes('clean') && !t.includes('wash') && !t.includes('surf') && !t.includes('detergent')) return false;
-            if (cat === 'beverages' && !t.includes('juice') && !t.includes('drink') && !t.includes('coke') && !t.includes('soda')) return false;
-            if (cat === 'pooja' && !t.includes('agarbatti') && !t.includes('camphor') && !t.includes('dhoop') && !t.includes('pooja')) return false;
-            if (cat === 'baby' && !t.includes('baby') && !t.includes('diaper') && !t.includes('pampers')) return false;
-            if (cat === 'health' && !t.includes('iodex') && !t.includes('balm') && !t.includes('vicks') && !t.includes('tablet')) return false;
+          const targetName = (CATEGORY_ID_TO_NAME[cat] || cat).toLowerCase();
+          const effectiveCat = (p.category || detectCategoryByTitle(p.title) || '').toLowerCase();
+          const legacyAliases = {
+            masala: ['spices & masala', 'spices, masala & seasonings'],
+            milk: ['dairy & milk', 'dairy, milk & butter'],
+            tea: ['tea & coffee', 'tea, coffee & health drinks'],
+            rice: ['rice & dhall', 'rice, dhall & pulses'],
+            atta: ['atta & flours', 'atta, flours & sooji'],
+            oil: ['cooking oils & ghee'],
+            sugar: ['sugar, jaggery & honey'],
+            dryfruits: ['dry fruits, nuts & dates'],
+            frozen: ['ice cream & frozen foods'],
+            beverages: ['beverages & soft drinks', 'beverages, juices & water'],
+            biscuit: ['biscuits & bakery', 'biscuits, cakes & bakery'],
+            chocolate: ['chocolates, candies & sweets'],
+            snacks: ['snacks & namkeen', 'snacks, chips & namkeen'],
+            instant: ['noodles & instant food', 'noodles, pasta & breakfast'],
+            sauces: ['sauces, pickles & spreads'],
+            soap: ['personal care & soaps', 'bath soaps & handwash'],
+            skincare: ['skin care, cosmetics & fragrances'],
+            haircare: ['hair care & shampoos'],
+            oralcare: ['oral care & toothpastes'],
+            feminine: ['feminine hygiene & care'],
+            baby: ['baby care'],
+            health: ['health & wellness', 'health, otc & wellness'],
+            cleaner: ['cleaning & detergents', 'cleaning, laundry & pest control'],
+            pooja: ['pooja needs & agarbatti'],
+            stationery: ['stationery & office supplies'],
+            utility: ['home utility, kitchen & electrical'],
+            fresh: ['fresh produce, eggs & dried fish'],
+            grocery: ['general grocery & staples']
+          };
+          const aliases = legacyAliases[cat] || [];
+          if (effectiveCat !== targetName && !aliases.includes(effectiveCat)) {
+            return false;
           }
         }
 
