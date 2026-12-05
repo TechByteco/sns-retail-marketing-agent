@@ -1,0 +1,1197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Rani Hyper Market — Mobile UI/UX Sample Varieties (Localhost Preview)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+    body {
+      font-family: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
+      background: #0f172a;
+      color: #0f172a;
+      margin: 0;
+    }
+    .scrollbar-none::-webkit-scrollbar { display: none; }
+    .scrollbar-none { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* Shimmer animation matching Screenshot 1 skeleton state */
+    @keyframes shimmer {
+      0% { background-position: -400px 0; }
+      100% { background-position: 400px 0; }
+    }
+    .skeleton-box {
+      background: linear-gradient(90deg, #f1f3f5 25%, #e6e9ec 50%, #f1f3f5 75%);
+      background-size: 800px 100%;
+      animation: shimmer 1.3s infinite linear;
+    }
+
+    /* JioMart curved active top tab feel */
+    .quick-mode-tab {
+      position: relative;
+      transition: all 0.2s ease;
+    }
+    .quick-mode-tab.active {
+      background: rgba(255, 255, 255, 0.94);
+      color: #111827;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+
+    /* Desktop preview shell vs native mobile full-bleed */
+    @media (min-width: 960px) {
+      .desktop-stage {
+        display: grid;
+        grid-template-columns: 360px 1fr;
+        min-height: 100vh;
+      }
+      .phone-bezel {
+        width: var(--phone-width, 390px);
+        height: min(844px, calc(100vh - 36px));
+        border-radius: 44px;
+        border: 10px solid #1e293b;
+        box-shadow: 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255,255,255,0.12);
+        overflow: hidden;
+        background: #ffffff;
+        position: relative;
+        display: flex;
+        flex-direction: column;
+      }
+      .mobile-only-bar { display: none !important; }
+    }
+
+    @media (max-width: 959px) {
+      body { background: #ffffff; }
+      .desktop-sidebar { display: none !important; }
+      .desktop-stage { display: block; height: 100dvh; }
+      .phone-wrapper { padding: 0 !important; height: 100dvh; display: block !important; }
+      .phone-bezel {
+        width: 100% !important;
+        height: 100dvh !important;
+        border-radius: 0 !important;
+        border: none !important;
+        box-shadow: none !important;
+        display: flex;
+        flex-direction: column;
+        background: #ffffff;
+      }
+      .mobile-only-bar { display: flex !important; }
+    }
+
+    .line-clamp-2 {
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+    }
+  </style>
+</head>
+<body>
+  <div class="desktop-stage">
+    <!-- DESKTOP DESIGN STUDIO CONTROL SIDEBAR -->
+    <aside class="desktop-sidebar bg-slate-900 text-slate-100 p-6 flex flex-col justify-between border-r border-slate-800 overflow-y-auto">
+      <div class="space-y-6">
+        <div>
+          <div class="inline-flex items-center gap-2 px-2.5 py-1 rounded-full bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-bold tracking-wide uppercase mb-3">
+            <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            Localhost UX Lab • Live 7,682 Catalog
+          </div>
+          <h1 class="text-xl font-extrabold tracking-tight text-white">Mobile Store UI Varieties</h1>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Interactive phone prototypes using real <span class="text-slate-200 font-semibold">Rani Hyper Market</span> products, parsed <code class="text-emerald-300">&lt;qty&gt; R &lt;name&gt;</code> titles, and your 28 categories. Live <code class="text-slate-300">store.html</code> stays untouched until you choose one.
+          </p>
+        </div>
+
+        <!-- Variety Selector Cards -->
+        <div class="space-y-2.5">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Choose UI/UX Variety</div>
+
+          <button onclick="switchVariety(1)" id="desk-var-1" class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 bg-emerald-500/15 border-emerald-400/60">
+            <div class="w-9 h-9 rounded-xl bg-emerald-500 text-white flex items-center justify-center font-extrabold text-sm shrink-0">1</div>
+            <div>
+              <div class="text-sm font-bold text-white flex items-center gap-1.5">Quick-Commerce Bento <span class="text-[10px] px-1.5 py-0.5 rounded bg-emerald-500/30 text-emerald-200">Sample Match</span></div>
+              <div class="text-[11px] text-slate-300 mt-0.5 leading-snug">Matches your shared screenshots: themed 15-min header, voice search, 4 icon tabs, 4-col visual aisle grids, skeleton state & floating pill nav.</div>
+            </div>
+          </button>
+
+          <button onclick="switchVariety(2)" id="desk-var-2" class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 bg-slate-800/70 border-slate-700 hover:border-slate-500">
+            <div class="w-9 h-9 rounded-xl bg-slate-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0">2</div>
+            <div>
+              <div class="text-sm font-bold text-white">Split-Rail Instant Browse</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Blinkit/Zepto style: sticky left category icon rail (all 28 aisles) + fast 2-column right feed for rapid basket building.</div>
+            </div>
+          </button>
+
+          <button onclick="switchVariety(3)" id="desk-var-3" class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 bg-slate-800/70 border-slate-700 hover:border-slate-500">
+            <div class="w-9 h-9 rounded-xl bg-slate-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0">3</div>
+            <div>
+              <div class="text-sm font-bold text-white">Kirana Visual Stories &amp; Brands</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">Warm saffron/emerald design with top circular brand bubbles (Aachi, Idhayam, Arokya), savings pills &amp; WhatsApp-ready cards.</div>
+            </div>
+          </button>
+
+          <button onclick="switchVariety(4)" id="desk-var-4" class="w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 bg-slate-800/70 border-slate-700 hover:border-slate-500">
+            <div class="w-9 h-9 rounded-xl bg-slate-700 text-white flex items-center justify-center font-extrabold text-sm shrink-0">4</div>
+            <div>
+              <div class="text-sm font-bold text-white">Express Compact List</div>
+              <div class="text-[11px] text-slate-400 mt-0.5 leading-snug">High-density single-row cards fitting 6-7 products per phone screen with quick monthly staple chips.</div>
+            </div>
+          </button>
+        </div>
+
+        <!-- Prototype Controls -->
+        <div class="p-4 rounded-2xl bg-slate-800/60 border border-slate-700/80 space-y-3">
+          <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400">Preview Controls</div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-200">Phone Width</span>
+            <div class="inline-flex rounded-lg bg-slate-900 p-1 border border-slate-700 text-[11px] font-bold">
+              <button onclick="setPhoneWidth('375px', this)" class="width-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">375px</button>
+              <button onclick="setPhoneWidth('390px', this)" class="width-btn px-2.5 py-1 rounded-md bg-emerald-600 text-white">390px</button>
+              <button onclick="setPhoneWidth('420px', this)" class="width-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white">420px</button>
+            </div>
+          </div>
+
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-semibold text-slate-200">Skeleton Loading Preview</span>
+            <button onclick="toggleSkeletonPreview()" id="skeleton-toggle-btn" class="px-3 py-1 rounded-lg text-[11px] font-bold bg-slate-700 text-slate-200 hover:bg-slate-600 transition">
+              Show Shimmer
+            </button>
+          </div>
+
+          <div class="pt-2 border-t border-slate-700/80 text-[11px] text-slate-400 space-y-1">
+            <div><strong class="text-slate-200">Open on your Phone (Wi-Fi):</strong></div>
+            <div class="font-mono text-[10px] bg-slate-950 px-2.5 py-1.5 rounded-lg text-emerald-300 break-all" id="lan-url-display">
+              http://192.168.1.15:5500/mobile-ui-samples.html
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="pt-4 border-t border-slate-800 flex items-center justify-between text-xs text-slate-400">
+        <a href="store.html" class="hover:text-white font-semibold flex items-center gap-1.5">
+          <i class="fa-solid fa-arrow-left"></i> Current Live Store
+        </a>
+        <span id="catalog-count-pill" class="px-2 py-0.5 rounded-full bg-slate-800 text-emerald-300 font-bold text-[10px]">Loading...</span>
+      </div>
+    </aside>
+
+    <!-- PHONE VIEWPORT STAGE -->
+    <main class="phone-wrapper flex items-center justify-center p-4 lg:p-6 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-slate-800 via-slate-900 to-slate-950 overflow-hidden">
+      <div class="phone-bezel" id="phone-bezel">
+        <!-- Mobile-only compact style switcher bar (hidden on desktop) -->
+        <div class="mobile-only-bar items-center justify-between px-3 py-1.5 bg-slate-900 text-white text-[11px] font-bold shrink-0 z-50">
+          <div class="flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+            <span>UX Sample</span>
+          </div>
+          <div class="flex items-center gap-1 overflow-x-auto scrollbar-none">
+            <button onclick="switchVariety(1)" id="mob-var-1" class="px-2.5 py-1 rounded-full bg-emerald-500 text-white">1. Quick</button>
+            <button onclick="switchVariety(2)" id="mob-var-2" class="px-2.5 py-1 rounded-full bg-slate-700 text-slate-200">2. Rail</button>
+            <button onclick="switchVariety(3)" id="mob-var-3" class="px-2.5 py-1 rounded-full bg-slate-700 text-slate-200">3. Kirana</button>
+            <button onclick="switchVariety(4)" id="mob-var-4" class="px-2.5 py-1 rounded-full bg-slate-700 text-slate-200">4. List</button>
+          </div>
+        </div>
+
+        <!-- ACTIVE PHONE APP ROOT -->
+        <div id="app-root" class="flex-1 flex flex-col min-h-0 bg-white relative overflow-hidden">
+          <!-- Rendered dynamically by JS -->
+        </div>
+
+        <!-- SLIDE-UP CART DRAWER INSIDE PHONE -->
+        <div id="cart-drawer" class="hidden absolute inset-0 z-50 bg-black/45 backdrop-blur-[1px] flex flex-col justify-end">
+          <div class="bg-white rounded-t-3xl max-h-[82%] flex flex-col shadow-2xl">
+            <div class="px-4 py-3.5 border-b border-gray-100 flex items-center justify-between">
+              <div>
+                <div class="text-sm font-extrabold text-gray-900">Your Express Basket</div>
+                <div class="text-[11px] font-semibold text-emerald-700 flex items-center gap-1">
+                  <i class="fa-solid fa-bolt"></i> Delivery in 15 mins • Melatheru
+                </div>
+              </div>
+              <button onclick="toggleCartDrawer(false)" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center" aria-label="Close Cart">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div id="cart-items-body" class="flex-1 overflow-y-auto p-4 space-y-3"></div>
+            <div class="p-4 border-t border-gray-100 bg-gray-50 space-y-2.5">
+              <div class="flex items-center justify-between text-xs font-semibold text-gray-600">
+                <span>Delivery Fee (15 min express)</span>
+                <span class="text-emerald-700 font-bold">FREE</span>
+              </div>
+              <div class="flex items-center justify-between text-base font-extrabold text-gray-900">
+                <span>Total Payable</span>
+                <span id="cart-total-amount">₹0</span>
+              </div>
+              <button onclick="placeSampleWhatsAppOrder()" class="w-full py-3 rounded-2xl bg-emerald-600 hover:bg-emerald-700 active:scale-[0.99] transition text-white font-extrabold text-sm flex items-center justify-center gap-2 shadow-lg shadow-emerald-600/20">
+                <i class="fa-brands fa-whatsapp text-base"></i> Place Sample Order (WhatsApp)
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- ADDRESS PICKER SHEET INSIDE PHONE -->
+        <div id="address-drawer" class="hidden absolute inset-0 z-50 bg-black/45 flex flex-col justify-end">
+          <div class="bg-white rounded-t-3xl p-4 space-y-3 shadow-2xl">
+            <div class="flex items-center justify-between">
+              <div class="text-sm font-extrabold text-gray-900">Select Delivery Location</div>
+              <button onclick="toggleAddressDrawer(false)" class="w-8 h-8 rounded-full bg-gray-100 text-gray-600 flex items-center justify-center" aria-label="Close Location Picker">
+                <i class="fa-solid fa-xmark"></i>
+              </button>
+            </div>
+            <div class="space-y-2 text-xs">
+              <button onclick="selectLocation('Melatheru - 2982+354, Melatheru, Ammankulam, Rajapalayam')" class="w-full text-left p-3 rounded-2xl border border-emerald-500 bg-emerald-50/60 flex items-start gap-2.5">
+                <i class="fa-solid fa-location-dot text-emerald-600 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-gray-900">Home • Melatheru (15 mins)</div>
+                  <div class="text-[11px] text-gray-500">2982+354, Melatheru, Ammankulam, Rajapalayam 626117</div>
+                </div>
+              </button>
+              <button onclick="selectLocation('Tenkasi Road - Rani Hyper Market Main Hub')" class="w-full text-left p-3 rounded-2xl border border-gray-200 hover:bg-gray-50 flex items-start gap-2.5">
+                <i class="fa-solid fa-store text-amber-600 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-gray-900">Store Pickup • Main Hub (Ready in 5 mins)</div>
+                  <div class="text-[11px] text-gray-500">Rani Hyper Market, Tenkasi Main Road</div>
+                </div>
+              </button>
+              <button onclick="selectLocation('PACR Salai - SKS Nagar Ward 12')" class="w-full text-left p-3 rounded-2xl border border-gray-200 hover:bg-gray-50 flex items-start gap-2.5">
+                <i class="fa-solid fa-briefcase text-blue-600 mt-0.5"></i>
+                <div>
+                  <div class="font-bold text-gray-900">Work • PACR Salai (20 mins)</div>
+                  <div class="text-[11px] text-gray-500">SKS Nagar, Ward 12, Rajapalayam</div>
+                </div>
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- TOAST MESSAGE -->
+        <div id="toast-pill" class="pointer-events-none opacity-0 transition-opacity duration-200 absolute bottom-24 left-1/2 -translate-x-1/2 z-50 bg-slate-900 text-white text-xs font-bold px-4 py-2 rounded-full shadow-lg whitespace-nowrap"></div>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // =========================================================================
+    // STATE & DATA MODEL (Live 7,682-item Catalog + 28 Categories)
+    // =========================================================================
+    let catalog = [];
+    let categoryGroups = {};
+    let currentVariety = 1;
+    let activeModeTab = 'quick'; // quick | mega | shopall
+    let activeSubTab = 'groceries'; // lowprice | groceries | coupons | beauty
+    let activeBottomTab = 'home'; // home | categories | buyagain | offers
+    let selectedCategory = null; // null = bento landing, string = filtered category
+    let railCategory = 'Rice, Dhall & Pulses';
+    let kiranaFilter = 'all';
+    let searchQuery = '';
+    let showSkeleton = false;
+    let selectedAddress = 'Melatheru - 2982+354, Melatheru, Ammankulam,...';
+    let cart = JSON.parse(localStorage.getItem('rani_sample_cart_v1') || '{}');
+
+    const FALLBACK_IMG = 'https://cdn-icons-png.flaticon.com/512/3081/3081559.png';
+
+    // Exact 28-category Bento hierarchy matching Screenshot 2's grouped section layout
+    const BENTO_SECTIONS = [
+      {
+        section: 'Fresh & Daily Staples',
+        accent: '#ECFDF5',
+        items: [
+          { cat: 'Fresh Produce, Eggs & Dried Fish', label: 'Fresh Produce & Eggs' },
+          { cat: 'Dairy, Milk & Butter', label: 'Milk, Curd & Butter' },
+          { cat: 'Biscuits, Cakes & Bakery', label: 'Breads & Bakery' },
+          { cat: 'Ice Cream & Frozen Foods', label: 'Ice Cream & Frozen' }
+        ]
+      },
+      {
+        section: 'Snacks, Drinks & Packaged Foods',
+        accent: '#FFF8EE',
+        items: [
+          { cat: 'Biscuits, Cakes & Bakery', label: 'Biscuits & Cookies' },
+          { cat: 'Chocolates, Candies & Sweets', label: 'Chocolates & Sweets' },
+          { cat: 'Snacks, Chips & Namkeen', label: 'Chips & Namkeen' },
+          { cat: 'Beverages, Juices & Water', label: 'Cold Drinks & Juices' },
+          { cat: 'Noodles, Pasta & Breakfast', label: 'Noodles & Breakfast' },
+          { cat: 'Tea, Coffee & Health Drinks', label: 'Tea & Coffee' },
+          { cat: 'Sauces, Pickles & Spreads', label: 'Sauces & Pickles' },
+          { cat: 'Sugar, Jaggery & Honey', label: 'Honey & Sweeteners' }
+        ]
+      },
+      {
+        section: 'Cooking Essentials',
+        accent: '#FFFBEB',
+        items: [
+          { cat: 'Atta, Flours & Sooji', label: 'Atta, Rava & Flours' },
+          { cat: 'Rice, Dhall & Pulses', label: 'Rice, Dhall & Pulses' },
+          { cat: 'Cooking Oils & Ghee', label: 'Cooking Oils & Ghee' },
+          { cat: 'Spices, Masala & Seasonings', label: 'Masalas & Spices' },
+          { cat: 'Dry Fruits, Nuts & Dates', label: 'Dry Fruits & Dates' },
+          { cat: 'General Grocery & Staples', label: 'Daily Kirana Needs' }
+        ]
+      },
+      {
+        section: 'Personal Care & Beauty',
+        accent: '#FFF1F2',
+        items: [
+          { cat: 'Hair Care & Shampoos', label: 'Hair Care' },
+          { cat: 'Oral Care & Toothpastes', label: 'Oral Care' },
+          { cat: 'Bath Soaps & Handwash', label: 'Soaps & Bodywash' },
+          { cat: 'Skin Care, Cosmetics & Fragrances', label: 'Skin, Glow & Perfumes' },
+          { cat: 'Feminine Hygiene & Care', label: 'Feminine Care' },
+          { cat: 'Baby Care', label: 'Baby Care' },
+          { cat: 'Health, OTC & Wellness', label: 'Health & OTC' }
+        ]
+      },
+      {
+        section: 'Home, Pooja & Stationery',
+        accent: '#F0F9FF',
+        items: [
+          { cat: 'Cleaning, Laundry & Pest Control', label: 'Cleaning & Detergents' },
+          { cat: 'Pooja Needs & Agarbatti', label: 'Pooja & Agarbatti' },
+          { cat: 'Home Utility, Kitchen & Electrical', label: 'Kitchen & Electrical' },
+          { cat: 'Stationery & Office Supplies', label: 'Books, Pens & Office' }
+        ]
+      }
+    ];
+
+    const SUBTAB_THEMES = {
+      groceries: { bg: '#BCECD4', headerGradient: 'linear-gradient(180deg, #0E8A4E 0%, #BCECD4 100%)', textDark: '#064E3B', accent: '#059669' },
+      beauty:    { bg: '#F7CFC9', headerGradient: 'linear-gradient(180deg, #9C4236 0%, #F7CFC9 100%)', textDark: '#450A0A', accent: '#BE123C' },
+      lowprice:  { bg: '#FEF0C7', headerGradient: 'linear-gradient(180deg, #B45309 0%, #FEF0C7 100%)', textDark: '#451A03', accent: '#D97706' },
+      coupons:   { bg: '#E0E7FF', headerGradient: 'linear-gradient(180deg, #3730A3 0%, #E0E7FF 100%)', textDark: '#1E1B4B', accent: '#4F46E5' }
+    };
+
+    const ALL_28_CATEGORIES = [
+      'Rice, Dhall & Pulses',
+      'Atta, Flours & Sooji',
+      'Cooking Oils & Ghee',
+      'Spices, Masala & Seasonings',
+      'Sugar, Jaggery & Honey',
+      'Dry Fruits, Nuts & Dates',
+      'Dairy, Milk & Butter',
+      'Ice Cream & Frozen Foods',
+      'Tea, Coffee & Health Drinks',
+      'Beverages, Juices & Water',
+      'Biscuits, Cakes & Bakery',
+      'Chocolates, Candies & Sweets',
+      'Snacks, Chips & Namkeen',
+      'Noodles, Pasta & Breakfast',
+      'Sauces, Pickles & Spreads',
+      'Bath Soaps & Handwash',
+      'Skin Care, Cosmetics & Fragrances',
+      'Hair Care & Shampoos',
+      'Oral Care & Toothpastes',
+      'Feminine Hygiene & Care',
+      'Baby Care',
+      'Health, OTC & Wellness',
+      'Cleaning, Laundry & Pest Control',
+      'Pooja Needs & Agarbatti',
+      'Stationery & Office Supplies',
+      'Home Utility, Kitchen & Electrical',
+      'Fresh Produce, Eggs & Dried Fish',
+      'General Grocery & Staples'
+    ];
+
+    const POPULAR_BRANDS = [
+      { name: 'Aachi', query: 'aachi', color: '#DC2626' },
+      { name: 'Idhayam', query: 'idhayam', color: '#D97706' },
+      { name: 'Arokya', query: 'arokya', color: '#0284C7' },
+      { name: 'Britannia', query: 'britannia', color: '#059669' },
+      { name: 'Sakthi', query: 'sakthi', color: '#EA580C' },
+      { name: 'Cadbury', query: 'dairy milk', color: '#6D28D9' },
+      { name: 'Surf Excel', query: 'surf', color: '#2563EB' },
+      { name: 'Dabur', query: 'dabur', color: '#16A34A' }
+    ];
+
+    function escapeHtml(s) {
+      return String(s || '').replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+    }
+
+    function getDisplayName(p) {
+      return p.parsed_name || String(p.title || '').replace(/^\d+(?:\.\d+)?\s*[a-zA-Z]*\s+[Rr]\s+/, '').trim() || p.title;
+    }
+
+    function getPackLabel(p) {
+      if (p.pack_size) return p.pack_size;
+      const m = String(p.title || '').match(/^(\d+(?:\.\d+)?\s*(?:k?g|gms?|ml|ltr|l|rs|pcs|pgs|n))/i);
+      return m ? m[1].toUpperCase() : (p.unit || '1 pack');
+    }
+
+    function getProductImg(p) {
+      return p.image_url || p.image || FALLBACK_IMG;
+    }
+
+    function getCategoryRepImage(catName) {
+      const list = categoryGroups[catName] || [];
+      const userFirst = list.find(p => p.isUserUpdated && (p.image_url || p.image));
+      if (userFirst) return getProductImg(userFirst);
+      const anyImg = list.find(p => (p.image_url || '').startsWith('http') || (p.image_url || '').startsWith('images/'));
+      return anyImg ? getProductImg(anyImg) : FALLBACK_IMG;
+    }
+
+    function getSavingsPercent(p) {
+      const price = Number(p.price || 0);
+      const mrp = Number(p.mrp || price);
+      if (mrp > price && price > 0) return Math.round(((mrp - price) / mrp) * 100);
+      return 0;
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById('toast-pill');
+      el.textContent = msg;
+      el.classList.remove('opacity-0');
+      clearTimeout(window.__toastTimer);
+      window.__toastTimer = setTimeout(() => el.classList.add('opacity-0'), 1800);
+    }
+
+    function saveCart() {
+      localStorage.setItem('rani_sample_cart_v1', JSON.stringify(cart));
+    }
+
+    function getCartStats() {
+      let count = 0;
+      let total = 0;
+      for (const pid of Object.keys(cart)) {
+        const entry = cart[pid];
+        if (entry && entry.qty > 0) {
+          count += entry.qty;
+          total += entry.qty * Number(entry.price || 0);
+        }
+      }
+      return { count, total };
+    }
+
+    window.updateCartQty = function(pid, delta) {
+      const item = catalog.find(p => String(p.id) === String(pid));
+      if (!item) return;
+      const key = String(pid);
+      const cur = cart[key] ? cart[key].qty : 0;
+      const next = Math.max(0, cur + delta);
+      if (next === 0) {
+        delete cart[key];
+      } else {
+        cart[key] = {
+          id: item.id,
+          name: getDisplayName(item),
+          pack: getPackLabel(item),
+          price: Number(item.price || 0),
+          img: getProductImg(item),
+          qty: next
+        };
+        if (cur === 0) showToast(`Added ${getDisplayName(item)}`);
+      }
+      saveCart();
+      renderApp();
+    };
+
+    window.toggleCartDrawer = function(open) {
+      const drawer = document.getElementById('cart-drawer');
+      if (!open) {
+        drawer.classList.add('hidden');
+        return;
+      }
+      const body = document.getElementById('cart-items-body');
+      const stats = getCartStats();
+      const entries = Object.values(cart).filter(x => x && x.qty > 0);
+      if (!entries.length) {
+        body.innerHTML = `
+          <div class="py-10 text-center space-y-2">
+            <div class="w-12 h-12 mx-auto rounded-full bg-gray-100 flex items-center justify-center text-gray-400 text-xl">
+              <i class="fa-solid fa-basket-shopping"></i>
+            </div>
+            <div class="text-sm font-bold text-gray-700">Your basket is empty</div>
+            <div class="text-xs text-gray-400">Tap + ADD on any product across the 4 varieties to test checkout.</div>
+          </div>`;
+      } else {
+        body.innerHTML = entries.map(e => `
+          <div class="flex items-center gap-3 p-2.5 rounded-2xl border border-gray-100 bg-white">
+            <img src="${escapeHtml(e.img)}" onerror="this.src='${FALLBACK_IMG}'" class="w-12 h-12 rounded-xl object-contain bg-gray-50 p-1 shrink-0" />
+            <div class="flex-1 min-w-0">
+              <div class="text-xs font-bold text-gray-900 truncate">${escapeHtml(e.name)}</div>
+              <div class="text-[10px] text-gray-400 font-semibold">${escapeHtml(e.pack)} • ₹${e.price}</div>
+            </div>
+            <div class="inline-flex items-center bg-emerald-600 text-white rounded-xl overflow-hidden text-xs font-extrabold">
+              <button onclick="updateCartQty(${e.id}, -1)" class="px-2.5 py-1.5 hover:bg-emerald-700">-</button>
+              <span class="px-1.5">${e.qty}</span>
+              <button onclick="updateCartQty(${e.id}, 1)" class="px-2.5 py-1.5 hover:bg-emerald-700">+</button>
+            </div>
+          </div>`).join('');
+      }
+      document.getElementById('cart-total-amount').textContent = `₹${stats.total.toFixed(0)}`;
+      drawer.classList.remove('hidden');
+    };
+
+    window.placeSampleWhatsAppOrder = function() {
+      const entries = Object.values(cart).filter(x => x && x.qty > 0);
+      if (!entries.length) return showToast('Add items first!');
+      const stats = getCartStats();
+      showToast(`Sample Order Ready: ${entries.length} items (₹${stats.total.toFixed(0)})`);
+      toggleCartDrawer(false);
+    };
+
+    window.toggleAddressDrawer = function(open) {
+      document.getElementById('address-drawer').classList.toggle('hidden', !open);
+    };
+
+    window.selectLocation = function(addr) {
+      selectedAddress = addr;
+      toggleAddressDrawer(false);
+      renderApp();
+      showToast('Delivery hub updated');
+    };
+
+    window.startVoiceSearch = function() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        const samples = ['aachi masala', 'idhayam oil', 'arokya milk', 'dairy milk', 'colgate'];
+        const pick = samples[Math.floor(Math.random() * samples.length)];
+        searchQuery = pick;
+        renderApp();
+        showToast(`Voice demo: "${pick}"`);
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'en-IN';
+      showToast('Listening... speak a product name');
+      rec.onresult = (ev) => {
+        searchQuery = ev.results[0][0].transcript || '';
+        renderApp();
+      };
+      rec.onerror = () => showToast('Mic unavailable — try typing');
+      rec.start();
+    };
+
+    window.switchVariety = function(v) {
+      currentVariety = v;
+      showSkeleton = false;
+      const skBtn = document.getElementById('skeleton-toggle-btn');
+      if (skBtn) skBtn.textContent = 'Show Shimmer';
+
+      for (let i = 1; i <= 4; i++) {
+        const d = document.getElementById(`desk-var-${i}`);
+        const m = document.getElementById(`mob-var-${i}`);
+        if (d) {
+          d.className = i === v
+            ? 'w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 bg-emerald-500/15 border-emerald-400/60'
+            : 'w-full text-left p-3.5 rounded-2xl border transition flex items-start gap-3 bg-slate-800/70 border-slate-700 hover:border-slate-500';
+          const badge = d.querySelector('div:first-child');
+          if (badge) badge.className = `w-9 h-9 rounded-xl ${i === v ? 'bg-emerald-500' : 'bg-slate-700'} text-white flex items-center justify-center font-extrabold text-sm shrink-0`;
+        }
+        if (m) {
+          m.className = i === v
+            ? 'px-2.5 py-1 rounded-full bg-emerald-500 text-white'
+            : 'px-2.5 py-1 rounded-full bg-slate-700 text-slate-200';
+        }
+      }
+      renderApp();
+    };
+
+    window.setPhoneWidth = function(w, btn) {
+      document.getElementById('phone-bezel').style.setProperty('--phone-width', w);
+      document.querySelectorAll('.width-btn').forEach(b => {
+        b.className = 'width-btn px-2.5 py-1 rounded-md text-slate-400 hover:text-white';
+      });
+      if (btn) btn.className = 'width-btn px-2.5 py-1 rounded-md bg-emerald-600 text-white';
+    };
+
+    window.toggleSkeletonPreview = function() {
+      showSkeleton = !showSkeleton;
+      const btn = document.getElementById('skeleton-toggle-btn');
+      if (btn) btn.textContent = showSkeleton ? 'Exit Shimmer' : 'Show Shimmer';
+      if (currentVariety !== 1) switchVariety(1);
+      else renderApp();
+    };
+
+    window.handleSearchInput = function(val) {
+      searchQuery = val;
+      renderApp(true);
+    };
+
+    function getFilteredProducts(limit = 36) {
+      let list = catalog;
+      const q = searchQuery.trim().toLowerCase();
+
+      if (q) {
+        list = list.filter(p =>
+          (p.title && p.title.toLowerCase().includes(q)) ||
+          (p.parsed_name && p.parsed_name.toLowerCase().includes(q)) ||
+          (p.category && p.category.toLowerCase().includes(q))
+        );
+      } else if (currentVariety === 1) {
+        if (selectedCategory) {
+          list = categoryGroups[selectedCategory] || [];
+        } else if (activeBottomTab === 'buyagain') {
+          list = [...catalog].sort((a, b) => (b.velocity_5yr_sold || 0) - (a.velocity_5yr_sold || 0));
+        } else if (activeBottomTab === 'offers' || activeSubTab === 'coupons') {
+          list = [...catalog].filter(p => getSavingsPercent(p) > 0).sort((a, b) => getSavingsPercent(b) - getSavingsPercent(a));
+        } else if (activeSubTab === 'lowprice') {
+          list = [...catalog].filter(p => Number(p.price || 0) > 0 && Number(p.price || 0) <= 50);
+        } else if (activeSubTab === 'beauty') {
+          list = catalog.filter(p => ['Skin Care, Cosmetics & Fragrances', 'Hair Care & Shampoos', 'Bath Soaps & Handwash', 'Feminine Hygiene & Care'].includes(p.category));
+        }
+      } else if (currentVariety === 2) {
+        list = categoryGroups[railCategory] || [];
+      } else if (currentVariety === 3) {
+        if (kiranaFilter === 'staples') list = catalog.filter(p => ['Rice, Dhall & Pulses', 'Atta, Flours & Sooji', 'Cooking Oils & Ghee', 'Spices, Masala & Seasonings'].includes(p.category));
+        else if (kiranaFilter === 'snacks') list = catalog.filter(p => ['Biscuits, Cakes & Bakery', 'Chocolates, Candies & Sweets', 'Snacks, Chips & Namkeen', 'Beverages, Juices & Water'].includes(p.category));
+        else if (kiranaFilter === 'care') list = catalog.filter(p => ['Bath Soaps & Handwash', 'Skin Care, Cosmetics & Fragrances', 'Hair Care & Shampoos', 'Oral Care & Toothpastes'].includes(p.category));
+        else if (kiranaFilter === 'pooja') list = catalog.filter(p => ['Pooja Needs & Agarbatti', 'Cleaning, Laundry & Pest Control'].includes(p.category));
+        else list = [...catalog].sort((a, b) => (b.velocity_5yr_sold || 0) - (a.velocity_5yr_sold || 0));
+      } else if (currentVariety === 4) {
+        list = [...catalog].sort((a, b) => (b.velocity_5yr_sold || 0) - (a.velocity_5yr_sold || 0));
+      }
+
+      return list.slice(0, limit);
+    }
+
+    function renderAddButton(p, compact = false) {
+      const entry = cart[String(p.id)];
+      const qty = entry ? entry.qty : 0;
+      if (qty > 0) {
+        return `
+          <div class="inline-flex items-center justify-between bg-emerald-600 text-white rounded-xl font-extrabold ${compact ? 'text-[11px] h-8 px-1' : 'text-xs h-8 w-full px-1.5'} shadow-xs">
+            <button onclick="event.stopPropagation(); updateCartQty(${p.id}, -1)" class="w-6 h-7 flex items-center justify-center rounded-lg hover:bg-emerald-700" aria-label="Decrease">−</button>
+            <span class="px-1">${qty}</span>
+            <button onclick="event.stopPropagation(); updateCartQty(${p.id}, 1)" class="w-6 h-7 flex items-center justify-center rounded-lg hover:bg-emerald-700" aria-label="Increase">+</button>
+          </div>`;
+      }
+      return `
+        <button onclick="event.stopPropagation(); updateCartQty(${p.id}, 1)" class="border border-emerald-600 text-emerald-700 bg-emerald-50/70 hover:bg-emerald-600 hover:text-white active:scale-95 transition font-extrabold rounded-xl ${compact ? 'text-[11px] h-8 px-3.5' : 'text-xs h-8 w-full'}">
+          ADD
+        </button>`;
+    }
+
+    // =========================================================================
+    // VARIETY 1: JIOMART QUICK STYLE (Matches User's 2 Uploaded Screenshots)
+    // =========================================================================
+    function renderVariety1() {
+      const theme = SUBTAB_THEMES[activeSubTab] || SUBTAB_THEMES.groceries;
+      const stats = getCartStats();
+      const q = searchQuery.trim();
+      const showGridMode = q.length > 0 || selectedCategory !== null || activeSubTab !== 'groceries' || activeBottomTab === 'buyagain' || activeBottomTab === 'offers';
+      const filtered = showGridMode ? getFilteredProducts(42) : [];
+
+      let bodyHtml = '';
+
+      if (showSkeleton) {
+        bodyHtml = `
+          <div class="p-3.5 space-y-4">
+            <div class="grid grid-cols-4 gap-2.5">
+              ${Array(4).fill('<div class="h-16 rounded-xl skeleton-box"></div>').join('')}
+            </div>
+            <div class="h-28 rounded-2xl skeleton-box"></div>
+            <div class="h-4 w-36 rounded skeleton-box"></div>
+            <div class="grid grid-cols-3 gap-2.5">
+              ${Array(6).fill(`
+                <div class="space-y-2">
+                  <div class="h-28 rounded-2xl skeleton-box"></div>
+                  <div class="h-3 w-4/5 rounded skeleton-box"></div>
+                  <div class="h-2.5 w-1/2 rounded skeleton-box"></div>
+                </div>`).join('')}
+            </div>
+          </div>`;
+      } else if (showGridMode) {
+        const heading = q
+          ? `Results for "${escapeHtml(q)}"`
+          : selectedCategory
+            ? selectedCategory
+            : activeBottomTab === 'buyagain'
+              ? 'Frequently Bought by Customers'
+              : activeBottomTab === 'offers' || activeSubTab === 'coupons'
+                ? 'Top Savings & Coupon Deals'
+                : activeSubTab === 'lowprice'
+                  ? 'Low Price Under ₹50'
+                  : 'Beauty & Personal Care';
+
+        bodyHtml = `
+          <div class="p-3.5 space-y-3 pb-24">
+            <div class="flex items-center justify-between gap-2">
+              <div class="flex items-center gap-2 min-w-0">
+                ${(selectedCategory || activeSubTab !== 'groceries' || activeBottomTab !== 'home') ? `
+                  <button onclick="selectedCategory=null; activeSubTab='groceries'; activeBottomTab='home'; searchQuery=''; renderApp();" class="w-8 h-8 rounded-full bg-gray-100 text-gray-700 flex items-center justify-center shrink-0" aria-label="Back to Aisles">
+                    <i class="fa-solid fa-arrow-left text-xs"></i>
+                  </button>` : ''}
+                <h2 class="text-sm font-extrabold text-gray-900 truncate">${heading}</h2>
+              </div>
+              <span class="text-[11px] font-bold text-gray-500 shrink-0">${filtered.length} items</span>
+            </div>
+
+            ${filtered.length === 0 ? `
+              <div class="py-12 text-center space-y-2">
+                <i class="fa-solid fa-magnifying-glass text-2xl text-gray-300"></i>
+                <div class="text-xs font-bold text-gray-600">No matching products found</div>
+              </div>
+            ` : `
+              <div class="grid grid-cols-3 gap-2.5">
+                ${filtered.map(p => {
+                  const pct = getSavingsPercent(p);
+                  return `
+                  <div class="bg-white border border-gray-100 rounded-2xl p-2 flex flex-col justify-between shadow-2xs">
+                    <div>
+                      <div class="relative aspect-square rounded-xl bg-gray-50/80 p-1.5 mb-1.5 flex items-center justify-center overflow-hidden">
+                        ${pct > 0 ? `<span class="absolute top-1 left-1 bg-rose-600 text-white text-[8px] font-extrabold px-1.5 py-0.5 rounded-md">${pct}% OFF</span>` : ''}
+                        <img src="${escapeHtml(getProductImg(p))}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="max-h-full max-w-full object-contain" />
+                      </div>
+                      <div class="inline-block px-1.5 py-0.5 rounded bg-gray-100 text-gray-600 text-[9px] font-bold mb-1">${escapeHtml(getPackLabel(p))}</div>
+                      <div class="text-[11px] font-bold text-gray-900 leading-tight line-clamp-2 min-h-[28px]">${escapeHtml(getDisplayName(p))}</div>
+                    </div>
+                    <div class="mt-2 space-y-1.5">
+                      <div class="flex items-baseline gap-1">
+                        <span class="text-xs font-extrabold text-gray-900">₹${Number(p.price || 0).toFixed(0)}</span>
+                        ${Number(p.mrp || 0) > Number(p.price || 0) ? `<span class="text-[10px] text-gray-400 line-through">₹${Number(p.mrp).toFixed(0)}</span>` : ''}
+                      </div>
+                      ${renderAddButton(p)}
+                    </div>
+                  </div>`;
+                }).join('')}
+              </div>`}
+          </div>`;
+      } else {
+        // BENTO GROCERY LANDING (Mirrors Screenshot 2 layout!)
+        bodyHtml = `
+          <div class="pb-24">
+            <!-- Quick Trending 3-card Row -->
+            <div class="px-3.5 pt-3.5 pb-2">
+              <div class="flex items-center justify-between mb-2">
+                <h2 class="text-xs font-extrabold text-gray-900 uppercase tracking-wide">Quick Trending</h2>
+                <button onclick="activeBottomTab='buyagain'; renderApp();" class="text-[11px] font-bold text-emerald-700">See All →</button>
+              </div>
+              <div class="grid grid-cols-3 gap-2">
+                <button onclick="selectedCategory='Spices, Masala & Seasonings'; renderApp();" class="text-left rounded-2xl p-2.5 bg-gradient-to-b from-amber-100 to-orange-50 border border-amber-200/70 flex flex-col justify-between h-32 active:scale-95 transition">
+                  <span class="text-[10px] font-extrabold text-amber-900 leading-tight">Masala &amp; Curry Combos</span>
+                  <img src="${escapeHtml(getCategoryRepImage('Spices, Masala & Seasonings'))}" onerror="this.src='${FALLBACK_IMG}'" class="w-14 h-14 object-contain mx-auto rounded-lg" />
+                  <span class="text-[9px] font-bold text-amber-800 bg-white/80 px-1.5 py-0.5 rounded-full text-center">From ₹10</span>
+                </button>
+                <button onclick="selectedCategory='Cooking Oils & Ghee'; renderApp();" class="text-left rounded-2xl p-2.5 bg-gradient-to-b from-emerald-100 to-teal-50 border border-emerald-200/70 flex flex-col justify-between h-32 active:scale-95 transition">
+                  <span class="text-[10px] font-extrabold text-emerald-900 leading-tight">Oil &amp; Ghee Super Saver</span>
+                  <img src="${escapeHtml(getCategoryRepImage('Cooking Oils & Ghee'))}" onerror="this.src='${FALLBACK_IMG}'" class="w-14 h-14 object-contain mx-auto rounded-lg" />
+                  <span class="text-[9px] font-bold text-emerald-800 bg-white/80 px-1.5 py-0.5 rounded-full text-center">15 min delivery</span>
+                </button>
+                <button onclick="selectedCategory='Dairy, Milk & Butter'; renderApp();" class="text-left rounded-2xl p-2.5 bg-gradient-to-b from-sky-100 to-cyan-50 border border-sky-200/70 flex flex-col justify-between h-32 active:scale-95 transition">
+                  <span class="text-[10px] font-extrabold text-sky-900 leading-tight">Morning Milk &amp; Fresh</span>
+                  <img src="${escapeHtml(getCategoryRepImage('Dairy, Milk & Butter'))}" onerror="this.src='${FALLBACK_IMG}'" class="w-14 h-14 object-contain mx-auto rounded-lg" />
+                  <span class="text-[9px] font-bold text-sky-800 bg-white/80 px-1.5 py-0.5 rounded-full text-center">Daily Fresh</span>
+                </button>
+              </div>
+            </div>
+
+            <!-- Slim Super Saver Deal Banner -->
+            <div class="px-3.5 py-2">
+              <button onclick="activeBottomTab='offers'; renderApp();" class="w-full rounded-2xl px-3.5 py-2.5 bg-gradient-to-r from-blue-600 via-indigo-600 to-violet-600 text-white flex items-center justify-between shadow-sm active:scale-[0.99] transition">
+                <div class="text-left">
+                  <div class="text-[10px] font-bold uppercase tracking-wider text-blue-100">Rani Express Special</div>
+                  <div class="text-xs font-extrabold">SUPER SAVER DEALS • UP TO 40% OFF</div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-amber-400 text-amber-950 text-[10px] font-extrabold shrink-0">Explore</span>
+              </button>
+            </div>
+
+            <!-- Sectioned 4-Column Category Bento Grids (Screenshot 2 Architecture!) -->
+            <div class="px-3.5 space-y-5 mt-2">
+              ${BENTO_SECTIONS.map(sec => `
+                <section>
+                  <div class="flex items-center justify-between mb-2">
+                    <h3 class="text-[13px] font-extrabold text-gray-900">${escapeHtml(sec.section)}</h3>
+                    <span class="text-[10px] font-bold text-gray-400">${sec.items.length} aisles</span>
+                  </div>
+                  <div class="grid grid-cols-4 gap-2">
+                    ${sec.items.map(it => `
+                      <button onclick="selectedCategory='${it.cat.replace(/'/g, "\\'")}'; renderApp();" class="flex flex-col items-center text-center group active:scale-95 transition">
+                        <div class="w-full aspect-square rounded-2xl p-1.5 flex items-center justify-center overflow-hidden border border-black/5" style="background: ${sec.accent}">
+                          <img src="${escapeHtml(getCategoryRepImage(it.cat))}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="max-h-full max-w-full object-contain group-hover:scale-105 transition" />
+                        </div>
+                        <span class="mt-1 text-[10px] font-bold text-gray-700 leading-tight line-clamp-2">${escapeHtml(it.label)}</span>
+                      </button>`).join('')}
+                  </div>
+                </section>`).join('')}
+            </div>
+          </div>`;
+      }
+
+      return `
+        <!-- VARIETY 1 HEADER (Themed Top Bar + Curved Channel Tabs + 15-min ETA + Address + Pill Search + 4 Sub-tabs) -->
+        <div class="shrink-0 transition-colors duration-300" style="background: ${theme.headerGradient}">
+          <!-- Top Curved Channel Switcher -->
+          <div class="px-3 pt-2.5 pb-1.5 flex items-center gap-1.5 text-[11px] font-extrabold">
+            <button onclick="activeModeTab='quick'; renderApp();" class="quick-mode-tab ${activeModeTab==='quick'?'active':'bg-white/25 text-white'} flex-1 py-1.5 rounded-t-xl rounded-b-lg flex items-center justify-center gap-1">
+              <i class="fa-solid fa-bolt text-amber-500"></i> Quick
+            </button>
+            <button onclick="activeModeTab='mega'; activeBottomTab='buyagain'; renderApp();" class="quick-mode-tab ${activeModeTab==='mega'?'active':'bg-white/25 text-white'} flex-1 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              RANI MEGA
+            </button>
+            <button onclick="activeModeTab='shopall'; selectedCategory=null; activeSubTab='groceries'; activeBottomTab='home'; renderApp();" class="quick-mode-tab ${activeModeTab==='shopall'?'active':'bg-white/25 text-white'} flex-1 py-1.5 rounded-xl flex items-center justify-center gap-1">
+              Shop All
+            </button>
+          </div>
+
+          <!-- Delivery ETA + Profile Row -->
+          <div class="px-3.5 pt-1 flex items-center justify-between">
+            <div class="min-w-0 pr-2">
+              <div class="text-[10px] font-bold uppercase tracking-wider opacity-80" style="color: ${theme.textDark}">Delivery in</div>
+              <div class="text-lg font-extrabold leading-none" style="color: ${theme.textDark}">15 mins</div>
+              <button onclick="toggleAddressDrawer(true)" class="mt-0.5 flex items-center gap-1 text-[11px] font-bold max-w-[270px] truncate" style="color: ${theme.textDark}">
+                <span class="truncate">${escapeHtml(selectedAddress)}</span>
+                <i class="fa-solid fa-chevron-down text-[9px] shrink-0"></i>
+              </button>
+            </div>
+            <button onclick="showToast('Logged in as Customer • Melatheru')" class="w-9 h-9 rounded-full bg-white/80 backdrop-blur text-gray-700 flex items-center justify-center shadow-xs shrink-0" aria-label="Profile">
+              <i class="fa-solid fa-user text-xs"></i>
+            </button>
+          </div>
+
+          <!-- Search Pill + Voice Mic -->
+          <div class="px-3.5 pt-2.5 pb-2">
+            <div class="flex items-center bg-white rounded-2xl px-3.5 py-2.5 shadow-sm border border-black/5 gap-2.5">
+              <i class="fa-solid fa-magnifying-glass text-gray-500 text-sm"></i>
+              <input id="v1-search" type="text" value="${escapeHtml(searchQuery)}" oninput="handleSearchInput(this.value)"
+                placeholder='Search for "personal care", "aachi", "rice"'
+                class="flex-1 text-xs font-semibold text-gray-800 placeholder:text-gray-400 focus:outline-none bg-transparent" />
+              ${searchQuery ? `<button onclick="searchQuery=''; renderApp();" class="text-gray-400 hover:text-gray-600"><i class="fa-solid fa-circle-xmark"></i></button>` : ''}
+              <div class="w-px h-4 bg-gray-200"></div>
+              <button onclick="startVoiceSearch()" class="text-gray-700 hover:text-emerald-700" aria-label="Voice search">
+                <i class="fa-solid fa-microphone text-sm"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- 4 Horizontal Icon Sub-Tabs with Active Underline (Exact Screenshot 1 & 2 Pattern) -->
+          <div class="grid grid-cols-4 px-2 pt-1 text-[11px] font-bold" style="color: ${theme.textDark}">
+            <button onclick="activeSubTab='lowprice'; selectedCategory=null; activeBottomTab='home'; renderApp();" class="pb-2 flex flex-col items-center gap-1 relative ${activeSubTab==='lowprice'?'font-extrabold':'opacity-75'}">
+              <i class="fa-solid fa-bag-shopping text-sm"></i>
+              <span>Low Price</span>
+              ${activeSubTab==='lowprice' ? `<span class="absolute bottom-0 left-3 right-3 h-[3px] rounded-full" style="background:${theme.textDark}"></span>` : ''}
+            </button>
+            <button onclick="activeSubTab='groceries'; selectedCategory=null; activeBottomTab='home'; renderApp();" class="pb-2 flex flex-col items-center gap-1 relative ${activeSubTab==='groceries'?'font-extrabold':'opacity-75'}">
+              <i class="fa-solid fa-basket-shopping text-sm"></i>
+              <span>Groceries</span>
+              ${activeSubTab==='groceries' ? `<span class="absolute bottom-0 left-3 right-3 h-[3px] rounded-full" style="background:${theme.textDark}"></span>` : ''}
+            </button>
+            <button onclick="activeSubTab='coupons'; selectedCategory=null; activeBottomTab='home'; renderApp();" class="pb-2 flex flex-col items-center gap-1 relative ${activeSubTab==='coupons'?'font-extrabold':'opacity-75'}">
+              <i class="fa-solid fa-ticket text-sm"></i>
+              <span>Coupons</span>
+              ${activeSubTab==='coupons' ? `<span class="absolute bottom-0 left-3 right-3 h-[3px] rounded-full" style="background:${theme.textDark}"></span>` : ''}
+            </button>
+            <button onclick="activeSubTab='beauty'; selectedCategory=null; activeBottomTab='home'; renderApp();" class="pb-2 flex flex-col items-center gap-1 relative ${activeSubTab==='beauty'?'font-extrabold':'opacity-75'}">
+              <i class="fa-solid fa-spray-can-sparkles text-sm"></i>
+              <span>Beauty</span>
+              ${activeSubTab==='beauty' ? `<span class="absolute bottom-0 left-3 right-3 h-[3px] rounded-full" style="background:${theme.textDark}"></span>` : ''}
+            </button>
+          </div>
+        </div>
+
+        <!-- SCROLLABLE CONTENT BODY -->
+        <div class="flex-1 overflow-y-auto scrollbar-none bg-white">${bodyHtml}</div>
+
+        <!-- FLOATING PILL BOTTOM NAVIGATION BAR (Screenshot 1 Pattern) -->
+        <div class="absolute bottom-3 left-3 right-3 z-30 flex items-center gap-2 pointer-events-none">
+          <div class="pointer-events-auto flex-1 bg-white/95 backdrop-blur-md border border-gray-200/90 shadow-xl rounded-full px-2 py-1.5 grid grid-cols-4 text-[10px] font-bold text-gray-500">
+            <button onclick="activeBottomTab='home'; selectedCategory=null; activeSubTab='groceries'; searchQuery=''; renderApp();" class="py-1 rounded-full flex flex-col items-center gap-0.5 ${activeBottomTab==='home'&&!selectedCategory?'bg-gray-100 text-rose-600 font-extrabold':''}">
+              <i class="fa-solid fa-house text-xs"></i>
+              <span>Home</span>
+            </button>
+            <button onclick="activeBottomTab='categories'; selectedCategory=null; activeSubTab='groceries'; searchQuery=''; renderApp();" class="py-1 rounded-full flex flex-col items-center gap-0.5 ${activeBottomTab==='categories'||selectedCategory?'bg-gray-100 text-emerald-700 font-extrabold':''}">
+              <i class="fa-solid fa-border-all text-xs"></i>
+              <span>Categories</span>
+            </button>
+            <button onclick="activeBottomTab='buyagain'; selectedCategory=null; renderApp();" class="py-1 rounded-full flex flex-col items-center gap-0.5 ${activeBottomTab==='buyagain'?'bg-gray-100 text-emerald-700 font-extrabold':''}">
+              <i class="fa-solid fa-rotate-left text-xs"></i>
+              <span>Buy Again</span>
+            </button>
+            <button onclick="activeBottomTab='offers'; selectedCategory=null; renderApp();" class="py-1 rounded-full flex flex-col items-center gap-0.5 ${activeBottomTab==='offers'?'bg-gray-100 text-amber-700 font-extrabold':''}">
+              <i class="fa-solid fa-percent text-xs"></i>
+              <span>Offers</span>
+            </button>
+          </div>
+
+          <!-- Floating Right Brand / Live Cart Spotlight Pill -->
+          <button onclick="toggleCartDrawer(true)" class="pointer-events-auto relative w-14 h-14 rounded-full bg-gradient-to-br from-rose-50 to-amber-50 border-2 border-emerald-500 shadow-xl flex flex-col items-center justify-center shrink-0 active:scale-95 transition" aria-label="Open Cart">
+            <i class="fa-solid fa-basket-shopping text-emerald-700 text-sm"></i>
+            <span class="text-[9px] font-extrabold text-emerald-800 leading-tight mt-0.5">${stats.count > 0 ? '₹'+stats.total.toFixed(0) : 'Basket'}</span>
+            ${stats.count > 0 ? `<span class="absolute -top-1 -right-1 w-5 h-5 rounded-full bg-rose-600 text-white text-[10px] font-extrabold flex items-center justify-center shadow">${stats.count}</span>` : ''}
+          </button>
+        </div>`;
+    }
+
+    // =========================================================================
+    // VARIETY 2: BLINKIT / ZEPTO SPLIT-RAIL INSTANT BROWSE
+    // =========================================================================
+    function renderVariety2() {
+      const stats = getCartStats();
+      const filtered = getFilteredProducts(40);
+      return `
+        <!-- TOP BAR -->
+        <div class="shrink-0 bg-white border-b border-gray-100 px-3.5 pt-3 pb-2.5 space-y-2">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="flex items-center gap-1.5">
+                <span class="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 text-[10px] font-extrabold">⚡ 15 MINS</span>
+                <span class="text-xs font-extrabold text-gray-900">Rani Express</span>
+              </div>
+              <button onclick="toggleAddressDrawer(true)" class="text-[11px] font-semibold text-gray-500 truncate max-w-[260px] flex items-center gap-1 mt-0.5">
+                <span class="truncate">${escapeHtml(selectedAddress)}</span>
+                <i class="fa-solid fa-caret-down"></i>
+              </button>
+            </div>
+            <button onclick="toggleCartDrawer(true)" class="relative px-3 py-1.5 rounded-xl bg-emerald-600 text-white text-xs font-extrabold flex items-center gap-1.5">
+              <i class="fa-solid fa-bag-shopping"></i>
+              <span>${stats.count}</span>
+            </button>
+          </div>
+          <div class="flex items-center bg-gray-100 rounded-xl px-3 py-2 gap-2">
+            <i class="fa-solid fa-magnifying-glass text-gray-400 text-xs"></i>
+            <input id="v2-search" type="text" value="${escapeHtml(searchQuery)}" oninput="handleSearchInput(this.value)"
+              placeholder="Search all 7,682 items..." class="flex-1 bg-transparent text-xs font-semibold text-gray-800 focus:outline-none" />
+            <button onclick="startVoiceSearch()" class="text-gray-500"><i class="fa-solid fa-microphone text-xs"></i></button>
+          </div>
+        </div>
+
+        <!-- SPLIT RAIL + RIGHT PRODUCT FEED -->
+        <div class="flex-1 flex min-h-0">
+          <!-- Left Category Rail (28 Categories) -->
+          <div class="w-[82px] shrink-0 bg-gray-50 border-r border-gray-100 overflow-y-auto scrollbar-none py-1.5">
+            ${ALL_28_CATEGORIES.map(cat => {
+              const active = railCategory === cat && !searchQuery;
+              return `
+              <button onclick="railCategory='${cat.replace(/'/g, "\\'")}'; searchQuery=''; renderApp();" class="relative w-full px-1.5 py-2.5 flex flex-col items-center text-center gap-1 transition ${active ? 'bg-white' : 'opacity-80 hover:opacity-100'}">
+                ${active ? `<span class="absolute left-0 top-2 bottom-2 w-1 rounded-r-full bg-emerald-600"></span>` : ''}
+                <div class="w-11 h-11 rounded-2xl ${active ? 'bg-emerald-50 ring-2 ring-emerald-500/30' : 'bg-white'} p-1 flex items-center justify-center border border-gray-100">
+                  <img src="${escapeHtml(getCategoryRepImage(cat))}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="max-h-full max-w-full object-contain rounded-lg" />
+                </div>
+                <span class="text-[9px] leading-tight line-clamp-2 ${active ? 'font-extrabold text-emerald-800' : 'font-semibold text-gray-600'}">${escapeHtml(cat.split(',')[0].split('&')[0].trim())}</span>
+              </button>`;
+            }).join('')}
+          </div>
+
+          <!-- Right Dense 2-Column Product Feed -->
+          <div class="flex-1 overflow-y-auto scrollbar-none p-2.5 pb-24 bg-white">
+            <div class="flex items-center justify-between mb-2 sticky top-0 bg-white/95 backdrop-blur py-1 z-10">
+              <h2 class="text-xs font-extrabold text-gray-900 truncate pr-2">${searchQuery ? 'Search Results' : escapeHtml(railCategory)}</h2>
+              <span class="text-[10px] font-bold text-emerald-700 shrink-0">${(categoryGroups[railCategory] || []).length} total</span>
+            </div>
+            <div class="grid grid-cols-2 gap-2">
+              ${filtered.map(p => `
+                <div class="border border-gray-100 rounded-2xl p-2 flex flex-col justify-between bg-white shadow-2xs">
+                  <div>
+                    <div class="aspect-square rounded-xl bg-gray-50 p-2 mb-1.5 flex items-center justify-center relative">
+                      <img src="${escapeHtml(getProductImg(p))}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="max-h-full max-w-full object-contain" />
+                      <span class="absolute bottom-1 left-1 px-1.5 py-0.5 rounded bg-white/90 text-[9px] font-bold text-gray-600 shadow-2xs">${escapeHtml(getPackLabel(p))}</span>
+                    </div>
+                    <div class="text-[11px] font-bold text-gray-900 leading-tight line-clamp-2 min-h-[28px]">${escapeHtml(getDisplayName(p))}</div>
+                  </div>
+                  <div class="mt-2 flex items-center justify-between gap-1">
+                    <div>
+                      <div class="text-xs font-extrabold text-gray-900">₹${Number(p.price||0).toFixed(0)}</div>
+                      ${Number(p.mrp||0) > Number(p.price||0) ? `<div class="text-[9px] text-gray-400 line-through">₹${Number(p.mrp).toFixed(0)}</div>` : ''}
+                    </div>
+                    ${renderAddButton(p, true)}
+                  </div>
+                </div>`).join('')}
+            </div>
+          </div>
+        </div>
+
+        ${stats.count > 0 ? `
+          <div class="absolute bottom-3 left-3 right-3 z-30">
+            <button onclick="toggleCartDrawer(true)" class="w-full py-3 px-4 rounded-2xl bg-emerald-600 text-white shadow-xl flex items-center justify-between text-xs font-extrabold">
+              <span>${stats.count} items • ₹${stats.total.toFixed(0)}</span>
+              <span>View Basket <i class="fa-solid fa-chevron-right ml-1"></i></span>
+            </button>
+          </div>` : ''}`;
+    }
+
+    // =========================================================================
+    // VARIETY 3: KIRANA VISUAL STORIES & BRANDS
+    // =========================================================================
+    function renderVariety3() {
+      const stats = getCartStats();
+      const filtered = getFilteredProducts(30);
+      return `
+        <div class="shrink-0 bg-gradient-to-br from-emerald-800 via-emerald-700 to-teal-700 text-white px-4 pt-3.5 pb-4 rounded-b-3xl shadow-md">
+          <div class="flex items-center justify-between">
+            <div>
+              <div class="text-[10px] font-bold uppercase tracking-widest text-amber-300">Rani Hyper Market</div>
+              <div class="text-sm font-extrabold">Family Provision Store • 15m</div>
+            </div>
+            <button onclick="toggleCartDrawer(true)" class="px-3 py-1.5 rounded-full bg-white text-emerald-900 text-xs font-extrabold flex items-center gap-1.5 shadow">
+              <i class="fa-solid fa-basket-shopping text-emerald-700"></i> ₹${stats.total.toFixed(0)}
+            </button>
+          </div>
+          <div class="mt-3 flex items-center bg-white rounded-2xl px-3.5 py-2.5 gap-2 text-gray-800">
+            <i class="fa-solid fa-magnifying-glass text-emerald-600 text-xs"></i>
+            <input id="v3-search" type="text" value="${escapeHtml(searchQuery)}" oninput="handleSearchInput(this.value)"
+              placeholder="Search brand, item, pack size..." class="flex-1 text-xs font-semibold focus:outline-none" />
+            ${searchQuery ? `<button onclick="searchQuery=''; renderApp();" class="text-gray-400"><i class="fa-solid fa-xmark"></i></button>` : ''}
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto scrollbar-none bg-[#FAF7F2] pb-24">
+          <!-- Brand Bubbles (Stories Pattern) -->
+          <div class="px-3.5 pt-3.5">
+            <div class="text-[11px] font-extrabold text-gray-700 uppercase tracking-wider mb-2">Tap Your Trusted Brands</div>
+            <div class="flex items-center gap-3 overflow-x-auto scrollbar-none pb-1">
+              ${POPULAR_BRANDS.map(b => `
+                <button onclick="searchQuery='${b.query}'; renderApp();" class="flex flex-col items-center gap-1 shrink-0 active:scale-95 transition">
+                  <div class="w-14 h-14 rounded-full p-0.5 border-2" style="border-color: ${b.color}">
+                    <div class="w-full h-full rounded-full flex items-center justify-center text-white font-extrabold text-[11px]" style="background: ${b.color}">
+                      ${escapeHtml(b.name)}
+                    </div>
+                  </div>
+                  <span class="text-[10px] font-bold text-gray-700">${escapeHtml(b.name)}</span>
+                </button>`).join('')}
+            </div>
+          </div>
+
+          <!-- Segmented Filter Pills -->
+          <div class="px-3.5 pt-3 flex items-center gap-2 overflow-x-auto scrollbar-none">
+            ${[['all','All Bestsellers'],['staples','🌾 Kitchen Staples'],['snacks','🍪 Snacks & Tea'],['care','🧼 Personal Care'],['pooja','🪔 Pooja & Clean']].map(([id, lbl]) => `
+              <button onclick="kiranaFilter='${id}'; searchQuery=''; renderApp();" class="px-3.5 py-1.5 rounded-full text-xs font-extrabold shrink-0 transition ${kiranaFilter===id && !searchQuery ? 'bg-amber-500 text-white shadow-sm' : 'bg-white text-gray-700 border border-amber-200/80'}">${lbl}</button>
+            `).join('')}
+          </div>
+
+          <!-- Comfort-Readability Cards -->
+          <div class="p-3.5 grid grid-cols-2 gap-3">
+            ${filtered.map(p => {
+              const save = Math.max(0, Number(p.mrp||0) - Number(p.price||0));
+              return `
+              <div class="bg-white rounded-2xl p-2.5 border border-amber-100 shadow-2xs flex flex-col justify-between">
+                <div>
+                  <div class="aspect-[4/3] rounded-xl bg-amber-50/40 p-2 mb-2 flex items-center justify-center relative">
+                    ${save >= 2 ? `<span class="absolute top-1.5 left-1.5 px-1.5 py-0.5 rounded-md bg-emerald-600 text-white text-[9px] font-extrabold">Save ₹${save.toFixed(0)}</span>` : ''}
+                    <img src="${escapeHtml(getProductImg(p))}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="max-h-full max-w-full object-contain" />
+                  </div>
+                  <div class="text-[10px] font-bold text-amber-700 truncate">${escapeHtml(p.category || 'Grocery')}</div>
+                  <div class="text-xs font-extrabold text-gray-900 leading-snug line-clamp-2 mt-0.5">${escapeHtml(getDisplayName(p))}</div>
+                  <div class="text-[10px] font-semibold text-gray-500 mt-0.5">${escapeHtml(getPackLabel(p))}</div>
+                </div>
+                <div class="mt-2.5 pt-2 border-t border-gray-100 flex items-center justify-between">
+                  <div class="text-sm font-extrabold text-gray-900">₹${Number(p.price||0).toFixed(0)}</div>
+                  ${renderAddButton(p, true)}
+                </div>
+              </div>`;
+            }).join('')}
+          </div>
+        </div>`;
+    }
+
+    // =========================================================================
+    // VARIETY 4: EXPRESS COMPACT LIST (Power Shopper / High Density)
+    // =========================================================================
+    function renderVariety4() {
+      const stats = getCartStats();
+      const filtered = getFilteredProducts(45);
+      const quickChips = ['rice', 'oil', 'masala', 'milk', 'tea', 'soap', 'biscuit', 'egg'];
+      return `
+        <div class="shrink-0 bg-slate-900 text-white px-4 pt-3.5 pb-3 space-y-2.5">
+          <div class="flex items-center justify-between">
+            <div class="flex items-center gap-2">
+              <div class="w-7 h-7 rounded-lg bg-emerald-500 flex items-center justify-center font-extrabold text-xs">R</div>
+              <div>
+                <div class="text-xs font-extrabold">Express Grocery List</div>
+                <div class="text-[10px] text-slate-400">6-7 items per view • Zero clutter</div>
+              </div>
+            </div>
+            <span class="px-2 py-0.5 rounded-full bg-emerald-500/20 text-emerald-300 text-[10px] font-bold">15 min</span>
+          </div>
+          <div class="flex items-center bg-slate-800 rounded-xl px-3 py-2 gap-2 border border-slate-700">
+            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs"></i>
+            <input id="v4-search" type="text" value="${escapeHtml(searchQuery)}" oninput="handleSearchInput(this.value)"
+              placeholder="Type item name (e.g. pond, aachi, 1kg)..." class="flex-1 bg-transparent text-xs font-semibold text-white placeholder:text-slate-400 focus:outline-none" />
+            ${searchQuery ? `<button onclick="searchQuery=''; renderApp();" class="text-slate-400"><i class="fa-solid fa-xmark"></i></button>` : ''}
+          </div>
+          <div class="flex items-center gap-1.5 overflow-x-auto scrollbar-none pb-0.5">
+            ${quickChips.map(c => `
+              <button onclick="searchQuery='${c}'; renderApp();" class="px-2.5 py-1 rounded-lg text-[10px] font-bold uppercase tracking-wide shrink-0 ${searchQuery.toLowerCase()===c ? 'bg-emerald-500 text-white' : 'bg-slate-800 text-slate-300'}">${c}</button>
+            `).join('')}
+          </div>
+        </div>
+
+        <div class="flex-1 overflow-y-auto scrollbar-none bg-white divide-y divide-gray-100 pb-24">
+          ${filtered.map(p => `
+            <div class="px-3.5 py-2.5 flex items-center gap-3 hover:bg-gray-50">
+              <img src="${escapeHtml(getProductImg(p))}" loading="lazy" onerror="this.src='${FALLBACK_IMG}'" class="w-12 h-12 rounded-xl object-contain bg-gray-50 p-1 border border-gray-100 shrink-0" />
+              <div class="flex-1 min-w-0">
+                <div class="text-xs font-extrabold text-gray-900 truncate">${escapeHtml(getDisplayName(p))}</div>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  <span class="px-1.5 py-0.5 rounded bg-slate-100 text-slate-700 text-[9px] font-bold">${escapeHtml(getPackLabel(p))}</span>
+                  <span class="text-[10px] text-gray-400 truncate">${escapeHtml((p.category || '').split(',')[0])}</span>
+                </div>
+              </div>
+              <div class="text-right shrink-0 flex items-center gap-2.5">
+                <div>
+                  <div class="text-xs font-extrabold text-gray-900">₹${Number(p.price||0).toFixed(0)}</div>
+                  ${Number(p.mrp||0) > Number(p.price||0) ? `<div class="text-[9px] text-gray-400 line-through">₹${Number(p.mrp).toFixed(0)}</div>` : ''}
+                </div>
+                ${renderAddButton(p, true)}
+              </div>
+            </div>`).join('')}
+        </div>
+
+        ${stats.count > 0 ? `
+          <div class="absolute bottom-3 left-3 right-3 z-30">
+            <button onclick="toggleCartDrawer(true)" class="w-full py-3 px-4 rounded-2xl bg-slate-900 text-white shadow-xl flex items-center justify-between text-xs font-extrabold">
+              <span>${stats.count} items in list • ₹${stats.total.toFixed(0)}</span>
+              <span class="text-emerald-400">Checkout →</span>
+            </button>
+          </div>` : ''}`;
+    }
+
+    function renderApp(preserveFocus = false) {
+      const root = document.getElementById('app-root');
+      let focusedId = preserveFocus && document.activeElement ? document.activeElement.id : null;
+      let selStart = preserveFocus && document.activeElement && typeof document.activeElement.selectionStart === 'number'
+        ? document.activeElement.selectionStart : null;
+
+      if (currentVariety === 1) root.innerHTML = renderVariety1();
+      else if (currentVariety === 2) root.innerHTML = renderVariety2();
+      else if (currentVariety === 3) root.innerHTML = renderVariety3();
+      else root.innerHTML = renderVariety4();
+
+      if (focusedId) {
+        const el = document.getElementById(focusedId);
+        if (el) {
+          el.focus();
+          if (selStart !== null && el.setSelectionRange) el.setSelectionRange(selStart, selStart);
+        }
+      }
+    }
+
+    async function init() {
+      const lanEl = document.getElementById('lan-url-display');
+      if (lanEl && window.location.hostname && window.location.hostname !== 'localhost' && window.location.hostname !== '127.0.0.1') {
+        lanEl.textContent = window.location.href;
+      }
+
+      const params = new URLSearchParams(window.location.search);
+      const vParam = parseInt(params.get('variant') || '1', 10);
+      if (vParam >= 1 && vParam <= 4) currentVariety = vParam;
+
+      try {
+        const res = await fetch('products_catalog.json?v=20261205');
+        const raw = await res.json();
+        catalog = raw.filter(p => p && !['25121', '25122', '25133'].includes(String(p.id)));
+        categoryGroups = {};
+        for (const p of catalog) {
+          const cat = p.category || 'General Grocery & Staples';
+          if (!categoryGroups[cat]) categoryGroups[cat] = [];
+          categoryGroups[cat].push(p);
+        }
+        // Sort each category by sales velocity so representative tiles show best-selling products
+        for (const c of Object.keys(categoryGroups)) {
+          categoryGroups[c].sort((a, b) => (b.velocity_5yr_sold || 0) - (a.velocity_5yr_sold || 0));
+        }
+        const badge = document.getElementById('catalog-count-pill');
+        if (badge) badge.textContent = `${catalog.length.toLocaleString('en-IN')} products`;
+      } catch (err) {
+        console.error('Failed to load products_catalog.json:', err);
+      }
+
+      switchVariety(currentVariety);
+    }
+
+    init();
+  </script>
+</body>
+</html>

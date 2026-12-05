@@ -878,171 +878,187 @@
 
   
     /* ================================================================
-       📱 NATIVE MOBILE APPLICATION UI STYLESHEET (Flipkart / Amazon App Experience)
+       📱 NATIVE MOBILE SPLIT-RAIL & QUICK-COMMERCE APP STYLESHEET
+       (Variety 2 Split-Rail + Reference Image Express Header & Visual Categories)
        ================================================================ */
     @media (max-width: 767px) {
-      /* Smooth native-app font rendering and no overscroll bounce */
+      /* Smooth native-app font rendering */
       body {
-        background: #F4F6F8 !important;
-        padding-bottom: 74px !important;
+        background: #FFFFFF !important;
+        padding-bottom: 68px !important;
         -webkit-tap-highlight-color: transparent !important;
       }
 
-      /* Native App Header Bar */
-      header {
-        position: sticky !important;
-        top: 0 !important;
-        background: rgba(255, 255, 255, 0.98) !important;
-        backdrop-filter: blur(20px) !important;
-        -webkit-backdrop-filter: blur(20px) !important;
-        border-bottom: 1px solid #E5E7EB !important;
-        padding: 8px 12px !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
-        z-index: 45 !important;
-      }
-      #store-title {
-        font-size: 15px !important;
-        font-weight: 900 !important;
-        letter-spacing: -0.3px !important;
-      }
-      #store-tagline {
+      /* On mobile, replace bulky desktop top walls with Express Mint Header + instant Split-Rail */
+      #announcement-banner,
+      body > .orb,
+      div.relative.z-10 > header,
+      #mobile-search-bar,
+      section:has(#hero-store-name),
+      section:has([onclick*="selectCategory('milk')"]),
+      #brands-section,
+      section:has(.cat-pill),
+      #karthigai-festival-banner,
+      #zero-waste-shelf,
+      #blockbuster-deals-banner {
         display: none !important;
       }
 
-      /* App-style Mobile Search Bar (Directly beneath header) */
-      #mobile-search-bar {
+      /* Mint Express Header Card (Reference Image Top Bar) */
+      #mobile-express-header {
         display: block !important;
         position: sticky !important;
-        top: 54px !important;
-        z-index: 44 !important;
-        padding: 8px 12px !important;
-        background: #FFFFFF !important;
-        border-bottom: 1px solid #E5E7EB !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
+        top: 0 !important;
+        z-index: 46 !important;
+        background: linear-gradient(180deg, #0D8A4E 0%, #BCECD4 100%) !important;
+        box-shadow: 0 2px 10px rgba(6, 78, 59, 0.12) !important;
       }
-      #mobile-search-bar input {
+
+      /* Variety 2 Split-Rail Container */
+      main.max-w-7xl {
+        padding: 0 !important;
+        margin: 0 !important;
+        max-width: 100vw !important;
+      }
+
+      #store-split-shell {
+        display: flex !important;
+        flex-direction: row !important;
+        align-items: flex-start !important;
         width: 100% !important;
-        height: 38px !important;
-        border-radius: 10px !important;
-        padding: 0 42px 0 36px !important;
-        border: 1px solid #D1D5DB !important;
-        background: #F9FAFB !important;
-        font-size: 13.5px !important;
-        font-weight: 500 !important;
-        color: #111827 !important;
-        box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.04) !important;
-      }
-      #mobile-search-bar input:focus {
-        border-color: #059669 !important;
+        min-height: calc(100vh - 205px) !important;
         background: #FFFFFF !important;
-        box-shadow: 0 0 0 2.5px rgba(16, 185, 129, 0.2) !important;
-      }
-      #mobile-search-bar .search-icon {
-        position: absolute !important;
-        left: 12px !important;
-        top: 50% !important;
-        transform: translateY(-50%) !important;
-        color: #9CA3AF !important;
-        font-size: 13px !important;
-        pointer-events: none !important;
       }
 
-      /* Native Mobile Hero Section */
-      .hero-section-mobile, section:has(#hero-store-name) {
-        padding: 10px 12px 6px !important;
-      }
-      section:has(#hero-store-name) > div {
-        padding: 12px 14px !important;
-        border-radius: 16px !important;
-        background: linear-gradient(135deg, #ECFDF5 0%, #FFFFFF 100%) !important;
-        border: 1px solid #D1FAE5 !important;
-        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04) !important;
-      }
-      #hero-store-name {
-        font-size: 18px !important;
-        line-height: 1.2 !important;
-      }
-      #hero-subheadline {
-        font-size: 11.5px !important;
-        line-height: 1.4 !important;
-        display: -webkit-box !important;
-        -webkit-line-clamp: 2 !important;
-        -webkit-box-orient: vertical !important;
-        overflow: hidden !important;
-      }
-
-      /* Touch Category Carousel (Native App Horizontal Pills) */
-      section:has(.cat-pill) {
-        margin-bottom: 8px !important;
-        padding: 0 12px !important;
-      }
-      section:has(.cat-pill) > div {
-        gap: 6px !important;
-        padding-bottom: 4px !important;
+      /* Left Vertical Category Thumbnail Rail */
+      #mobile-category-rail {
+        display: flex !important;
+        flex-direction: column !important;
+        width: 78px !important;
+        flex-shrink: 0 !important;
+        position: sticky !important;
+        top: 138px !important;
+        height: calc(100dvh - 198px) !important;
+        overflow-y: auto !important;
+        background: #F8FAFC !important;
+        border-right: 1px solid #E5E7EB !important;
+        padding: 4px 0 24px 0 !important;
         -webkit-overflow-scrolling: touch !important;
       }
-      .cat-pill {
-        padding: 6px 12px !important;
-        font-size: 11.5px !important;
-        border-radius: 20px !important;
+      #mobile-category-rail::-webkit-scrollbar { display: none; }
+
+      .rail-cat-btn {
+        position: relative;
+        width: 100%;
+        padding: 7px 4px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+        gap: 4px;
+        background: transparent;
+        border: none;
+        transition: background 0.15s ease;
+      }
+      .rail-cat-btn.active {
+        background: #FFFFFF;
+      }
+      .rail-cat-btn.active::before {
+        content: '';
+        position: absolute;
+        left: 0;
+        top: 6px;
+        bottom: 6px;
+        width: 4px;
+        border-radius: 0 4px 4px 0;
+        background: #059669;
+      }
+      .rail-thumb-wrap {
+        width: 44px;
+        height: 44px;
+        border-radius: 13px;
+        background: #FFFDF8;
+        border: 1px solid #E2E8F0;
+        padding: 3px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        overflow: hidden;
+      }
+      .rail-cat-btn.active .rail-thumb-wrap {
+        background: #ECFDF5;
+        border-color: #10B981;
+        box-shadow: 0 2px 6px rgba(16, 185, 129, 0.18);
+      }
+      .rail-cat-label {
+        font-size: 9.5px;
+        line-height: 1.15;
+        font-weight: 600;
+        color: #475569;
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+        word-break: break-word;
+      }
+      .rail-cat-btn.active .rail-cat-label {
+        font-weight: 800;
+        color: #065F46;
+      }
+
+      /* Right Split-Rail Product Feed Pane */
+      #rail-feed-pane {
+        flex: 1 !important;
+        min-width: 0 !important;
+        padding: 8px 8px 24px 8px !important;
         background: #FFFFFF !important;
-        border: 1px solid #E5E7EB !important;
-        color: #374151 !important;
-        font-weight: 700 !important;
-        box-shadow: 0 1px 2px rgba(0,0,0,0.03) !important;
-      }
-      .cat-pill.active {
-        background: #059669 !important;
-        color: #FFFFFF !important;
-        border-color: #059669 !important;
-        box-shadow: 0 2px 6px rgba(5, 150, 105, 0.3) !important;
       }
 
-      /* Compact Deals Grid on Mobile */
-      section:has([onclick*="selectCategory('milk')"]) {
-        margin-bottom: 10px !important;
-        padding: 0 12px !important;
+      #rail-feed-pane .rail-toolbar-header {
+        margin-bottom: 8px !important;
+        gap: 6px !important;
+      }
+      #rail-feed-pane .rail-toolbar-header h3 {
+        font-size: 13.5px !important;
+        line-height: 1.2 !important;
+      }
+      #rail-feed-pane #product-count {
+        font-size: 9.5px !important;
+        padding: 2px 7px !important;
+      }
+      #rail-feed-pane #showing-count-text {
+        font-size: 10px !important;
+        margin-top: 2px !important;
+      }
+      #rail-feed-pane .tab-pill {
+        padding: 4px 8px !important;
+        font-size: 10px !important;
       }
 
-      /* Brands Marquee on Mobile */
-      #brands-section {
-        margin-bottom: 12px !important;
-        padding: 0 12px !important;
-      }
-      #brands-section > div {
-        padding: 12px !important;
-        border-radius: 16px !important;
-      }
-
-      /* 🌟 2-Column Responsive Grid Container (Flipkart & Amazon Mobile Benchmark) */
-      main.max-w-7xl {
-        padding: 0 10px 24px !important;
-      }
-      
+      /* 🌟 Crisp 2-Column Quick-Commerce Grid inside Right Feed Pane */
       #product-grid:not(.list-view) {
         grid-template-columns: repeat(2, minmax(0, 1fr)) !important;
-        gap: 12px 10px !important;
+        gap: 8px !important;
       }
 
-      /* Proportional 2-Column Product Card */
+      /* Proportional Split-Rail 2-Column Product Card */
       #product-grid:not(.list-view) .nhm-product-card {
         background: #FFFFFF !important;
         border: 1px solid #E5E7EB !important;
-        border-radius: 14px !important;
-        padding: 10px 10px 12px 10px !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+        border-radius: 13px !important;
+        padding: 7px 7px 8px 7px !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
         display: flex !important;
         flex-direction: column !important;
         justify-content: space-between !important;
-        transition: transform 0.15s ease, box-shadow 0.15s ease !important;
       }
 
       #product-grid:not(.list-view) .nhm-thumb-box {
-        height: 140px !important;
-        border-radius: 10px !important;
-        background: #F9FAFB !important;
-        border: 1px solid #F3F4F6 !important;
-        margin-bottom: 8px !important;
+        height: 98px !important;
+        border-radius: 9px !important;
+        background: #F8FAFC !important;
+        border: 1px solid #F1F5F9 !important;
+        margin-bottom: 5px !important;
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
@@ -1050,9 +1066,9 @@
       }
 
       #product-grid:not(.list-view) .nhm-thumb-img {
-        max-height: 122px !important;
+        max-height: 86px !important;
         max-width: 90% !important;
-        padding: 4px !important;
+        padding: 3px !important;
         object-fit: contain !important;
       }
 
@@ -1158,11 +1174,29 @@
         padding: 1px 5px !important;
       }
 
-      /* Thumb-Friendly Touch Button (36px Height, Never Miss a Tap) */
+      /* Compact Split-Rail Card Text & Stepper Sizing */
+      #product-grid:not(.list-view) h4 {
+        font-size: 11px !important;
+        font-weight: 700 !important;
+        line-height: 1.25 !important;
+        min-height: 28px !important;
+        max-height: 28px !important;
+      }
+      #product-grid:not(.list-view) .nhm-card-rating,
+      #product-grid:not(.list-view) .nhm-mobile-hide-meta {
+        display: none !important;
+      }
+      #product-grid:not(.list-view) .nhm-card-footer {
+        margin-top: 6px !important;
+        padding-top: 6px !important;
+      }
+      #product-grid:not(.list-view) .nhm-card-price-row {
+        margin-bottom: 5px !important;
+      }
       #product-grid:not(.list-view) .nhm-stepper-btn {
         width: 100% !important;
-        height: 36px !important;
-        font-size: 12px !important;
+        height: 31px !important;
+        font-size: 11px !important;
         font-weight: 900 !important;
         border-radius: 8px !important;
         background: #ECFDF5 !important;
@@ -1171,7 +1205,7 @@
         display: flex !important;
         align-items: center !important;
         justify-content: center !important;
-        gap: 4px !important;
+        gap: 3px !important;
       }
       #product-grid:not(.list-view) .nhm-stepper-btn:active {
         background: #059669 !important;
@@ -1179,54 +1213,54 @@
         transform: scale(0.97) !important;
       }
       #product-grid:not(.list-view) .nhm-stepper-counter-btn {
-        width: 32px !important;
-        height: 32px !important;
-        font-size: 14px !important;
+        width: 26px !important;
+        height: 26px !important;
+        font-size: 13px !important;
         border-radius: 6px !important;
       }
       #product-grid:not(.list-view) .nhm-stepper-qty {
-        font-size: 13px !important;
+        font-size: 12px !important;
         font-weight: 900 !important;
       }
 
-      /* 🌟 1-Column List View Mode (Amazon Pantry / Blinkit Rapid Provision Scan) */
+      /* 🌟 1-Column List View Mode inside Split-Rail */
       #product-grid.list-view {
         grid-template-columns: 1fr !important;
-        gap: 10px !important;
+        gap: 8px !important;
       }
       #product-grid.list-view .nhm-product-card {
         display: flex !important;
         flex-direction: row !important;
         align-items: center !important;
-        gap: 12px !important;
-        padding: 10px 12px !important;
-        border-radius: 14px !important;
+        gap: 8px !important;
+        padding: 8px !important;
+        border-radius: 12px !important;
         background: #FFFFFF !important;
         border: 1px solid #E5E7EB !important;
-        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.04) !important;
+        box-shadow: 0 1px 2px rgba(0, 0, 0, 0.04) !important;
       }
       #product-grid.list-view .nhm-thumb-box {
-        width: 88px !important;
-        height: 88px !important;
+        width: 64px !important;
+        height: 64px !important;
         flex-shrink: 0 !important;
         margin-bottom: 0 !important;
-        border-radius: 10px !important;
-        background: #F9FAFB !important;
-        border: 1px solid #F3F4F6 !important;
+        border-radius: 8px !important;
+        background: #F8FAFC !important;
+        border: 1px solid #F1F5F9 !important;
         position: relative !important;
       }
       #product-grid.list-view .nhm-thumb-img {
-        max-height: 75px !important;
+        max-height: 56px !important;
         padding: 2px !important;
       }
       #product-grid.list-view .nhm-card-info {
         flex: 1 !important;
         min-width: 0 !important;
       }
-      #product-grid.list-view .nhm-card-title {
-        font-size: 13px !important;
+      #product-grid.list-view h4 {
+        font-size: 12px !important;
         font-weight: 700 !important;
-        line-height: 1.3 !important;
+        line-height: 1.25 !important;
         color: #111827 !important;
         min-height: auto !important;
         max-height: none !important;
@@ -1239,9 +1273,9 @@
         display: flex !important;
         flex-direction: column !important;
         align-items: flex-end !important;
-        gap: 6px !important;
+        gap: 4px !important;
         flex-shrink: 0 !important;
-        width: 105px !important;
+        width: 82px !important;
         border-top: none !important;
         margin-top: 0 !important;
         padding-top: 0 !important;
@@ -1253,9 +1287,9 @@
         text-align: right !important;
       }
       #product-grid.list-view .nhm-stepper-btn {
-        width: 95px !important;
-        height: 34px !important;
-        font-size: 11px !important;
+        width: 78px !important;
+        height: 30px !important;
+        font-size: 10.5px !important;
         font-weight: 900 !important;
         border-radius: 8px !important;
       }
@@ -1413,24 +1447,77 @@
 
       </div>
     </header>
-    <!-- STANDARD MOBILE APP SEARCH & QUICK BAR -->
-    <div id="mobile-search-bar" class="md:hidden px-3 pt-2">
-      <div class="relative flex items-center">
-        <i class="fa-solid fa-magnifying-glass search-icon"></i>
-        <input 
-          type="text" 
-          id="mobile-search-input" 
-          oninput="handleLiveSearch(this.value)" 
-          placeholder="Search 7,179+ vegetables, rice, dal, oils..."
-          aria-label="Search store products"
-          autocomplete="off"
-        >
-        <button type="button" onclick="openBarcodeScanner()" class="absolute right-2.5 w-8 h-8 rounded-lg bg-emerald-50 text-emerald-700 border border-emerald-200 flex items-center justify-center active:scale-90 transition">
-          <i class="fa-solid fa-barcode text-sm"></i>
-        </button>
+    <!-- MOBILE EXPRESS HEADER (Variety 2 + Reference Image Mint Header) -->
+    <div id="mobile-express-header" class="hidden md:hidden px-3 pt-2 pb-0">
+      <!-- Top Row: Delivery ETA + Store Name + Quick Icons -->
+      <div class="flex items-center justify-between gap-2 pb-1.5">
+        <div class="flex items-center gap-2 min-w-0">
+          <img src="/images/rani_logo.png" alt="Rani Hyper Market" class="w-8 h-8 rounded-full object-cover border border-white/80 bg-white shadow-xs shrink-0">
+          <div class="min-w-0">
+            <div class="flex items-center gap-1.5">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-emerald-950/80">Delivery in 15-30m</span>
+              <span class="px-1.5 py-0.2 rounded-full bg-white/80 text-emerald-900 text-[9px] font-black">FREE ₹500+</span>
+            </div>
+            <button type="button" onclick="openCategoryBentoModal()" class="flex items-center gap-1 text-xs font-black text-emerald-950 truncate max-w-[205px]">
+              <span id="mobile-express-loc" class="truncate">Rani Hyper Market • Bodinayakanur</span>
+              <i class="fa-solid fa-chevron-down text-[9px] shrink-0"></i>
+            </button>
+          </div>
+        </div>
+        <div class="flex items-center gap-1.5 shrink-0">
+          <button type="button" onclick="openCategoryBentoModal()" class="px-2 py-1.5 rounded-xl bg-white/85 text-emerald-950 text-[10px] font-black shadow-xs flex items-center gap-1 active:scale-95 transition" title="Browse Visual Categories">
+            <i class="fa-solid fa-grid-2"></i>
+            <span>Aisles</span>
+          </button>
+          <button type="button" onclick="openCustAuthModal()" class="w-8 h-8 rounded-full bg-white/85 text-emerald-950 flex items-center justify-center shadow-xs active:scale-95 transition" aria-label="Account">
+            <i class="fa-solid fa-user text-xs"></i>
+          </button>
+        </div>
       </div>
-      <!-- Mobile Live Search Suggestions Dropdown -->
-      <div id="mobile-search-suggestions" class="hidden mt-2 bg-white/95 backdrop-blur-xl border border-gray-200/90 rounded-2xl shadow-2xl z-50 overflow-hidden divide-y divide-gray-100 max-h-80 overflow-y-auto">
+
+      <!-- Search Pill + Voice Mic + Barcode Scanner -->
+      <div class="relative pb-1.5">
+        <div class="flex items-center bg-white rounded-2xl px-3 py-2 shadow-sm border border-emerald-900/10 gap-2">
+          <i class="fa-solid fa-magnifying-glass text-emerald-700 text-xs shrink-0"></i>
+          <input
+            type="text"
+            id="mobile-search-input"
+            oninput="handleLiveSearch(this.value)"
+            placeholder='Search "aachi masala", "rice", "milk"...'
+            aria-label="Search store products"
+            autocomplete="off"
+            class="flex-1 bg-transparent text-xs font-semibold text-gray-900 placeholder:text-gray-400 focus:outline-none min-w-0"
+          >
+          <button type="button" onclick="startMobileVoiceSearch()" class="w-7 h-7 rounded-lg bg-emerald-50 text-emerald-700 flex items-center justify-center active:scale-90 transition shrink-0" aria-label="Voice Search" title="Speak product name">
+            <i class="fa-solid fa-microphone text-xs"></i>
+          </button>
+          <button type="button" onclick="openBarcodeScanner()" class="w-7 h-7 rounded-lg bg-gray-100 text-gray-700 flex items-center justify-center active:scale-90 transition shrink-0" aria-label="Scan Barcode" title="Scan barcode">
+            <i class="fa-solid fa-barcode text-xs"></i>
+          </button>
+        </div>
+        <!-- Mobile Live Search Suggestions Dropdown -->
+        <div id="mobile-search-suggestions" class="hidden absolute left-0 right-0 top-full mt-1 bg-white/98 backdrop-blur-xl border border-gray-200 rounded-2xl shadow-2xl z-50 overflow-hidden divide-y divide-gray-100 max-h-72 overflow-y-auto">
+        </div>
+      </div>
+
+      <!-- 4 Express Mode Sub-Tabs (Reference Image Pattern) -->
+      <div class="grid grid-cols-4 px-1 pt-0.5 text-[10.5px] font-bold text-emerald-950">
+        <button type="button" onclick="switchExpressSubTab('all', this)" class="exp-subtab pb-1.5 flex items-center justify-center gap-1 relative font-extrabold border-b-2 border-emerald-950">
+          <i class="fa-solid fa-basket-shopping text-[10px]"></i>
+          <span>Groceries</span>
+        </button>
+        <button type="button" onclick="switchExpressSubTab('karthigai', this)" class="exp-subtab pb-1.5 flex items-center justify-center gap-1 relative opacity-80 border-b-2 border-transparent">
+          <i class="fa-solid fa-fire-flame-curved text-orange-700 text-[10px]"></i>
+          <span>Karthigai</span>
+        </button>
+        <button type="button" onclick="switchExpressSubTab('fresh', this)" class="exp-subtab pb-1.5 flex items-center justify-center gap-1 relative opacity-80 border-b-2 border-transparent">
+          <i class="fa-solid fa-mug-hot text-[10px]"></i>
+          <span>Dairy &amp; Fresh</span>
+        </button>
+        <button type="button" onclick="switchExpressSubTab('care', this)" class="exp-subtab pb-1.5 flex items-center justify-center gap-1 relative opacity-80 border-b-2 border-transparent">
+          <i class="fa-solid fa-spray-can-sparkles text-[10px]"></i>
+          <span>Beauty &amp; Care</span>
+        </button>
       </div>
     </div>
 
@@ -1895,6 +1982,7 @@
       <div class="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
         <button class="cat-pill font-black text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-300 border border-amber-500 shadow-sm hover:from-amber-500 hover:to-yellow-500 transition active:scale-95 shrink-0" onclick="selectCategory('karthigai', this)"><i class="fa-solid fa-fire-flame-curved text-orange-600 mr-1"></i> 🪔 Karthigai Deepam Special</button>
         <button class="cat-pill active" onclick="selectCategory('all', this)"><i class="fa-solid fa-layer-group mr-1"></i> All Products</button>
+        <button type="button" class="cat-pill font-black text-emerald-900 bg-emerald-50 border border-emerald-300 shrink-0" onclick="openCategoryBentoModal()"><i class="fa-solid fa-border-all mr-1"></i> Visual Aisles (28)</button>
         <button class="cat-pill" onclick="selectCategory('rice', this)">🌾 Rice &amp; Dhall</button>
         <button class="cat-pill" onclick="selectCategory('atta', this)">🍞 Atta &amp; Flours</button>
         <button class="cat-pill" onclick="selectCategory('oil', this)">🌻 Oils &amp; Ghee</button>
@@ -1988,78 +2076,92 @@
     </section>
 
 
-    <!-- PRODUCTS GRID -->
+    <!-- PRODUCTS GRID (Desktop Full Grid + Mobile Variety 2 Split-Rail) -->
     <main class="max-w-7xl mx-auto w-full px-3 sm:px-6 pb-12 flex-1">
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
-        <div>
-          <h3 class="text-2xl font-black text-gray-900 flex items-center gap-2">
-            <span>Fresh Market Items</span>
-            <span id="product-count" class="text-xs font-bold text-gray-700 bg-white/80 px-3 py-1 rounded-full border border-gray-200 shadow-sm">0 items</span>
-          </h3>
-          <p id="showing-count-text" class="text-xs text-gray-500 font-bold mt-1">Loading store catalog...</p>
-        </div>
+      <div id="store-split-shell">
+        <!-- Mobile Left Vertical Category Thumbnail Rail (28 Categories + Quick Specials) -->
+        <aside id="mobile-category-rail" class="hidden md:hidden" aria-label="Product Categories Rail">
+          <!-- Populated dynamically by initMobileCategoryRail() with real catalog thumbnails -->
+        </aside>
 
-        <div class="flex items-center justify-between sm:justify-start gap-2 flex-wrap w-full sm:w-auto">
-          <div class="flex items-center gap-1.5 flex-wrap">
-            <button onclick="sortProducts('popular')" id="btn-sort-pop" class="tab-pill active text-xs">Featured</button>
-            <button onclick="sortProducts('low-high')" id="btn-sort-lh" class="tab-pill text-xs">Price: Low to High</button>
-            <button onclick="sortProducts('high-low')" id="btn-sort-hl" class="tab-pill text-xs">Price: High to Low</button>
+        <!-- Right Product Feed Pane -->
+        <div id="rail-feed-pane" class="flex-1 min-w-0">
+          <div class="rail-toolbar-header flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-6">
+            <div>
+              <h3 class="text-2xl font-black text-gray-900 flex items-center gap-2 flex-wrap">
+                <span id="active-rail-cat-label">Fresh Market Items</span>
+                <span id="product-count" class="text-xs font-bold text-gray-700 bg-white/80 px-3 py-1 rounded-full border border-gray-200 shadow-sm">0 items</span>
+              </h3>
+              <p id="showing-count-text" class="text-xs text-gray-500 font-bold mt-1">Loading store catalog...</p>
+            </div>
+
+            <div class="flex items-center justify-between sm:justify-start gap-2 flex-wrap w-full sm:w-auto">
+              <div class="flex items-center gap-1.5 flex-wrap">
+                <button onclick="sortProducts('popular')" id="btn-sort-pop" class="tab-pill active text-xs">Featured</button>
+                <button onclick="sortProducts('low-high')" id="btn-sort-lh" class="tab-pill text-xs">Price: Low to High</button>
+                <button onclick="sortProducts('high-low')" id="btn-sort-hl" class="tab-pill text-xs">Price: High to Low</button>
+              </div>
+              <!-- Visual Category Bento Button (Quick jump to Reference Image Grouped Aisles) -->
+              <button type="button" onclick="openCategoryBentoModal()" class="md:hidden px-2.5 py-1 rounded-lg bg-emerald-50 text-emerald-800 border border-emerald-200 text-[10px] font-black flex items-center gap-1">
+                <i class="fa-solid fa-border-all"></i> Aisles
+              </button>
+              <!-- View Switcher (Flipkart & Amazon 2-Col Grid vs 1-Col List) -->
+              <div class="flex items-center bg-white border border-gray-200/90 rounded-xl p-0.5 shadow-xs ml-auto sm:ml-2" id="view-mode-toggle-group">
+                <button type="button" onclick="setProductViewMode('grid')" id="btn-view-grid" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-xs" title="2-Column Grid View">
+                  <i class="fa-solid fa-grip text-xs"></i>
+                </button>
+                <button type="button" onclick="setProductViewMode('list')" id="btn-view-list" class="px-2.5 py-1 rounded-lg text-xs font-bold text-gray-500 hover:text-gray-900 transition" title="1-Column List View">
+                  <i class="fa-solid fa-list-ul text-xs"></i>
+                </button>
+              </div>
+            </div>
           </div>
-          <!-- View Switcher (Flipkart & Amazon 2-Col Grid vs 1-Col List) -->
-          <div class="flex items-center bg-white border border-gray-200/90 rounded-xl p-0.5 shadow-xs ml-auto sm:ml-2" id="view-mode-toggle-group">
-            <button type="button" onclick="setProductViewMode('grid')" id="btn-view-grid" class="px-2.5 py-1 rounded-lg text-xs font-bold transition bg-emerald-600 text-white shadow-xs" title="2-Column Grid View">
-              <i class="fa-solid fa-grip text-xs"></i>
+
+          
+          <!-- ACTIVE BRAND FILTER NOTICE -->
+          <div id="active-brand-banner" class="hidden mb-5 p-3.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl shadow-md flex items-center justify-between">
+            <div class="flex items-center gap-2 text-xs font-bold">
+              <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center"><i class="fa-solid fa-tag text-amber-300"></i></span>
+              <span>Filtered by Brand: <strong id="active-brand-name" class="font-black text-amber-200 underline"></strong> (<span id="active-brand-count">0 items</span>)</span>
+            </div>
+            <button type="button" onclick="clearBrandFilter()" class="px-3 py-1 bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-black rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1 cursor-pointer">
+              <i class="fa-solid fa-xmark"></i> Clear Filter
             </button>
-            <button type="button" onclick="setProductViewMode('list')" id="btn-view-list" class="px-2.5 py-1 rounded-lg text-xs font-bold text-gray-500 hover:text-gray-900 transition" title="1-Column List View">
-              <i class="fa-solid fa-list-ul text-xs"></i>
+          </div>
+
+          <!-- FLASH SALE COUNTDOWN (NATIONAL HYPER MART STYLE) -->
+          <div id="blockbuster-deals-banner" class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 text-white p-3.5 sm:p-4 rounded-2xl shadow-lg mb-6">
+            <div class="flex items-center gap-2.5">
+              <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-black text-base flex-shrink-0">
+                <i class="fa-solid fa-bolt text-amber-300 animate-pulse"></i>
+              </span>
+              <div>
+                <h4 class="text-xs sm:text-sm font-black tracking-wide uppercase">Today's Blockbuster Deals &amp; Daily Highlights</h4>
+                <p class="text-[11px] text-rose-100 font-medium">Extra supermarket discounts on flour, dals, dairy, beverages &amp; home essentials</p>
+              </div>
+            </div>
+            <div class="flex items-center gap-2 text-xs font-black bg-black/35 px-3.5 py-1.5 rounded-xl border border-white/25 self-start sm:self-auto">
+              <i class="fa-regular fa-clock text-amber-300 text-xs"></i>
+              <span class="text-[10px] text-amber-200 uppercase tracking-wider">Ends In:</span>
+              <span id="flash-deal-timer" class="font-mono text-amber-300 text-xs font-black tracking-wider">04:45:12</span>
+            </div>
+          </div>
+
+          <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3 lg:gap-4">
+            <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
+            <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
+            <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
+            <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
+          </div>
+
+          <!-- LOAD MORE & PROGRESSIVE BROWSE CONTROLS -->
+          <div id="load-more-container" class="mt-10 text-center space-y-2 hidden">
+            <button onclick="loadMoreProducts()" id="btn-load-more" class="btn-emerald px-8 py-3.5 text-xs font-black shadow-lg inline-flex items-center gap-2 rounded-2xl">
+              <i class="fa-solid fa-boxes-stacked"></i> Load More Products (<span id="load-more-count">48 more</span>)
             </button>
+            <p id="load-more-summary" class="text-[11px] text-gray-400 font-medium">Scroll down or click to load more items</p>
           </div>
         </div>
-      </div>
-
-      
-      <!-- ACTIVE BRAND FILTER NOTICE -->
-      <div id="active-brand-banner" class="hidden mb-5 p-3.5 bg-gradient-to-r from-emerald-600 to-teal-700 text-white rounded-2xl shadow-md flex items-center justify-between">
-        <div class="flex items-center gap-2 text-xs font-bold">
-          <span class="w-6 h-6 rounded-lg bg-white/20 flex items-center justify-center"><i class="fa-solid fa-tag text-amber-300"></i></span>
-          <span>Filtered by Brand: <strong id="active-brand-name" class="font-black text-amber-200 underline"></strong> (<span id="active-brand-count">0 items</span>)</span>
-        </div>
-        <button type="button" onclick="clearBrandFilter()" class="px-3 py-1 bg-white text-emerald-800 hover:bg-emerald-50 text-xs font-black rounded-xl shadow-xs transition active:scale-95 flex items-center gap-1 cursor-pointer">
-          <i class="fa-solid fa-xmark"></i> Clear Filter
-        </button>
-      </div>
-
-      <!-- FLASH SALE COUNTDOWN (NATIONAL HYPER MART STYLE) -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-gradient-to-r from-rose-600 via-red-600 to-amber-600 text-white p-3.5 sm:p-4 rounded-2xl shadow-lg mb-6">
-        <div class="flex items-center gap-2.5">
-          <span class="w-9 h-9 rounded-xl bg-white/20 flex items-center justify-center font-black text-base flex-shrink-0">
-            <i class="fa-solid fa-bolt text-amber-300 animate-pulse"></i>
-          </span>
-          <div>
-            <h4 class="text-xs sm:text-sm font-black tracking-wide uppercase">Today's Blockbuster Deals &amp; Daily Highlights</h4>
-            <p class="text-[11px] text-rose-100 font-medium">Extra supermarket discounts on flour, dals, dairy, beverages &amp; home essentials</p>
-          </div>
-        </div>
-        <div class="flex items-center gap-2 text-xs font-black bg-black/35 px-3.5 py-1.5 rounded-xl border border-white/25 self-start sm:self-auto">
-          <i class="fa-regular fa-clock text-amber-300 text-xs"></i>
-          <span class="text-[10px] text-amber-200 uppercase tracking-wider">Ends In:</span>
-          <span id="flash-deal-timer" class="font-mono text-amber-300 text-xs font-black tracking-wider">04:45:12</span>
-        </div>
-      </div>
-
-      <div id="product-grid" class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2.5 sm:gap-3 lg:gap-4">
-        <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
-        <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
-        <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
-        <div class="glass p-5 rounded-3xl animate-pulse h-64"></div>
-      </div>
-
-      <!-- LOAD MORE & PROGRESSIVE BROWSE CONTROLS -->
-      <div id="load-more-container" class="mt-10 text-center space-y-2 hidden">
-        <button onclick="loadMoreProducts()" id="btn-load-more" class="btn-emerald px-8 py-3.5 text-xs font-black shadow-lg inline-flex items-center gap-2 rounded-2xl">
-          <i class="fa-solid fa-boxes-stacked"></i> Load More Products (<span id="load-more-count">48 more</span>)
-        </button>
-        <p id="load-more-summary" class="text-[11px] text-gray-400 font-medium">Scroll down or click to load more items</p>
       </div>
     </main>
 
@@ -2878,6 +2980,24 @@
     </div>
   </div>
   
+  <!-- REFERENCE IMAGE STYLE: VISUAL ALL-AISLES BENTO MODAL -->
+  <div id="category-bento-modal" onclick="if(event.target===this) closeCategoryBentoModal()" class="fixed inset-0 z-50 hidden bg-black/50 backdrop-blur-xs flex flex-col justify-end md:items-center md:justify-center">
+    <div class="bg-white w-full md:max-w-2xl max-h-[88vh] rounded-t-3xl md:rounded-3xl shadow-2xl flex flex-col overflow-hidden">
+      <div class="px-4 py-3.5 bg-gradient-to-r from-emerald-700 to-teal-700 text-white flex items-center justify-between shrink-0">
+        <div>
+          <h3 class="text-sm font-black tracking-tight">Shop by Department (28 Aisles)</h3>
+          <p class="text-[11px] text-emerald-100 font-medium">Tap any category tile to browse in the Split-Rail feed</p>
+        </div>
+        <button type="button" onclick="closeCategoryBentoModal()" class="w-8 h-8 rounded-full bg-white/20 hover:bg-white/30 text-white flex items-center justify-center">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+      <div id="category-bento-body" class="flex-1 overflow-y-auto p-4 space-y-5 bg-white">
+        <!-- Populated dynamically by renderCategoryBentoModal() -->
+      </div>
+    </div>
+  </div>
+
   <nav id="mobile-bottom-dock" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-gray-200/90 shadow-2xl px-3 py-2 flex items-center justify-around">
     <a href="/" class="flex flex-col items-center gap-0.5 text-gray-500 hover:text-emerald-700 font-bold text-[10px] active:scale-95 transition no-underline">
       <i class="fa-solid fa-circle-info text-base text-emerald-600"></i>
@@ -3460,6 +3580,7 @@
             });
             currentFilteredList = allProducts;
             displayedCount = BATCH_SIZE;
+            initMobileCategoryRail();
             renderProductsList();
             syncAllCardSteppers();
             console.log('⚡ Loaded ' + allProducts.length + ' products instantly from IndexedDB cache with permanent image hold lock!');
@@ -3468,7 +3589,7 @@
       } catch(e) {}
 
       // Multi-source resilient catalog fetch with cacheable versioned paths
-      const CATALOG_VERSION = '20261205';
+      const CATALOG_VERSION = '20261206';
       const sources = [
         '/products_catalog.json?v=' + CATALOG_VERSION,
         'products_catalog.json?v=' + CATALOG_VERSION,
@@ -3590,6 +3711,7 @@
 
       currentFilteredList = allProducts;
       displayedCount = BATCH_SIZE;
+      initMobileCategoryRail();
       renderProductsList();
       
       syncAllCardSteppers();
@@ -4236,14 +4358,17 @@
     // MOBILE BOTTOM NAVIGATION CONTROLLER
     function handleMobileNav(action) {
       if (action === 'home') {
+        closeCategoryBentoModal();
         selectCategory('all', document.querySelector('.cat-pill'));
         window.scrollTo({ top: 0, behavior: 'smooth' });
       } else if (action === 'categories') {
-        const catSection = document.querySelector('.cat-pill');
-        if (catSection) catSection.scrollIntoView({ behavior: 'smooth' });
+        openCategoryBentoModal();
       } else if (action === 'search') {
-        if (typeof toggleMobileSearch === 'function') {
-          toggleMobileSearch();
+        closeCategoryBentoModal();
+        const mobInp = document.getElementById('mobile-search-input');
+        if (mobInp) {
+          mobInp.focus();
+          window.scrollTo({ top: 0, behavior: 'smooth' });
         } else {
           const s = document.getElementById('search-input');
           if (s) { s.focus(); window.scrollTo({ top: s.offsetTop - 80, behavior: 'smooth' }); }
@@ -4296,18 +4421,18 @@
 
                 <!-- BADGE STACK: SALE / FRESH -->
                 ${discountPct > 0 ? `
-                  <span class="absolute top-2.5 left-2.5 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white font-black text-[10px] px-2.5 py-0.5 rounded-full shadow-md flex items-center gap-1 uppercase tracking-wider">
+                  <span class="nhm-discount-badge absolute top-2 left-2 bg-gradient-to-r from-red-600 via-rose-600 to-red-700 text-white font-black text-[9px] px-2 py-0.5 rounded-full shadow-md flex items-center gap-1 uppercase tracking-wider">
                     <i class="fa-solid fa-tag text-[8px]"></i> ${discountPct}% OFF
                   </span>
                 ` : `
-                  <span class="absolute top-2.5 left-2.5 bg-emerald-600 text-white font-black text-[9px] px-2 py-0.5 rounded-full shadow-xs uppercase tracking-wider">
+                  <span class="nhm-mobile-hide-meta absolute top-2.5 left-2.5 bg-emerald-600 text-white font-black text-[9px] px-2 py-0.5 rounded-full shadow-xs uppercase tracking-wider">
                     Fresh
                   </span>
                 `}
 
                 <!-- TOP RIGHT ACTIONS: VEG/NON-VEG & WISHLIST HEART -->
-                <div class="absolute top-2.5 right-2.5 flex flex-col items-center gap-1.5 z-10">
-                  <span class="inline-flex items-center justify-center w-5 h-5 rounded-md bg-white/95 shadow-xs border ${isNonVeg ? 'border-amber-800' : 'border-emerald-600'}" title="${isNonVeg ? 'Non-Vegetarian' : '100% Vegetarian'}">
+                <div class="nhm-action-top absolute top-2 right-2 flex flex-col items-center gap-1 z-10">
+                  <span class="nhm-veg-dot nhm-mobile-hide-meta inline-flex items-center justify-center w-5 h-5 rounded-md bg-white/95 shadow-xs border ${isNonVeg ? 'border-amber-800' : 'border-emerald-600'}" title="${isNonVeg ? 'Non-Vegetarian' : '100% Vegetarian'}">
                     <span class="w-2 h-2 rounded-full ${isNonVeg ? 'bg-amber-800' : 'bg-emerald-600'}"></span>
                   </span>
 
@@ -4317,7 +4442,7 @@
                 </div>
 
                 <!-- QUICK VIEW HOVER OVERLAY -->
-                <div class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-2 text-center opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
+                <div class="nhm-mobile-hide-meta absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent p-2 text-center opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center">
                   <span class="text-[11px] font-bold text-white bg-black/50 px-3 py-0.5 rounded-full backdrop-blur-xs flex items-center gap-1.5 shadow-md">
                     <i class="fa-regular fa-eye text-xs"></i> Quick View
                   </span>
@@ -4327,16 +4452,16 @@
               <!-- PRODUCT DETAILS -->
               <div class="nhm-card-info cursor-pointer" onclick="openProductQuickView('${p.id}')">
                 <div class="flex items-center justify-between text-[10px] text-gray-500 font-bold mb-1">
-                  <span class="text-emerald-700 uppercase tracking-wider font-extrabold truncate max-w-[130px]">${p.category || 'GROCERY'}</span>
-                  <span class="bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded font-bold">${p.unit || '1 unit'}</span>
+                  <span class="nhm-card-category nhm-mobile-hide-meta text-emerald-700 uppercase tracking-wider font-extrabold truncate max-w-[130px]">${p.category || 'GROCERY'}</span>
+                  <span class="nhm-card-unit bg-gray-100 text-gray-600 px-1.5 py-0.5 rounded font-bold">${p.pack_size || p.unit || '1 unit'}</span>
                 </div>
 
-                <h4 class="font-bold text-gray-900 text-xs sm:text-sm leading-snug group-hover:text-emerald-700 transition line-clamp-2 min-h-[2.5rem]">
-                  ${p.title}
+                <h4 class="nhm-card-title font-bold text-gray-900 text-xs sm:text-sm leading-snug group-hover:text-emerald-700 transition line-clamp-2 min-h-[2.5rem]" title="${p.title}">
+                  ${p.parsed_name || p.title}
                 </h4>
 
                 <!-- RATING & EXPRESS DELIVERY -->
-                <div class="flex items-center gap-1 my-1.5 text-[10px] text-amber-500">
+                <div class="nhm-card-rating flex items-center gap-1 my-1.5 text-[10px] text-amber-500">
                   <div class="flex gap-0.5">
                     <i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star-half-stroke"></i>
                   </div>
@@ -4350,17 +4475,17 @@
             <div class="nhm-card-footer mt-2.5 pt-2 border-t border-gray-100">
               <div class="nhm-card-price-row flex items-baseline justify-between mb-2">
                 <div>
-                  ${mrp > sellRate ? `<del class="text-[11px] text-gray-400 font-semibold block leading-none">MRP ₹${mrp.toFixed(2)}</del>` : ''}
-                  <div class="text-gray-900 font-black text-base sm:text-lg leading-tight">
+                  ${mrp > sellRate ? `<del class="nhm-card-mrp text-[11px] text-gray-400 font-semibold block leading-none">MRP ₹${mrp.toFixed(0)}</del>` : ''}
+                  <div class="nhm-card-sell-price text-gray-900 font-black text-base sm:text-lg leading-tight">
                     ₹${sellRate.toFixed(2)}
                   </div>
                 </div>
-                ${savings > 0 ? `<span class="text-[10px] font-black text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Save ₹${savings.toFixed(0)}</span>` : ''}
+                ${savings > 0 ? `<span class="nhm-card-save-badge text-[10px] font-black text-emerald-800 bg-emerald-50 px-1.5 py-0.5 rounded border border-emerald-200">Save ₹${savings.toFixed(0)}</span>` : ''}
               </div>
 
               
               <!-- Live Stock Availability Badge -->
-              <div class="mb-2">
+              <div class="nhm-mobile-hide-meta mb-2">
                 ${p.stock !== undefined ? (
                   p.stock > 10 ? 
                     `<span class="text-[9px] font-black text-emerald-800 bg-emerald-50 px-2 py-0.5 rounded border border-emerald-200/80 inline-flex items-center gap-1">
@@ -4416,6 +4541,193 @@
       applyFiltersAndSearch();
     }
 
+    const STORE_RAIL_DEFS = [
+      { id: 'all', label: 'All Items', catName: null },
+      { id: 'karthigai', label: 'Karthigai', catName: 'Pooja Needs & Agarbatti' },
+      { id: 'rice', label: 'Rice & Dhall', catName: 'Rice, Dhall & Pulses' },
+      { id: 'atta', label: 'Atta & Flours', catName: 'Atta, Flours & Sooji' },
+      { id: 'oil', label: 'Oils & Ghee', catName: 'Cooking Oils & Ghee' },
+      { id: 'masala', label: 'Spices & Masala', catName: 'Spices, Masala & Seasonings' },
+      { id: 'sugar', label: 'Sugar & Honey', catName: 'Sugar, Jaggery & Honey' },
+      { id: 'dryfruits', label: 'Dry Fruits', catName: 'Dry Fruits, Nuts & Dates' },
+      { id: 'milk', label: 'Dairy & Milk', catName: 'Dairy, Milk & Butter' },
+      { id: 'frozen', label: 'Ice Cream', catName: 'Ice Cream & Frozen Foods' },
+      { id: 'tea', label: 'Tea & Coffee', catName: 'Tea, Coffee & Health Drinks' },
+      { id: 'beverages', label: 'Beverages', catName: 'Beverages, Juices & Water' },
+      { id: 'biscuit', label: 'Biscuits', catName: 'Biscuits, Cakes & Bakery' },
+      { id: 'chocolate', label: 'Chocolates', catName: 'Chocolates, Candies & Sweets' },
+      { id: 'snacks', label: 'Snacks', catName: 'Snacks, Chips & Namkeen' },
+      { id: 'semia', label: 'Noodles & Food', catName: 'Noodles, Pasta & Breakfast' },
+      { id: 'sauces', label: 'Sauces & Pickles', catName: 'Sauces, Pickles & Spreads' },
+      { id: 'soap', label: 'Bath Soaps', catName: 'Bath Soaps & Handwash' },
+      { id: 'skincare', label: 'Skin & Beauty', catName: 'Skin Care, Cosmetics & Fragrances' },
+      { id: 'haircare', label: 'Hair Care', catName: 'Hair Care & Shampoos' },
+      { id: 'oralcare', label: 'Oral Care', catName: 'Oral Care & Toothpastes' },
+      { id: 'feminine', label: 'Feminine Care', catName: 'Feminine Hygiene & Care' },
+      { id: 'baby', label: 'Baby Care', catName: 'Baby Care' },
+      { id: 'health', label: 'Health & OTC', catName: 'Health, OTC & Wellness' },
+      { id: 'cleaner', label: 'Cleaning & Pest', catName: 'Cleaning, Laundry & Pest Control' },
+      { id: 'pooja', label: 'Pooja Needs', catName: 'Pooja Needs & Agarbatti' },
+      { id: 'stationery', label: 'Stationery', catName: 'Stationery & Office Supplies' },
+      { id: 'utility', label: 'Home & Kitchen', catName: 'Home Utility, Kitchen & Electrical' },
+      { id: 'fresh', label: 'Fresh & Eggs', catName: 'Fresh Produce, Eggs & Dried Fish' },
+      { id: 'grocery', label: 'Grocery', catName: 'General Grocery & Staples' }
+    ];
+
+    const STORE_BENTO_SECTIONS = [
+      {
+        title: 'Fresh & Daily Staples',
+        bg: '#ECFDF5',
+        items: [
+          { id: 'fresh', label: 'Fresh & Eggs', catName: 'Fresh Produce, Eggs & Dried Fish' },
+          { id: 'milk', label: 'Dairy & Milk', catName: 'Dairy, Milk & Butter' },
+          { id: 'biscuit', label: 'Breads & Cakes', catName: 'Biscuits, Cakes & Bakery' },
+          { id: 'frozen', label: 'Ice Cream', catName: 'Ice Cream & Frozen Foods' }
+        ]
+      },
+      {
+        title: 'Snacks, Drinks & Packaged Foods',
+        bg: '#FFF8EE',
+        items: [
+          { id: 'biscuit', label: 'Biscuits & Cookies', catName: 'Biscuits, Cakes & Bakery' },
+          { id: 'chocolate', label: 'Chocolates', catName: 'Chocolates, Candies & Sweets' },
+          { id: 'snacks', label: 'Chips & Namkeen', catName: 'Snacks, Chips & Namkeen' },
+          { id: 'beverages', label: 'Cold Drinks', catName: 'Beverages, Juices & Water' },
+          { id: 'semia', label: 'Noodles & Food', catName: 'Noodles, Pasta & Breakfast' },
+          { id: 'tea', label: 'Tea & Coffee', catName: 'Tea, Coffee & Health Drinks' },
+          { id: 'sauces', label: 'Sauces & Pickles', catName: 'Sauces, Pickles & Spreads' },
+          { id: 'sugar', label: 'Sugar & Honey', catName: 'Sugar, Jaggery & Honey' }
+        ]
+      },
+      {
+        title: 'Cooking Essentials',
+        bg: '#FFFBEB',
+        items: [
+          { id: 'rice', label: 'Rice & Dhall', catName: 'Rice, Dhall & Pulses' },
+          { id: 'atta', label: 'Atta & Flours', catName: 'Atta, Flours & Sooji' },
+          { id: 'oil', label: 'Oils & Ghee', catName: 'Cooking Oils & Ghee' },
+          { id: 'masala', label: 'Spices & Masala', catName: 'Spices, Masala & Seasonings' },
+          { id: 'dryfruits', label: 'Dry Fruits', catName: 'Dry Fruits, Nuts & Dates' },
+          { id: 'grocery', label: 'General Grocery', catName: 'General Grocery & Staples' }
+        ]
+      },
+      {
+        title: 'Personal Care & Beauty',
+        bg: '#FFF1F2',
+        items: [
+          { id: 'soap', label: 'Bath Soaps', catName: 'Bath Soaps & Handwash' },
+          { id: 'skincare', label: 'Skin & Beauty', catName: 'Skin Care, Cosmetics & Fragrances' },
+          { id: 'haircare', label: 'Hair Care', catName: 'Hair Care & Shampoos' },
+          { id: 'oralcare', label: 'Oral Care', catName: 'Oral Care & Toothpastes' },
+          { id: 'feminine', label: 'Feminine Care', catName: 'Feminine Hygiene & Care' },
+          { id: 'baby', label: 'Baby Care', catName: 'Baby Care' },
+          { id: 'health', label: 'Health & OTC', catName: 'Health, OTC & Wellness' }
+        ]
+      },
+      {
+        title: 'Home, Pooja & Stationery',
+        bg: '#F0F9FF',
+        items: [
+          { id: 'cleaner', label: 'Cleaning & Pest', catName: 'Cleaning, Laundry & Pest Control' },
+          { id: 'pooja', label: 'Pooja & Lamps', catName: 'Pooja Needs & Agarbatti' },
+          { id: 'utility', label: 'Home & Kitchen', catName: 'Home Utility, Kitchen & Electrical' },
+          { id: 'stationery', label: 'Stationery', catName: 'Stationery & Office Supplies' }
+        ]
+      }
+    ];
+
+    function getCategoryRepImg(catName) {
+      if (!catName) {
+        const firstCustom = allProducts.find(p => p.isUserUpdated && (p.image_url || p.image));
+        return firstCustom ? getRelevantProductImage(firstCustom.title, firstCustom.image_url, firstCustom.id) : '/images/deals/pulses.jpg';
+      }
+      const target = catName.toLowerCase();
+      const matches = allProducts.filter(p => (p.category || '').toLowerCase() === target);
+      const userFirst = matches.find(p => p.isUserUpdated && (p.image_url || p.image));
+      const pick = userFirst || matches[0];
+      return pick ? getRelevantProductImage(pick.title, pick.image_url, pick.id) : '/images/deals/pulses.jpg';
+    }
+
+    function initMobileCategoryRail() {
+      const rail = document.getElementById('mobile-category-rail');
+      if (!rail) return;
+      rail.innerHTML = STORE_RAIL_DEFS.map(def => {
+        const thumb = getCategoryRepImg(def.catName);
+        const isAct = currentCategory === def.id;
+        return `
+          <button type="button" data-rail-cat="${def.id}" onclick="selectCategory('${def.id}')" class="rail-cat-btn ${isAct ? 'active' : ''}">
+            <div class="rail-thumb-wrap">
+              <img src="${thumb}" alt="${def.label}" loading="lazy" onerror="this.onerror=null;this.src='/images/deals/pulses.jpg';" class="max-h-full max-w-full object-contain rounded-lg">
+            </div>
+            <span class="rail-cat-label">${def.label}</span>
+          </button>`;
+      }).join('');
+      renderCategoryBentoModal();
+    }
+
+    function renderCategoryBentoModal() {
+      const body = document.getElementById('category-bento-body');
+      if (!body) return;
+      body.innerHTML = STORE_BENTO_SECTIONS.map(sec => `
+        <section>
+          <div class="flex items-center justify-between mb-2">
+            <h4 class="text-xs font-black text-gray-900 uppercase tracking-wide">${sec.title}</h4>
+            <span class="text-[10px] font-bold text-gray-400">${sec.items.length} aisles</span>
+          </div>
+          <div class="grid grid-cols-4 gap-2.5">
+            ${sec.items.map(it => `
+              <button type="button" onclick="selectCategory('${it.id}'); closeCategoryBentoModal();" class="flex flex-col items-center text-center group active:scale-95 transition">
+                <div class="w-full aspect-square rounded-2xl p-1.5 flex items-center justify-center border border-black/5 overflow-hidden" style="background: ${sec.bg}">
+                  <img src="${getCategoryRepImg(it.catName)}" alt="${it.label}" loading="lazy" onerror="this.onerror=null;this.src='/images/deals/pulses.jpg';" class="max-h-full max-w-full object-contain group-hover:scale-105 transition">
+                </div>
+                <span class="mt-1 text-[10px] font-bold text-gray-700 leading-tight line-clamp-2">${it.label}</span>
+              </button>`).join('')}
+          </div>
+        </section>`).join('');
+    }
+
+    function openCategoryBentoModal() {
+      renderCategoryBentoModal();
+      const m = document.getElementById('category-bento-modal');
+      if (m) m.classList.remove('hidden');
+    }
+
+    function closeCategoryBentoModal() {
+      const m = document.getElementById('category-bento-modal');
+      if (m) m.classList.add('hidden');
+    }
+
+    function switchExpressSubTab(tab, btn) {
+      document.querySelectorAll('.exp-subtab').forEach(el => {
+        el.classList.remove('font-extrabold', 'border-emerald-950');
+        el.classList.add('opacity-80', 'border-transparent');
+      });
+      if (btn) {
+        btn.classList.add('font-extrabold', 'border-emerald-950');
+        btn.classList.remove('opacity-80', 'border-transparent');
+      }
+      if (tab === 'all') selectCategory('all');
+      else if (tab === 'karthigai') selectCategory('karthigai');
+      else if (tab === 'fresh') selectCategory('milk');
+      else if (tab === 'care') selectCategory('skincare');
+    }
+
+    function startMobileVoiceSearch() {
+      const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SpeechRec) {
+        const s = document.getElementById('mobile-search-input');
+        if (s) s.focus();
+        return;
+      }
+      const rec = new SpeechRec();
+      rec.lang = 'en-IN';
+      rec.onresult = (ev) => {
+        const spoken = (ev.results[0][0].transcript || '').trim();
+        if (spoken) handleLiveSearch(spoken);
+      };
+      rec.start();
+    }
+
     function selectCategory(cat, btn) {
     currentCategory = cat;
     document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
@@ -4428,6 +4740,23 @@
         if (oc.includes("'" + cat + "'")) p.classList.add('active');
       });
     }
+
+    // Sync Mobile Split-Rail active category & title
+    const railButtons = document.querySelectorAll('#mobile-category-rail .rail-cat-btn');
+    railButtons.forEach(rb => {
+      const isMatch = rb.getAttribute('data-rail-cat') === cat;
+      rb.classList.toggle('active', isMatch);
+      if (isMatch) {
+        rb.scrollIntoView({ block: 'nearest', behavior: 'smooth' });
+      }
+    });
+
+    const def = STORE_RAIL_DEFS.find(d => d.id === cat);
+    const titleEl = document.getElementById('active-rail-cat-label');
+    if (titleEl) {
+      titleEl.innerText = (cat === 'all' ? 'Fresh Market Items' : (def ? (def.catName || def.label) : 'Fresh Market Items'));
+    }
+
     applyFiltersAndSearch();
   }
 
@@ -4946,10 +5275,12 @@
         });
       }
 
-      // Search query filter across ALL 7,129 items
+      // Search query filter across ALL 7,682 items
       if (q) {
         list = list.filter(p => {
-          return (p.title || '').toLowerCase().includes(q) || 
+          return (p.title || '').toLowerCase().includes(q) ||
+                 (p.parsed_name || '').toLowerCase().includes(q) ||
+                 (p.category || '').toLowerCase().includes(q) ||
                  (p.description || '').toLowerCase().includes(q) ||
                  (p.unit || '').toLowerCase().includes(q);
         });
