@@ -1365,9 +1365,101 @@
       }
     }
 
+    /* ================================================================
+       ✨ APP LAUNCH SPLASH ANIMATION
+       ================================================================ */
+    @keyframes splashLogoPop {
+      0% { opacity: 0; transform: scale(0.55) translateY(14px); }
+      65% { opacity: 1; transform: scale(1.06) translateY(-2px); }
+      100% { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    @keyframes splashRingPulse {
+      0% { transform: scale(0.88); opacity: 0.65; }
+      100% { transform: scale(1.55); opacity: 0; }
+    }
+    @keyframes splashTextUp {
+      0% { opacity: 0; transform: translateY(16px); }
+      100% { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes splashBarFill {
+      0% { width: 10%; }
+      100% { width: 100%; }
+    }
+    #app-open-splash {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 24px;
+      background: radial-gradient(circle at 50% 38%, #059669 0%, #065F46 48%, #022C22 100%);
+      transition: opacity 0.42s cubic-bezier(0.16, 1, 0.3, 1), transform 0.42s cubic-bezier(0.16, 1, 0.3, 1);
+      cursor: pointer;
+    }
+    #app-open-splash.splash-hidden {
+      opacity: 0 !important;
+      transform: scale(1.04) !important;
+      pointer-events: none !important;
+    }
+    .splash-logo-stage {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      animation: splashLogoPop 0.72s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
+    }
+    .splash-halo-ring {
+      position: absolute;
+      inset: -12px;
+      border-radius: 9999px;
+      border: 2px solid rgba(167, 243, 208, 0.55);
+      animation: splashRingPulse 1.35s ease-out infinite;
+    }
+    .splash-title {
+      opacity: 0;
+      animation: splashTextUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.18s forwards;
+    }
+    .splash-subtitle {
+      opacity: 0;
+      animation: splashTextUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) 0.32s forwards;
+    }
+    .splash-meta {
+      opacity: 0;
+      animation: splashTextUp 0.5s ease 0.45s forwards;
+    }
+    .splash-progress-fill {
+      animation: splashBarFill 1.25s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    }
+
   </style>
 </head>
 <body class="relative min-h-screen flex flex-col justify-between">
+  <!-- APP OPEN ANIMATED SPLASH SCREEN (Auto-fades in ~1.4s while catalog loads underneath) -->
+  <div id="app-open-splash" onclick="dismissAppSplash()" role="status" aria-label="Opening Rani Hyper Market">
+    <div class="splash-logo-stage mb-5">
+      <div class="splash-halo-ring"></div>
+      <div class="w-28 h-28 sm:w-32 sm:h-32 rounded-full bg-white p-1.5 shadow-2xl ring-4 ring-emerald-300/35 flex items-center justify-center overflow-hidden">
+        <img src="/images/rani_logo.png" alt="Rani Hyper Market Logo" class="w-full h-full rounded-full object-cover">
+      </div>
+    </div>
+    <h2 class="splash-title text-2xl sm:text-3xl font-black text-white tracking-tight text-center drop-shadow-md">
+      Rani Hyper Market
+    </h2>
+    <p class="splash-subtitle text-sm sm:text-base font-bold text-emerald-100 tracking-wide text-center mt-1.5">
+      Your Neighbourhood Grocery Vendor
+    </p>
+    <div class="splash-meta mt-5 flex flex-col items-center gap-2.5">
+      <span class="px-3 py-1 rounded-full bg-white/15 border border-white/25 text-amber-200 text-[11px] font-extrabold tracking-wide uppercase backdrop-blur-xs">
+        Bodinayakanur &bull; Fresh Express Delivery
+      </span>
+      <div class="w-36 h-1.5 rounded-full bg-white/20 overflow-hidden">
+        <div class="splash-progress-fill h-full rounded-full bg-gradient-to-r from-amber-300 via-emerald-300 to-white"></div>
+      </div>
+    </div>
+  </div>
+
   <div class="orb o1"></div>
   <div class="orb o2"></div>
   <div class="orb o3"></div>
@@ -3026,7 +3118,7 @@
   </div>
 
   <nav id="mobile-bottom-dock" class="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 backdrop-blur-xl border-t border-gray-200/90 shadow-2xl px-3 py-2 flex items-center justify-around">
-    <a href="/" class="flex flex-col items-center gap-0.5 text-gray-500 hover:text-emerald-700 font-bold text-[10px] active:scale-95 transition no-underline">
+    <a href="/landing" class="flex flex-col items-center gap-0.5 text-gray-500 hover:text-emerald-700 font-bold text-[10px] active:scale-95 transition no-underline">
       <i class="fa-solid fa-circle-info text-base text-emerald-600"></i>
       <span>Store Info</span>
     </a>
@@ -3484,12 +3576,33 @@
         });
         currentFilteredList = allProducts;
         displayedCount = BATCH_SIZE;
+        initMobileCategoryRail();
         renderProductsList();
       }
 
       checkStoreLicense();
       loadStoreProducts();
     }
+
+    function dismissAppSplash() {
+      const sp = document.getElementById('app-open-splash');
+      if (!sp || sp.dataset.dismissed) return;
+      sp.dataset.dismissed = '1';
+      sp.classList.add('splash-hidden');
+      setTimeout(() => { sp.style.display = 'none'; }, 440);
+    }
+
+    (function scheduleAppSplashDismiss() {
+      try {
+        const params = new URLSearchParams(window.location.search);
+        if (params.get('nosplash') === '1') {
+          const sp = document.getElementById('app-open-splash');
+          if (sp) sp.style.display = 'none';
+          return;
+        }
+      } catch(e) {}
+      setTimeout(dismissAppSplash, 1450);
+    })();
 
     if (document.readyState === 'loading') {
       document.addEventListener('DOMContentLoaded', initStore);
