@@ -102,6 +102,7 @@
   </script>
   <script src="https://cdn.tailwindcss.com"></script>
   <script src="/initial_products.js"></script>
+  <script src="/festival_schedule.js"></script>
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script async src="https://pay.google.com/gp/p/js/pay.js" onload="onGooglePayLoaded()"></script>
@@ -912,6 +913,7 @@
       #brands-section,
       section:has(.cat-pill),
       #karthigai-festival-banner,
+      #festival-spotlight-banner,
       #zero-waste-shelf,
       #blockbuster-deals-banner,
       section:has(#about-us-text),
@@ -1625,9 +1627,9 @@
           <i class="fa-solid fa-basket-shopping text-[10px]"></i>
           <span>Groceries</span>
         </button>
-        <button type="button" onclick="switchExpressSubTab('karthigai', this)" class="exp-subtab pb-1.5 flex items-center justify-center gap-1 relative opacity-80 border-b-2 border-transparent">
-          <i class="fa-solid fa-fire-flame-curved text-orange-700 text-[10px]"></i>
-          <span>Karthigai</span>
+        <button type="button" id="express-fest-tab" onclick="switchExpressSubTab('festival', this)" class="exp-subtab pb-1.5 flex items-center justify-center gap-1 relative opacity-80 border-b-2 border-transparent">
+          <span id="express-fest-icon" class="text-[11px]">🎉</span>
+          <span id="express-fest-label">Festival</span>
         </button>
         <button type="button" onclick="switchExpressSubTab('fresh', this)" class="exp-subtab pb-1.5 flex items-center justify-center gap-1 relative opacity-80 border-b-2 border-transparent">
           <i class="fa-solid fa-mug-hot text-[10px]"></i>
@@ -2099,7 +2101,7 @@
     <!-- CATEGORY PILLS -->
     <section class="max-w-7xl mx-auto w-full px-3 sm:px-6 mb-6">
       <div class="flex items-center gap-2.5 overflow-x-auto pb-2 scrollbar-none">
-        <button class="cat-pill font-black text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-300 border border-amber-500 shadow-sm hover:from-amber-500 hover:to-yellow-500 transition active:scale-95 shrink-0" onclick="selectCategory('karthigai', this)"><i class="fa-solid fa-fire-flame-curved text-orange-600 mr-1"></i> 🪔 Karthigai Deepam Special</button>
+        <button id="festival-cat-pill" class="cat-pill font-black text-amber-950 bg-gradient-to-r from-amber-400 via-yellow-400 to-amber-300 border border-amber-500 shadow-sm hover:from-amber-500 hover:to-yellow-500 transition active:scale-95 shrink-0" onclick="selectCategory('festival', this)">🎉 Festival Special</button>
         <button class="cat-pill active" onclick="selectCategory('all', this)"><i class="fa-solid fa-layer-group mr-1"></i> All Products</button>
         <button type="button" class="cat-pill font-black text-emerald-900 bg-emerald-50 border border-emerald-300 shrink-0" onclick="openCategoryBentoModal()"><i class="fa-solid fa-border-all mr-1"></i> Visual Aisles (28)</button>
         <button class="cat-pill" onclick="selectCategory('rice', this)">🌾 Rice &amp; Dhall</button>
@@ -2133,27 +2135,28 @@
       </div>
     </section>
 
-    <!-- KARTHIGAI DEEPAM 2026 FESTIVAL SPOTLIGHT -->
-    <section id="karthigai-festival-banner" class="max-w-7xl mx-auto w-full px-3 sm:px-6 mb-4">
-      <div class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-amber-800 via-orange-700 to-red-800 p-4 sm:p-5 text-white shadow-xl border border-amber-400/40">
+    <!-- DYNAMIC SEQUENTIAL FESTIVAL SPOTLIGHT (Auto-rotates after each festival ends) -->
+    <section id="festival-spotlight-banner" class="max-w-7xl mx-auto w-full px-3 sm:px-6 mb-4">
+      <div id="festival-banner-card" class="relative overflow-hidden rounded-2xl bg-gradient-to-r from-indigo-900 via-amber-800 to-orange-800 p-4 sm:p-5 text-white shadow-xl border border-amber-400/40 transition-all duration-300">
         <div class="absolute -right-8 -bottom-8 w-44 h-44 bg-yellow-400/20 rounded-full blur-3xl pointer-events-none"></div>
         <div class="relative z-10 flex flex-col md:flex-row md:items-center justify-between gap-3 sm:gap-4">
-          <div class="space-y-1">
+          <div class="space-y-1.5">
             <div class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-white/20 backdrop-blur-md text-[10px] sm:text-[11px] font-black tracking-wider uppercase border border-white/30 text-amber-100">
               <span class="inline-block w-2 h-2 rounded-full bg-yellow-300 animate-ping"></span>
-              🪔 LIVE FESTIVAL SPECIAL &bull; TUESDAY, NOV 24, 2026
+              <span id="festival-banner-badge">UPCOMING FESTIVAL SPECIAL</span>
             </div>
-            <h2 class="text-lg sm:text-xl md:text-2xl font-black text-white flex items-center gap-2">
-              <span>திருக்கார்த்திகை தீபத் திருவிழா</span>
-              <span class="text-amber-200 font-medium text-xs sm:text-sm hidden sm:inline">&bull; Festival of 1,000 Lamps</span>
+            <h2 class="text-lg sm:text-xl md:text-2xl font-black text-white flex items-center gap-2 flex-wrap">
+              <span id="festival-banner-tamil">மார்கழி மாத வழிபாடு</span>
+              <span id="festival-banner-english" class="text-amber-200 font-medium text-xs sm:text-sm">&bull; Upcoming Festival Essentials</span>
             </h2>
-            <p class="text-xs sm:text-sm text-amber-100 max-w-2xl font-medium">
-              Idhayam Gingelly Oil, Dheepam Lamp Pooja Oil, Clay Agal Vilakku (Diyas), Cotton Thiri (Wicks), Pori Urundai Jaggery &amp; Fresh Instant Batter delivered in 30 minutes in Bodinayakanur!
+            <p id="festival-banner-desc" class="text-xs sm:text-sm text-amber-100 max-w-2xl font-medium">
+              Shop curated festival essentials, traditional groceries, pooja supplies &amp; celebration favorites delivered fast in Bodinayakanur!
             </p>
+            <div id="festival-banner-sequence" class="flex items-center gap-1.5 flex-wrap pt-0.5 text-[10px] font-bold text-white/85"></div>
           </div>
           <div class="flex items-center gap-2 shrink-0">
-            <button type="button" onclick="selectCategory('karthigai')" class="px-4 py-2.5 rounded-xl bg-white text-orange-950 font-black text-xs sm:text-sm shadow-lg hover:bg-amber-100 active:scale-95 transition flex items-center gap-2">
-              <span>Explore Karthigai Essentials</span>
+            <button type="button" onclick="selectCategory('festival')" class="px-4 py-2.5 rounded-xl bg-white text-orange-950 font-black text-xs sm:text-sm shadow-lg hover:bg-amber-100 active:scale-95 transition flex items-center gap-2">
+              <span id="festival-banner-cta">Explore Festival Essentials</span>
               <i class="fa-solid fa-arrow-right text-xs"></i>
             </button>
           </div>
@@ -3581,6 +3584,7 @@
       }
 
       checkStoreLicense();
+      applySequentialFestivalStorefront();
       loadStoreProducts();
     }
 
@@ -4683,7 +4687,7 @@
 
     const STORE_RAIL_DEFS = [
       { id: 'all', label: 'All Items', catName: null },
-      { id: 'karthigai', label: 'Karthigai', catName: 'Pooja Needs & Agarbatti' },
+      { id: 'festival', label: 'Festival', catName: 'Pooja Needs & Agarbatti' },
       { id: 'rice', label: 'Rice & Dhall', catName: 'Rice, Dhall & Pulses' },
       { id: 'atta', label: 'Atta & Flours', catName: 'Atta, Flours & Sooji' },
       { id: 'oil', label: 'Oils & Ghee', catName: 'Cooking Oils & Ghee' },
@@ -4847,9 +4851,78 @@
         btn.classList.remove('opacity-80', 'border-transparent');
       }
       if (tab === 'all') selectCategory('all');
-      else if (tab === 'karthigai') selectCategory('karthigai');
+      else if (tab === 'festival' || tab === 'karthigai') selectCategory('festival');
       else if (tab === 'fresh') selectCategory('milk');
       else if (tab === 'care') selectCategory('skincare');
+    }
+
+    function getSequentialFestivalSnapshot() {
+      if (window.RaniFestivalEngine && typeof window.RaniFestivalEngine.getActiveFestival === 'function') {
+        return window.RaniFestivalEngine.getActiveFestival();
+      }
+      return {
+        active: {
+          id: 'margazhi_temple_month',
+          icon: '🛕',
+          shortLabel: 'Margazhi',
+          name: 'Margazhi Devotional Month Begins',
+          tamilName: 'மார்கழி மாத கோவில் வழிபாடு & பொங்கல் ஆரம்பம்',
+          gradient: 'from-indigo-900 via-amber-800 to-orange-800',
+          formattedDate: 'Wednesday, Dec 16, 2026',
+          shortDate: 'Dec 16',
+          description: 'Devotional temple prasadams, raw rice, moong dal, black pepper, cumin, pure ghee & pooja essentials.',
+          keywords: ['pacharisi', 'raw rice', 'moong', 'pepper', 'cumin', 'ghee', 'pooja', 'deepam', 'camphor']
+        },
+        nextUp: { icon: '🎄', shortLabel: 'Christmas', shortDate: 'Dec 25' },
+        countdownText: 'Upcoming',
+        upcomingSequence: []
+      };
+    }
+
+    function applySequentialFestivalStorefront() {
+      const state = getSequentialFestivalSnapshot();
+      const f = state.active;
+
+      const festRail = STORE_RAIL_DEFS.find(d => d.id === 'festival');
+      if (festRail) {
+        festRail.label = f.shortLabel || 'Festival';
+        festRail.festivalTitle = f.icon + ' ' + f.name;
+      }
+
+      const pill = document.getElementById('festival-cat-pill');
+      if (pill) {
+        pill.innerText = f.icon + ' ' + f.shortLabel + ' Special';
+      }
+
+      const expIcon = document.getElementById('express-fest-icon');
+      const expLabel = document.getElementById('express-fest-label');
+      if (expIcon) expIcon.innerText = f.icon;
+      if (expLabel) expLabel.innerText = f.shortLabel;
+
+      const card = document.getElementById('festival-banner-card');
+      if (card && f.gradient) {
+        card.className = 'relative overflow-hidden rounded-2xl bg-gradient-to-r ' + f.gradient + ' p-4 sm:p-5 text-white shadow-xl border border-amber-400/40 transition-all duration-300';
+      }
+      const badge = document.getElementById('festival-banner-badge');
+      if (badge) {
+        badge.innerText = `${f.icon} ${f.isLive ? 'LIVE' : 'UPCOMING'} FESTIVAL • ${f.formattedDate.toUpperCase()} • ${state.countdownText.toUpperCase()}`;
+      }
+      const tamilEl = document.getElementById('festival-banner-tamil');
+      if (tamilEl) tamilEl.innerText = f.tamilName || f.name;
+      const engEl = document.getElementById('festival-banner-english');
+      if (engEl) engEl.innerText = '• ' + f.name;
+      const descEl = document.getElementById('festival-banner-desc');
+      if (descEl) descEl.innerText = (f.description || '') + ' Delivered fast in Bodinayakanur!';
+      const ctaEl = document.getElementById('festival-banner-cta');
+      if (ctaEl) ctaEl.innerText = 'Explore ' + f.shortLabel + ' Essentials';
+
+      const seqEl = document.getElementById('festival-banner-sequence');
+      if (seqEl && state.upcomingSequence && state.upcomingSequence.length > 0) {
+        seqEl.innerHTML = '<span class="uppercase tracking-wider text-amber-200 mr-1">Festival Queue:</span>' +
+          state.upcomingSequence.map((item, idx) =>
+            `<span class="px-2 py-0.5 rounded-full ${idx === 0 ? 'bg-white text-gray-900 font-black' : 'bg-white/15 text-white/90'}">${item.icon} ${item.shortLabel} (${item.shortDate})</span>`
+          ).join('<span class="opacity-60">→</span>');
+      }
     }
 
     function startMobileVoiceSearch() {
@@ -4869,6 +4942,7 @@
     }
 
     function selectCategory(cat, btn) {
+    if (cat === 'karthigai') cat = 'festival';
     currentCategory = cat;
     document.querySelectorAll('.cat-pill').forEach(b => b.classList.remove('active'));
     if (btn) {
@@ -4894,7 +4968,12 @@
     const def = STORE_RAIL_DEFS.find(d => d.id === cat);
     const titleEl = document.getElementById('active-rail-cat-label');
     if (titleEl) {
-      titleEl.innerText = (cat === 'all' ? 'Fresh Market Items' : (def ? (def.catName || def.label) : 'Fresh Market Items'));
+      if (cat === 'festival') {
+        const state = getSequentialFestivalSnapshot();
+        titleEl.innerText = state.active.icon + ' ' + state.active.name;
+      } else {
+        titleEl.innerText = (cat === 'all' ? 'Fresh Market Items' : (def ? (def.catName || def.label) : 'Fresh Market Items'));
+      }
     }
 
     const railPane = document.getElementById('rail-feed-pane');
@@ -5389,8 +5468,14 @@
           grocery: ['general grocery & staples']
         };
 
+        const activeFestState = getSequentialFestivalSnapshot();
+        const festKeywords = (activeFestState.active && activeFestState.active.keywords && activeFestState.active.keywords.length > 0)
+          ? activeFestState.active.keywords
+          : ['rice', 'ghee', 'oil', 'sugar', 'pooja'];
+
         const keywordsMap = {
-          karthigai: ['deepam', 'dheepam', 'lamp', 'oil', 'gingelly', 'sesame', 'idhayam', 'ghee', 'batter', 'idli', 'dosa', 'sugar', 'vellam', 'jaggery', 'pori', 'aval', 'vilakku', 'agal', 'wicks', 'thiri', 'camphor', 'karpooram', 'match', 'agarbatti', 'pooja', 'rice', 'ponni', 'rose', 'snacks', 'egg', 'milk'],
+          festival: festKeywords,
+          karthigai: festKeywords,
           tea: ['tea', 'coffee', 'bru', 'nescafe', 'chai', 'dustea', 'chakra', 'avt', 'sunrise', 'horlicks', 'boost'],
           rice: ['rice', 'dhall', 'dhal', 'paruppu', 'parupu', 'uluthu', 'sundal', 'channa', 'peas', 'gram', 'lentil'],
           masala: ['masala', 'sambar', 'rasam', 'sakthi', 'aachi', 'chilli', 'turmeric', 'pepper', 'powder', 'salt'],
@@ -5408,7 +5493,7 @@
         list = list.filter(p => {
           const cat = (p.category || '').toLowerCase().trim();
           const text = ((p.title || '') + ' ' + (p.parsed_name || '') + ' ' + (p.description || '')).toLowerCase();
-          if (currentCategory === 'karthigai') {
+          if (currentCategory === 'festival' || currentCategory === 'karthigai') {
             return keys.some(k => text.includes(k) || cat.includes(k));
           }
           if (cat && allowedCats) {

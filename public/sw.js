@@ -1,9 +1,10 @@
 // Rani Hyper Market - Service Worker (PWA & Offline Resilience)
-const CACHE_NAME = 'rani-market-v1.9';
+const CACHE_NAME = 'rani-market-v2.0';
 const STATIC_ASSETS = [
   '/',
   '/store',
   '/store.html',
+  '/festival_schedule.js',
   '/admin',
   '/admin.html',
   '/product-images',
