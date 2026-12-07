@@ -157,8 +157,8 @@
         </div>
 
         <div class="flex items-center gap-2 flex-wrap text-xs">
-          <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1 shadow-2xs" title="Used to compute Cost & Expected Profit on items without a custom Cost Rate">
-            <span class="text-[11px] font-bold text-slate-500">Est. Store Margin %:</span>
+          <div class="flex items-center gap-1.5 bg-white border border-slate-200 rounded-xl px-2.5 py-1 shadow-2xs" title="Fallback margin % when an item has neither a custom cost nor a POS Backup Purchase Rate">
+            <span class="text-[11px] font-bold text-slate-500">Fallback Margin %:</span>
             <input id="global-margin-input" type="number" min="1" max="80" step="0.5" value="15" onchange="updateGlobalMargin(this.value)" class="w-14 px-1.5 py-0.5 rounded-lg border border-slate-200 text-xs font-extrabold text-emerald-700 text-center font-mono-num focus:outline-none focus:border-emerald-500" />
           </div>
           <button type="button" onclick="exportAuditCsv(true)" class="px-3 py-1.5 rounded-xl bg-white hover:bg-emerald-50 text-emerald-800 border border-emerald-200 text-[11px] font-extrabold flex items-center gap-1.5 shadow-2xs cursor-pointer">
@@ -294,7 +294,7 @@
       </div>
 
       <div id="audit-rows-container" class="divide-y divide-slate-100">
-        <div class="py-16 text-center text-slate-400 text-sm font-bold">Loading 7,682 products with zero baseline...</div>
+        <div class="py-16 text-center text-slate-400 text-sm font-bold">Loading 7,835 products with zero baseline...</div>
       </div>
 
       <div id="load-more-bar" class="hidden p-4 bg-slate-50 border-t border-slate-200 text-center">
@@ -528,8 +528,11 @@
       const sellPrice = Math.max(0, Number(p.price || 0));
       const mrp = Math.max(sellPrice, Number(p.mrp || sellPrice));
       const hasCustomCost = entry && entry.costPrice !== null && entry.costPrice !== undefined && entry.costPrice !== '';
+      const rawPosCost = Math.max(0, Number(p.cost || 0));
+      const hasPosCost = rawPosCost > 0 && p.cost_source !== 'est_margin';
       const marginFactor = 1 - (Number(auditState.defaultMarginPct || 15) / 100);
-      const costPrice = hasCustomCost ? Math.max(0, Number(entry.costPrice)) : Math.max(0, Number((sellPrice * marginFactor).toFixed(2)));
+      const defaultCost = hasPosCost ? rawPosCost : Math.max(0, Number((sellPrice * marginFactor).toFixed(2)));
+      const costPrice = hasCustomCost ? Math.max(0, Number(entry.costPrice)) : defaultCost;
       const sellWorth = qty * sellPrice;
       const costWorth = qty * costPrice;
       const mrpWorth = qty * mrp;
@@ -541,6 +544,7 @@
         mrp,
         costPrice,
         hasCustomCost,
+        hasPosCost,
         sellWorth,
         costWorth,
         mrpWorth,
@@ -937,14 +941,15 @@
             </div>
 
             <!-- Cost Price Editable -->
-            <div class="lg:col-span-1 flex items-center justify-between lg:justify-center gap-2">
+            <div class="lg:col-span-1 flex lg:flex-col items-center justify-between lg:justify-center gap-1">
               <span class="lg:hidden text-[11px] font-bold text-slate-500">Cost ₹:</span>
               <input type="number" step="0.01" min="0"
                 value="${m.hasCustomCost ? m.costPrice : ''}"
                 placeholder="${m.costPrice.toFixed(1)}"
                 onchange="handleCostInputChange(${p.id}, this.value)"
-                title="Custom purchase cost per unit (defaults to ${auditState.defaultMarginPct}% below selling rate)"
-                class="w-20 px-2 py-1.5 rounded-xl border ${m.hasCustomCost ? 'border-amber-400 bg-amber-50/60 text-amber-950' : 'border-slate-200 bg-slate-50 text-slate-700'} text-xs font-bold font-mono-num text-center focus:outline-none focus:border-emerald-600" />
+                title="${m.hasPosCost ? 'POS Backup Purchase Rate: ₹' + m.costPrice.toFixed(2) + ' (edit to override)' : 'Estimated cost (' + auditState.defaultMarginPct + '% below selling rate)'}"
+                class="w-20 px-2 py-1.5 rounded-xl border ${m.hasCustomCost ? 'border-amber-400 bg-amber-50/60 text-amber-950' : (m.hasPosCost ? 'border-emerald-200 bg-emerald-50/40 text-emerald-950' : 'border-slate-200 bg-slate-50 text-slate-700')} text-xs font-bold font-mono-num text-center focus:outline-none focus:border-emerald-600" />
+              <span class="text-[9px] font-extrabold ${m.hasCustomCost ? 'text-amber-700' : (m.hasPosCost ? 'text-emerald-700' : 'text-slate-400')}">${m.hasCustomCost ? 'Custom' : (m.hasPosCost ? 'POS Cost' : 'Est. ' + auditState.defaultMarginPct + '%')}</span>
             </div>
 
             <!-- Physical Quantity Controls -->
@@ -1284,7 +1289,7 @@
 
     async function bootstrapData() {
       try {
-        const res = await fetch('/products_catalog.json?v=20261206');
+        const res = await fetch('/products_catalog.json?v=20261207');
         const raw = await res.json();
         allProducts = raw.filter(p => p && !['25121', '25122', '25133'].includes(String(p.id)));
         productById = new Map(allProducts.map(p => [String(p.id), p]));

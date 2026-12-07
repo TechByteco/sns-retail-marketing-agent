@@ -1,117 +1,229 @@
 {
   "storeName": "RANI HYPER MARKET",
   "fiscalYear": "2026-2027",
-  "totalOrders": 24901,
-  "totalBills": 24901,
-  "totalSales": 4316098.0,
-  "totalCost": 3768445.87,
-  "totalProfit": 547652.13,
+  "totalOrders": 26688,
+  "totalBills": 26688,
+  "totalSales": 4625960.0,
+  "totalCost": 4038207.46,
+  "totalProfit": 587752.54,
   "avgBasket": 173.33,
-  "marginPct": 12.69,
+  "marginPct": 12.71,
   "firstDate": "2026-04-01",
-  "lastDate": "2026-11-21",
-  "todaySales": 6322.0,
-  "todayBills": 57,
-  "totalProducts": 7682,
+  "lastDate": "2026-12-07",
+  "todaySales": 5453.0,
+  "todayBills": 43,
+  "totalProducts": 7835,
   "topProducts": [
     {
       "Name": "10RS R SNACKS",
-      "total_qty": 8811.0,
-      "total_revenue": 88559.8,
-      "total_profit": 9232.76
+      "total_qty": 9269.0,
+      "total_revenue": 93121.8,
+      "total_profit": 9674.35
     },
     {
       "Name": "R Egg ",
-      "total_qty": 11915.0,
-      "total_revenue": 86706.2,
-      "total_profit": 8046.13
+      "total_qty": 12752.0,
+      "total_revenue": 92933.7,
+      "total_profit": 8373.98
     },
     {
       "Name": "900G R INSTAND IDLI&DOSA BATTER ",
-      "total_qty": 2047.5,
-      "total_revenue": 85547.5,
-      "total_profit": 10143.26
+      "total_qty": 2196.5,
+      "total_revenue": 92252.5,
+      "total_profit": 10893.0
     },
     {
       "Name": "500Ml R AROKYA MILK  FULL CREAM",
-      "total_qty": 1672.0,
-      "total_revenue": 67602.0,
-      "total_profit": 1665.55
+      "total_qty": 1794.0,
+      "total_revenue": 72848.0,
+      "total_profit": 1788.5
     },
     {
       "Name": "500ML R AROKYAFULL CREAM MILK",
-      "total_qty": 1119.0,
-      "total_revenue": 45086.0,
-      "total_profit": 1329.95
+      "total_qty": 1196.0,
+      "total_revenue": 48397.0,
+      "total_profit": 1407.81
     },
     {
       "Name": "R Sb Idly Mavu",
-      "total_qty": 929.0,
-      "total_revenue": 38815.0,
-      "total_profit": 4647.2
+      "total_qty": 976.0,
+      "total_revenue": 40930.0,
+      "total_profit": 4883.59
     },
     {
       "Name": "500Ml R Hatsun Curd",
-      "total_qty": 877.0,
-      "total_revenue": 37874.0,
-      "total_profit": 1941.58
-    },
-    {
-      "Name": "10KG R BLUE ROSE PONNI RICE",
-      "total_qty": 40.0,
-      "total_revenue": 32690.0,
-      "total_profit": 1810.33
-    },
-    {
-      "Name": "1Ltr R Gold Winner Pouch",
-      "total_qty": 175.0,
-      "total_revenue": 32488.0,
-      "total_profit": 1942.92
+      "total_qty": 914.0,
+      "total_revenue": 39539.0,
+      "total_profit": 2053.35
     },
     {
       "Name": "1KG R SNJ 10000 SUGAR",
-      "total_qty": 508.0,
-      "total_revenue": 31529.0,
-      "total_profit": 6511.43
+      "total_qty": 552.0,
+      "total_revenue": 34784.0,
+      "total_profit": 7526.38
+    },
+    {
+      "Name": "10KG R BLUE ROSE PONNI RICE",
+      "total_qty": 42.0,
+      "total_revenue": 34620.0,
+      "total_profit": 1930.49
+    },
+    {
+      "Name": "1Ltr R Gold Winner Pouch",
+      "total_qty": 180.0,
+      "total_revenue": 33438.0,
+      "total_profit": 2000.68
     },
     {
       "Name": "1Ltr R Gem's Gold SUN FLOWER Oil",
-      "total_qty": 156.0,
-      "total_revenue": 28810.0,
-      "total_profit": 1469.3
+      "total_qty": 172.0,
+      "total_revenue": 31850.0,
+      "total_profit": 1661.42
     },
     {
       "Name": "500Ml R Gem'gold Sunflower Oil",
-      "total_qty": 288.0,
-      "total_revenue": 27235.0,
-      "total_profit": 1587.54
+      "total_qty": 317.0,
+      "total_revenue": 29990.0,
+      "total_profit": 1863.27
     },
     {
       "Name": "1KG R NALA ORID DHALL ULUTHU ",
-      "total_qty": 176.0,
-      "total_revenue": 25490.0,
-      "total_profit": 2738.31
-    },
-    {
-      "Name": "500ML R GOLD WINNER ",
-      "total_qty": 237.0,
-      "total_revenue": 22680.0,
-      "total_profit": 1733.75
+      "total_qty": 199.0,
+      "total_revenue": 29015.0,
+      "total_profit": 3112.8
     },
     {
       "Name": "500Ml R Mr.Gold",
-      "total_qty": 240.0,
-      "total_revenue": 22442.0,
-      "total_profit": 1832.45
+      "total_qty": 261.0,
+      "total_revenue": 24437.0,
+      "total_profit": 1990.69
+    },
+    {
+      "Name": "500ML R GOLD WINNER ",
+      "total_qty": 239.0,
+      "total_revenue": 22870.0,
+      "total_profit": 1745.18
     }
   ],
   "dayWise": {
+    "2026-12-07": {
+      "date": "2026-12-07",
+      "count": 43,
+      "sales": 5453.0,
+      "cost": 4754.26,
+      "profit": 698.74
+    },
+    "2026-12-06": {
+      "date": "2026-12-06",
+      "count": 170,
+      "sales": 26224.0,
+      "cost": 22694.29,
+      "profit": 3529.71
+    },
+    "2026-12-05": {
+      "date": "2026-12-05",
+      "count": 116,
+      "sales": 21167.0,
+      "cost": 18842.33,
+      "profit": 2324.67
+    },
+    "2026-12-04": {
+      "date": "2026-12-04",
+      "count": 97,
+      "sales": 13384.0,
+      "cost": 11765.59,
+      "profit": 1618.41
+    },
+    "2026-12-03": {
+      "date": "2026-12-03",
+      "count": 114,
+      "sales": 18151.0,
+      "cost": 15775.15,
+      "profit": 2375.85
+    },
+    "2026-12-02": {
+      "date": "2026-12-02",
+      "count": 118,
+      "sales": 22488.0,
+      "cost": 19627.74,
+      "profit": 2860.26
+    },
+    "2026-12-01": {
+      "date": "2026-12-01",
+      "count": 106,
+      "sales": 21038.0,
+      "cost": 18244.46,
+      "profit": 2793.54
+    },
+    "2026-11-30": {
+      "date": "2026-11-30",
+      "count": 101,
+      "sales": 29932.0,
+      "cost": 26024.72,
+      "profit": 3907.28
+    },
+    "2026-11-29": {
+      "date": "2026-11-29",
+      "count": 122,
+      "sales": 29216.0,
+      "cost": 25402.55,
+      "profit": 3813.45
+    },
+    "2026-11-28": {
+      "date": "2026-11-28",
+      "count": 99,
+      "sales": 13862.0,
+      "cost": 12050.46,
+      "profit": 1811.54
+    },
+    "2026-11-27": {
+      "date": "2026-11-27",
+      "count": 104,
+      "sales": 12399.0,
+      "cost": 10954.0,
+      "profit": 1445.0
+    },
+    "2026-11-26": {
+      "date": "2026-11-26",
+      "count": 97,
+      "sales": 14758.0,
+      "cost": 12796.0,
+      "profit": 1962.0
+    },
+    "2026-11-25": {
+      "date": "2026-11-25",
+      "count": 99,
+      "sales": 12534.0,
+      "cost": 10738.84,
+      "profit": 1795.16
+    },
+    "2026-11-24": {
+      "date": "2026-11-24",
+      "count": 110,
+      "sales": 17693.0,
+      "cost": 15116.35,
+      "profit": 2576.65
+    },
+    "2026-11-23": {
+      "date": "2026-11-23",
+      "count": 118,
+      "sales": 19844.0,
+      "cost": 17439.05,
+      "profit": 2404.95
+    },
+    "2026-11-22": {
+      "date": "2026-11-22",
+      "count": 126,
+      "sales": 21309.0,
+      "cost": 18437.81,
+      "profit": 2871.19
+    },
     "2026-11-21": {
       "date": "2026-11-21",
-      "count": 57,
-      "sales": 6322.0,
-      "cost": 5438.94,
-      "profit": 883.06
+      "count": 104,
+      "sales": 16732.0,
+      "cost": 14488.93,
+      "profit": 2243.07
     },
     "2026-11-20": {
       "date": "2026-11-20",
@@ -229,8 +341,8 @@
       "date": "2026-11-04",
       "count": 85,
       "sales": 24425.0,
-      "cost": 21139.52,
-      "profit": 3285.48
+      "cost": 21167.52,
+      "profit": 3257.48
     },
     "2026-11-03": {
       "date": "2026-11-03",
@@ -250,8 +362,8 @@
       "date": "2026-11-01",
       "count": 111,
       "sales": 21373.0,
-      "cost": 18101.44,
-      "profit": 3271.56
+      "cost": 18121.44,
+      "profit": 3251.56
     },
     "2026-10-31": {
       "date": "2026-10-31",
@@ -1753,12 +1865,19 @@
     }
   },
   "monthWise": {
+    "2026-12": {
+      "month": "2026-12",
+      "count": 764,
+      "sales": 127905.0,
+      "cost": 111703.82,
+      "profit": 16201.18
+    },
     "2026-11": {
       "month": "2026-11",
-      "count": 2188,
-      "sales": 436795.0,
-      "cost": 375715.63,
-      "profit": 61079.37
+      "count": 3211,
+      "sales": 618752.0,
+      "cost": 533773.4,
+      "profit": 84978.6
     },
     "2026-10": {
       "month": "2026-10",
@@ -1810,10 +1929,10 @@
       "profit": 71522.64
     }
   },
-  "backupFile": "Backup RANI HYPER MARKET_21-Nov-2026.zip",
-  "backupDate": "2026-11-21T16:29:00Z",
+  "backupFile": "Backup_RANI_HYPER_MARKET_07-Dec-2026.zip",
+  "backupDate": "2026-12-07T16:20:00Z",
   "dateRange": {
     "start": "2026-04-01",
-    "end": "2026-11-21"
+    "end": "2026-12-07"
   }
 }
