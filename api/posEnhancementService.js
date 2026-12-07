@@ -1274,6 +1274,117 @@ function getDeltaSyncStatus() {
 }
 
 
+// =========================================================================
+// 9. ZERO-BASELINE PHYSICAL INVENTORY AUDIT & SHOP VALUATION STORAGE
+// =========================================================================
+function getInventoryAuditState() {
+  const def = {
+    defaultMarginPct: 15,
+    items: {},
+    history: [],
+    updatedAt: null
+  };
+  const data = readRuntimeJson('inventory_audit.json', def);
+  if (!data || typeof data !== 'object') return def;
+  return {
+    defaultMarginPct: Number.isFinite(Number(data.defaultMarginPct)) ? Number(data.defaultMarginPct) : 15,
+    items: (data.items && typeof data.items === 'object') ? data.items : {},
+    history: Array.isArray(data.history) ? data.history : [],
+    updatedAt: data.updatedAt || null
+  };
+}
+
+function saveInventoryAuditUpdate(payload = {}) {
+  const state = getInventoryAuditState();
+  const nowIso = new Date().toISOString();
+  const actor = String(payload.actor || 'admin').slice(0, 60);
+
+  if (payload.defaultMarginPct !== undefined && Number.isFinite(Number(payload.defaultMarginPct))) {
+    state.defaultMarginPct = Math.max(0, Math.min(80, Number(payload.defaultMarginPct)));
+  }
+
+  if (payload.resetAll === true) {
+    state.items = {};
+    state.updatedAt = nowIso;
+    state.history.unshift({
+      type: 'RESET_ALL_ZERO',
+      actor,
+      timestamp: nowIso,
+      note: 'Reset all product quantities to zero baseline'
+    });
+    state.history = state.history.slice(0, 500);
+    writeRuntimeJson('inventory_audit.json', state);
+    return { success: true, state, count: 0 };
+  }
+
+  const upsertOne = (pid, entry) => {
+    const idKey = String(pid || '').trim();
+    if (!idKey) return;
+    const qty = Math.max(0, Number(entry.qty || 0));
+    const sellPrice = Math.max(0, Number(entry.sellPrice || 0));
+    const mrp = Math.max(0, Number(entry.mrp || sellPrice));
+    const hasCustomCost = entry.costPrice !== null && entry.costPrice !== undefined && entry.costPrice !== '';
+    const costPrice = hasCustomCost ? Math.max(0, Number(entry.costPrice)) : null;
+    const note = entry.note ? String(entry.note).slice(0, 140) : '';
+
+    const prevQty = state.items[idKey] ? Number(state.items[idKey].qty || 0) : 0;
+
+    if (qty === 0 && costPrice === null && !note) {
+      delete state.items[idKey];
+    } else {
+      state.items[idKey] = {
+        id: idKey,
+        title: entry.title ? String(entry.title).slice(0, 140) : (state.items[idKey]?.title || ''),
+        category: entry.category ? String(entry.category).slice(0, 80) : (state.items[idKey]?.category || ''),
+        qty,
+        costPrice,
+        sellPrice,
+        mrp,
+        note,
+        updatedAt: nowIso,
+        updatedBy: actor
+      };
+    }
+
+    if (prevQty !== qty || costPrice !== null) {
+      state.history.unshift({
+        type: 'COUNT_UPDATE',
+        id: idKey,
+        title: entry.title ? String(entry.title).slice(0, 100) : '',
+        prevQty,
+        newQty: qty,
+        costPrice,
+        sellPrice,
+        actor,
+        timestamp: nowIso
+      });
+    }
+  };
+
+  if (Array.isArray(payload.itemsBulk)) {
+    for (const row of payload.itemsBulk) {
+      if (row && (row.productId || row.id)) {
+        upsertOne(row.productId || row.id, row);
+      }
+    }
+  } else if (payload.items && typeof payload.items === 'object' && !payload.productId) {
+    for (const [k, row] of Object.entries(payload.items)) {
+      if (row) upsertOne(k, row);
+    }
+  } else if (payload.productId) {
+    upsertOne(payload.productId, payload);
+  }
+
+  state.history = state.history.slice(0, 500);
+  state.updatedAt = nowIso;
+  writeRuntimeJson('inventory_audit.json', state);
+  return {
+    success: true,
+    state,
+    count: Object.keys(state.items).length
+  };
+}
+
 module.exports = {
   syncPushSales,
   syncPullOnlineOrders,
@@ -1298,5 +1409,7 @@ module.exports = {
   getWhatsAppDispatchLog,
   getPerishableDynamicMarkdowns,
   processOfflineDeltaBatch,
-  getDeltaSyncStatus
+  getDeltaSyncStatus,
+  getInventoryAuditState,
+  saveInventoryAuditUpdate
 };

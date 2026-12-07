@@ -15,6 +15,7 @@ const MIME = {
 
 const analytics = require('./analyticsService');
 const hypermarketBackend = require('./hypermarketBackend');
+const posEnhancement = require('./posEnhancementService');
 const { applySecurityAndCorsHeaders, isAuthorizedAdmin, getPaginatedCatalog } = require('./securityAndCatalogHelper');
 
 const server = http.createServer((req, res) => {
@@ -192,6 +193,37 @@ if (reqPath === '/api/pos/status') {
     const result = getPaginatedCatalog(queryParams);
     res.writeHead(200, { 'Content-Type': 'application/json', 'Cache-Control': 'public, max-age=60' });
     res.end(JSON.stringify(result));
+    return;
+  }
+
+  // Zero-Baseline Physical Inventory Audit & Valuation Manager API
+  if (reqPath === '/api/inventory-audit' && req.method === 'GET') {
+    const state = posEnhancement.getInventoryAuditState();
+    res.writeHead(200, { 'Content-Type': 'application/json' });
+    res.end(JSON.stringify({ success: true, ...state }));
+    return;
+  }
+
+  if (reqPath === '/api/inventory-audit' && req.method === 'POST') {
+    let body = '';
+    req.on('data', chunk => body += chunk);
+    req.on('end', () => {
+      try {
+        const parsed = JSON.parse(body || '{}');
+        const okAdmin = isAuthorizedAdmin(req, (parsed.authUser && parsed.authUser.toLowerCase() === 'admin') ? parsed.authPass : '');
+        if (!okAdmin) {
+          res.writeHead(401, { 'Content-Type': 'application/json' });
+          res.end(JSON.stringify({ error: 'Unauthorized: Administrator authentication required' }));
+          return;
+        }
+        const result = posEnhancement.saveInventoryAuditUpdate(parsed);
+        res.writeHead(200, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify(result));
+      } catch (e) {
+        res.writeHead(400, { 'Content-Type': 'application/json' });
+        res.end(JSON.stringify({ error: e.message }));
+      }
+    });
     return;
   }
 
@@ -962,7 +994,6 @@ if (reqPath === '/api/pos/status') {
   // ══════════════════════════════════════════════════════════════════
   // RETAIL POS ENHANCEMENTS API SUITE
   // ══════════════════════════════════════════════════════════════════
-  const posEnhancement = require('./posEnhancementService');
 
   // Live Customer Online Purchases Stream & Management
   if (reqPath === '/api/orders' && req.method === 'GET') {
@@ -1319,6 +1350,8 @@ if (reqPath === '/api/pos/status') {
     '/product-images': '/product-images.html',
     '/image-studio': '/product-images.html',
     '/studio': '/product-images.html',
+    '/inventory-audit': '/inventory-audit.html',
+    '/stock-audit': '/inventory-audit.html',
     '/marketing': '/marketing.html',
     '/sns-marketing': '/marketing.html',
     '/sns': '/marketing.html',

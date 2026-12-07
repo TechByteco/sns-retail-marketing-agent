@@ -1430,6 +1430,35 @@ if (reqPath === '/api/pos/status') {
       }
     }
 
+    if (reqPath === '/api/inventory-audit' && req.method === 'GET') {
+      try {
+        const state = (posEnhancement && typeof posEnhancement.getInventoryAuditState === 'function')
+          ? posEnhancement.getInventoryAuditState()
+          : { defaultMarginPct: 15, items: {}, history: [], updatedAt: null };
+        return sendJson(200, { success: true, ...state });
+      } catch (err) {
+        return sendJson(500, { success: false, error: err.message });
+      }
+    }
+
+    if (reqPath === '/api/inventory-audit' && req.method === 'POST') {
+      try {
+        const parsed = await getBody();
+        const isValidAdmin = (secHelper && typeof secHelper.isAuthorizedAdmin === 'function')
+          ? secHelper.isAuthorizedAdmin(req, (parsed.authUser && parsed.authUser.toLowerCase() === 'admin') ? parsed.authPass : '')
+          : false;
+        if (!isValidAdmin) {
+          return sendJson(401, { error: 'Unauthorized: Administrator authentication required' });
+        }
+        if (posEnhancement && typeof posEnhancement.saveInventoryAuditUpdate === 'function') {
+          return sendJson(200, posEnhancement.saveInventoryAuditUpdate(parsed));
+        }
+        return sendJson(500, { success: false, error: 'Inventory audit service unavailable' });
+      } catch (err) {
+        return sendJson(400, { success: false, error: err.message });
+      }
+    }
+
     if (reqPath === '/api/sync/delta' && req.method === 'GET') {
       try {
         if (posEnhancement && typeof posEnhancement.getDeltaSyncStatus === 'function') {

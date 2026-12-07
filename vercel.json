@@ -108,6 +108,14 @@
     {
       "source": "/deck",
       "destination": "/presentation.html"
+    },
+    {
+      "source": "/inventory-audit",
+      "destination": "/inventory-audit.html"
+    },
+    {
+      "source": "/stock-audit",
+      "destination": "/inventory-audit.html"
     }
   ],
   "functions": {
