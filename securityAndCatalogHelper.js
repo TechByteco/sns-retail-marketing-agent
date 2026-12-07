@@ -10,9 +10,11 @@ const crypto = require('crypto');
 const ALLOWED_ORIGIN_PATTERNS = [
   /^https:\/\/rani-hyper-market(-[a-z0-9-]+)?\.vercel\.app$/i,
   /^https:\/\/rani-hyper-market-[a-z0-9]+-saali\.vercel\.app$/i,
+  /^https:\/\/(www\.)?ranihypermarket\.com$/i,
+  /^https:\/\/[a-z0-9.-]+\.ts\.net(:\d+)?$/i,
   /^http:\/\/localhost(:\d+)?$/i,
   /^http:\/\/127\.0\.0\.1(:\d+)?$/i,
-  /^http:\/\/(192\.168|10\.)\d+\.\d+(:\d+)?$/i
+  /^http:\/\/(192\.168|10\.|100\.)\d+\.\d+(:\d+)?$/i
 ];
 
 function isAllowedOrigin(origin) {
