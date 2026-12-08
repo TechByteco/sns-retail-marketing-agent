@@ -1275,27 +1275,366 @@ function getDeltaSyncStatus() {
 
 
 // =========================================================================
-// 9. ZERO-BASELINE PHYSICAL INVENTORY AUDIT & SHOP VALUATION STORAGE
+// 9. ZERO-BASELINE PHYSICAL INVENTORY AUDIT & DURABLE SUPABASE CLOUD SYNC
 // =========================================================================
-function getInventoryAuditState() {
+const INVENTORY_AUDIT_SLUG = process.env.INVENTORY_AUDIT_SLUG || 'rani-inventory-audit-v1';
+const INVENTORY_AUDIT_ROW_NAME = 'Rani Inventory Audit v1';
+const _auditCloudCache = {
+  lastPullAt: 0,
+  lastFailAt: 0,
+  lastCloudSynced: false
+};
+
+function parseIsoMs(ts) {
+  if (!ts) return 0;
+  const ms = Date.parse(ts);
+  return Number.isFinite(ms) ? ms : 0;
+}
+
+function normalizeInventoryAuditState(data) {
   const def = {
     defaultMarginPct: 15,
     items: {},
+    deletedItems: {},
     history: [],
-    updatedAt: null
+    updatedAt: null,
+    resetAt: null
   };
-  const data = readRuntimeJson('inventory_audit.json', def);
   if (!data || typeof data !== 'object') return def;
   return {
-    defaultMarginPct: Number.isFinite(Number(data.defaultMarginPct)) ? Number(data.defaultMarginPct) : 15,
-    items: (data.items && typeof data.items === 'object') ? data.items : {},
-    history: Array.isArray(data.history) ? data.history : [],
-    updatedAt: data.updatedAt || null
+    defaultMarginPct: Number.isFinite(Number(data.defaultMarginPct))
+      ? Math.max(0, Math.min(80, Number(data.defaultMarginPct)))
+      : 15,
+    items: (data.items && typeof data.items === 'object' && !Array.isArray(data.items)) ? data.items : {},
+    deletedItems: (data.deletedItems && typeof data.deletedItems === 'object' && !Array.isArray(data.deletedItems))
+      ? data.deletedItems
+      : {},
+    history: Array.isArray(data.history) ? data.history.slice(0, 500) : [],
+    updatedAt: data.updatedAt || null,
+    resetAt: data.resetAt || null
+  };
+}
+
+/**
+ * Merges two inventory audit states per productId using latest updatedAt timestamp,
+ * honoring resetAt and per-item deletedItems tombstones while keeping uncounted SKUs at 0.
+ */
+function mergeInventoryAuditStates(localRaw, remoteRaw) {
+  const local = normalizeInventoryAuditState(localRaw);
+  const remote = normalizeInventoryAuditState(remoteRaw);
+
+  const localResetMs = parseIsoMs(local.resetAt);
+  const remoteResetMs = parseIsoMs(remote.resetAt);
+  const resetMs = Math.max(localResetMs, remoteResetMs);
+  const resetAt = resetMs > 0 ? new Date(resetMs).toISOString() : null;
+
+  const deletedItems = {};
+  for (const src of [remote.deletedItems, local.deletedItems]) {
+    for (const [pid, ts] of Object.entries(src || {})) {
+      const ms = parseIsoMs(ts);
+      if (ms > resetMs && ms >= parseIsoMs(deletedItems[pid])) {
+        deletedItems[pid] = new Date(ms).toISOString();
+      }
+    }
+  }
+
+  const items = {};
+  const allPids = new Set([...Object.keys(remote.items || {}), ...Object.keys(local.items || {})]);
+  let maxItemMs = 0;
+
+  for (const pid of allPids) {
+    const rEntry = remote.items[pid];
+    const lEntry = local.items[pid];
+    const rMs = rEntry ? parseIsoMs(rEntry.updatedAt) : -1;
+    const lMs = lEntry ? parseIsoMs(lEntry.updatedAt) : -1;
+
+    const winner = lMs >= rMs ? (lEntry || rEntry) : (rEntry || lEntry);
+    if (!winner || typeof winner !== 'object') continue;
+
+    const winMs = parseIsoMs(winner.updatedAt);
+    if (resetMs > 0 && winMs <= resetMs) continue;
+
+    const delMs = parseIsoMs(deletedItems[pid]);
+    if (delMs > 0 && winMs <= delMs) continue;
+
+    const qty = Math.max(0, Number(winner.qty || 0));
+    const hasCustomCost = winner.costPrice !== null && winner.costPrice !== undefined && winner.costPrice !== '';
+    const costPrice = hasCustomCost ? Math.max(0, Number(winner.costPrice)) : null;
+    const note = winner.note ? String(winner.note).slice(0, 140) : '';
+
+    if (qty === 0 && costPrice === null && !note) continue;
+
+    items[pid] = {
+      id: String(pid),
+      title: winner.title ? String(winner.title).slice(0, 140) : '',
+      category: winner.category ? String(winner.category).slice(0, 80) : '',
+      qty,
+      costPrice,
+      sellPrice: Math.max(0, Number(winner.sellPrice || 0)),
+      mrp: Math.max(0, Number(winner.mrp || winner.sellPrice || 0)),
+      note,
+      updatedAt: winMs > 0 ? new Date(winMs).toISOString() : (winner.updatedAt || null),
+      updatedBy: winner.updatedBy ? String(winner.updatedBy).slice(0, 60) : 'admin'
+    };
+    if (winMs > maxItemMs) maxItemMs = winMs;
+  }
+
+  // Cap tombstones to 1000 most recent entries to keep cloud row compact
+  const delEntries = Object.entries(deletedItems);
+  if (delEntries.length > 1000) {
+    delEntries.sort((a, b) => parseIsoMs(b[1]) - parseIsoMs(a[1]));
+    for (const [k] of delEntries.slice(1000)) {
+      delete deletedItems[k];
+    }
+  }
+
+  const histSeen = new Set();
+  const history = [];
+  for (const h of [...(local.history || []), ...(remote.history || [])]) {
+    if (!h || typeof h !== 'object') continue;
+    const key = `${h.timestamp || ''}|${h.type || ''}|${h.id || ''}|${h.newQty ?? ''}`;
+    if (histSeen.has(key)) continue;
+    histSeen.add(key);
+    history.push(h);
+  }
+  history.sort((a, b) => parseIsoMs(b.timestamp) - parseIsoMs(a.timestamp));
+
+  const localUpdMs = parseIsoMs(local.updatedAt);
+  const remoteUpdMs = parseIsoMs(remote.updatedAt);
+  const defaultMarginPct = localUpdMs >= remoteUpdMs ? local.defaultMarginPct : remote.defaultMarginPct;
+  const maxUpdMs = Math.max(localUpdMs, remoteUpdMs, resetMs, maxItemMs);
+
+  return {
+    defaultMarginPct,
+    items,
+    deletedItems,
+    history: history.slice(0, 500),
+    updatedAt: maxUpdMs > 0 ? new Date(maxUpdMs).toISOString() : null,
+    resetAt
+  };
+}
+
+function buildCompactCloudState(state) {
+  const norm = normalizeInventoryAuditState(state);
+  return {
+    defaultMarginPct: norm.defaultMarginPct,
+    items: norm.items,
+    deletedItems: norm.deletedItems,
+    history: norm.history.slice(0, 200),
+    updatedAt: norm.updatedAt,
+    resetAt: norm.resetAt
+  };
+}
+
+function runSupabaseAuditSyncOp(mode, statePayload = null) {
+  if (process.env.INVENTORY_AUDIT_DISABLE_CLOUD === '1' || !SUPABASE_URL || !SUPABASE_KEY) {
+    return { ok: false, skipped: true };
+  }
+  const now = Date.now();
+  if (_auditCloudCache.lastFailAt && (now - _auditCloudCache.lastFailAt) < 30000) {
+    return { ok: false, backoff: true };
+  }
+
+  try {
+    const { execFileSync } = require('child_process');
+    const childCode = `
+      const https = require('https');
+      const fs = require('fs');
+      const cfg = JSON.parse(fs.readFileSync(0, 'utf8'));
+      const u = new URL(cfg.url);
+      function done(obj) { process.stdout.write(JSON.stringify(obj)); }
+      if (cfg.mode === 'pull') {
+        const path = '/rest/v1/categories?slug=eq.' + encodeURIComponent(cfg.slug) + '&select=slug,image_url,created_at&limit=1';
+        const req = https.get({
+          hostname: u.hostname, port: 443, path, timeout: 2200,
+          headers: { apikey: cfg.key, Authorization: 'Bearer ' + cfg.key }
+        }, (res) => {
+          let body = '';
+          res.on('data', c => body += c);
+          res.on('end', () => {
+            if (res.statusCode < 200 || res.statusCode >= 300) {
+              return done({ ok: false, statusCode: res.statusCode });
+            }
+            try {
+              const rows = JSON.parse(body);
+              if (Array.isArray(rows) && rows[0] && rows[0].image_url) {
+                const parsed = JSON.parse(rows[0].image_url);
+                return done({ ok: true, remoteState: parsed });
+              }
+              return done({ ok: true, remoteState: null });
+            } catch (e) {
+              return done({ ok: false, error: e.message });
+            }
+          });
+        });
+        req.on('timeout', () => { req.destroy(); done({ ok: false, error: 'timeout' }); });
+        req.on('error', (e) => done({ ok: false, error: e.message }));
+      } else if (cfg.mode === 'push') {
+        const postData = JSON.stringify({
+          name: cfg.name,
+          slug: cfg.slug,
+          image_url: JSON.stringify(cfg.state)
+        });
+        const req = https.request({
+          hostname: u.hostname, port: 443,
+          path: '/rest/v1/categories?on_conflict=slug',
+          method: 'POST', timeout: 2500,
+          headers: {
+            apikey: cfg.key,
+            Authorization: 'Bearer ' + cfg.key,
+            'Content-Type': 'application/json',
+            'Prefer': 'resolution=merge-duplicates,return=minimal',
+            'Content-Length': Buffer.byteLength(postData)
+          }
+        }, (res) => {
+          let body = '';
+          res.on('data', c => body += c);
+          res.on('end', () => done({ ok: res.statusCode >= 200 && res.statusCode < 300, statusCode: res.statusCode }));
+        });
+        req.on('timeout', () => { req.destroy(); done({ ok: false, error: 'timeout' }); });
+        req.on('error', (e) => done({ ok: false, error: e.message }));
+        req.write(postData);
+        req.end();
+      }
+    `;
+    const input = JSON.stringify({
+      mode,
+      url: SUPABASE_URL,
+      key: SUPABASE_KEY,
+      slug: INVENTORY_AUDIT_SLUG,
+      name: INVENTORY_AUDIT_ROW_NAME,
+      state: statePayload ? buildCompactCloudState(statePayload) : null
+    });
+    const out = execFileSync(process.execPath, ['-e', childCode], {
+      input,
+      encoding: 'utf8',
+      timeout: 3200,
+      maxBuffer: 8 * 1024 * 1024
+    });
+    const parsed = JSON.parse(out || '{}');
+    if (parsed.ok) {
+      _auditCloudCache.lastFailAt = 0;
+      _auditCloudCache.lastCloudSynced = true;
+      return parsed;
+    }
+    _auditCloudCache.lastFailAt = Date.now();
+    _auditCloudCache.lastCloudSynced = false;
+    return parsed;
+  } catch (e) {
+    _auditCloudCache.lastFailAt = Date.now();
+    _auditCloudCache.lastCloudSynced = false;
+    return { ok: false, error: e.message };
+  }
+}
+
+async function pullInventoryAuditFromSupabase() {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return { ok: false, error: 'Supabase not configured' };
+  return new Promise((resolve) => {
+    const reqUrl = `${SUPABASE_URL}/rest/v1/categories?slug=eq.${encodeURIComponent(INVENTORY_AUDIT_SLUG)}&select=slug,image_url,created_at&limit=1`;
+    const req = https.get(reqUrl, {
+      headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${SUPABASE_KEY}` },
+      timeout: 4000
+    }, (res) => {
+      let body = '';
+      res.on('data', c => body += c);
+      res.on('end', () => {
+        if (res.statusCode < 200 || res.statusCode >= 300) {
+          return resolve({ ok: false, statusCode: res.statusCode });
+        }
+        try {
+          const rows = JSON.parse(body);
+          const remoteState = (Array.isArray(rows) && rows[0] && rows[0].image_url)
+            ? JSON.parse(rows[0].image_url)
+            : null;
+          resolve({ ok: true, remoteState });
+        } catch (e) {
+          resolve({ ok: false, error: e.message });
+        }
+      });
+    });
+    req.on('timeout', () => { req.destroy(); resolve({ ok: false, error: 'timeout' }); });
+    req.on('error', (e) => resolve({ ok: false, error: e.message }));
+  });
+}
+
+async function pushInventoryAuditToSupabase(state) {
+  if (!SUPABASE_URL || !SUPABASE_KEY) return { ok: false, error: 'Supabase not configured' };
+  const postData = JSON.stringify({
+    name: INVENTORY_AUDIT_ROW_NAME,
+    slug: INVENTORY_AUDIT_SLUG,
+    image_url: JSON.stringify(buildCompactCloudState(state))
+  });
+  const url = new URL(`${SUPABASE_URL}/rest/v1/categories?on_conflict=slug`);
+  return new Promise((resolve) => {
+    const req = https.request({
+      hostname: url.hostname,
+      port: 443,
+      path: url.pathname + url.search,
+      method: 'POST',
+      timeout: 5000,
+      headers: {
+        apikey: SUPABASE_KEY,
+        Authorization: `Bearer ${SUPABASE_KEY}`,
+        'Content-Type': 'application/json',
+        'Prefer': 'resolution=merge-duplicates,return=minimal',
+        'Content-Length': Buffer.byteLength(postData)
+      }
+    }, (res) => {
+      let body = '';
+      res.on('data', c => body += c);
+      res.on('end', () => resolve({ ok: res.statusCode >= 200 && res.statusCode < 300, statusCode: res.statusCode }));
+    });
+    req.on('timeout', () => { req.destroy(); resolve({ ok: false, error: 'timeout' }); });
+    req.on('error', (e) => resolve({ ok: false, error: e.message }));
+    req.write(postData);
+    req.end();
+  });
+}
+
+function getInventoryAuditState(options = {}) {
+  const localState = normalizeInventoryAuditState(readRuntimeJson('inventory_audit.json', null));
+  const opts = (options && typeof options === 'object') ? options : {};
+  const now = Date.now();
+  const shouldPull = !opts.localOnly && (opts.forceSync || (now - _auditCloudCache.lastPullAt > 3000));
+
+  let state = localState;
+  let cloudSynced = _auditCloudCache.lastCloudSynced;
+
+  if (shouldPull) {
+    _auditCloudCache.lastPullAt = now;
+    const pullRes = runSupabaseAuditSyncOp('pull');
+    if (pullRes && pullRes.ok) {
+      cloudSynced = true;
+      if (pullRes.remoteState) {
+        state = mergeInventoryAuditStates(localState, pullRes.remoteState);
+        if (JSON.stringify(state.items) !== JSON.stringify(localState.items) ||
+            state.updatedAt !== localState.updatedAt ||
+            state.resetAt !== localState.resetAt) {
+          writeRuntimeJson('inventory_audit.json', state);
+        }
+      }
+    } else if (!pullRes?.backoff && !pullRes?.skipped) {
+      cloudSynced = false;
+    }
+  }
+
+  return {
+    defaultMarginPct: state.defaultMarginPct,
+    items: state.items,
+    deletedItems: state.deletedItems,
+    history: state.history,
+    updatedAt: state.updatedAt,
+    resetAt: state.resetAt,
+    cloudSynced
   };
 }
 
 function saveInventoryAuditUpdate(payload = {}) {
-  const state = getInventoryAuditState();
+  const skipCloud = Boolean(payload && payload.skipCloudSync);
+  const state = normalizeInventoryAuditState(getInventoryAuditState({
+    localOnly: skipCloud,
+    forceSync: !skipCloud
+  }));
   const nowIso = new Date().toISOString();
   const actor = String(payload.actor || 'admin').slice(0, 60);
 
@@ -1305,6 +1644,8 @@ function saveInventoryAuditUpdate(payload = {}) {
 
   if (payload.resetAll === true) {
     state.items = {};
+    state.deletedItems = {};
+    state.resetAt = nowIso;
     state.updatedAt = nowIso;
     state.history.unshift({
       type: 'RESET_ALL_ZERO',
@@ -1314,12 +1655,30 @@ function saveInventoryAuditUpdate(payload = {}) {
     });
     state.history = state.history.slice(0, 500);
     writeRuntimeJson('inventory_audit.json', state);
-    return { success: true, state, count: 0 };
+    const pushRes = skipCloud ? { ok: false } : runSupabaseAuditSyncOp('push', state);
+    return { success: true, state, count: 0, cloudSynced: Boolean(pushRes && pushRes.ok) };
   }
 
   const upsertOne = (pid, entry) => {
     const idKey = String(pid || '').trim();
-    if (!idKey) return;
+    if (!idKey || !entry || typeof entry !== 'object') return;
+
+    const entryMs = parseIsoMs(entry.updatedAt);
+    const entryUpdatedAt = entryMs > 0 ? new Date(entryMs).toISOString() : nowIso;
+    const effectiveMs = parseIsoMs(entryUpdatedAt);
+
+    // Honor newer reset or newer remote/local item timestamp unless forced
+    if (!payload.forceOverwrite) {
+      const resetMs = parseIsoMs(state.resetAt);
+      if (resetMs > 0 && effectiveMs <= resetMs) return;
+
+      const existing = state.items[idKey];
+      if (existing && parseIsoMs(existing.updatedAt) > effectiveMs) return;
+
+      const deletedMs = parseIsoMs(state.deletedItems[idKey]);
+      if (deletedMs > effectiveMs) return;
+    }
+
     const qty = Math.max(0, Number(entry.qty || 0));
     const sellPrice = Math.max(0, Number(entry.sellPrice || 0));
     const mrp = Math.max(0, Number(entry.mrp || sellPrice));
@@ -1331,6 +1690,7 @@ function saveInventoryAuditUpdate(payload = {}) {
 
     if (qty === 0 && costPrice === null && !note) {
       delete state.items[idKey];
+      state.deletedItems[idKey] = entryUpdatedAt;
     } else {
       state.items[idKey] = {
         id: idKey,
@@ -1341,9 +1701,12 @@ function saveInventoryAuditUpdate(payload = {}) {
         sellPrice,
         mrp,
         note,
-        updatedAt: nowIso,
-        updatedBy: actor
+        updatedAt: entryUpdatedAt,
+        updatedBy: entry.updatedBy ? String(entry.updatedBy).slice(0, 60) : actor
       };
+      if (state.deletedItems && parseIsoMs(state.deletedItems[idKey]) <= effectiveMs) {
+        delete state.deletedItems[idKey];
+      }
     }
 
     if (prevQty !== qty || costPrice !== null) {
@@ -1356,10 +1719,24 @@ function saveInventoryAuditUpdate(payload = {}) {
         costPrice,
         sellPrice,
         actor,
-        timestamp: nowIso
+        timestamp: entryUpdatedAt
       });
     }
   };
+
+  if (payload.deletedItems && typeof payload.deletedItems === 'object') {
+    const resetMs = parseIsoMs(state.resetAt);
+    for (const [k, ts] of Object.entries(payload.deletedItems)) {
+      const delMs = parseIsoMs(ts);
+      if (delMs <= resetMs) continue;
+      if (delMs > parseIsoMs(state.deletedItems[k])) {
+        state.deletedItems[k] = new Date(delMs).toISOString();
+      }
+      if (state.items[k] && parseIsoMs(state.items[k].updatedAt) <= delMs) {
+        delete state.items[k];
+      }
+    }
+  }
 
   if (Array.isArray(payload.itemsBulk)) {
     for (const row of payload.itemsBulk) {
@@ -1376,12 +1753,19 @@ function saveInventoryAuditUpdate(payload = {}) {
   }
 
   state.history = state.history.slice(0, 500);
-  state.updatedAt = nowIso;
+  const currentUpdMs = parseIsoMs(state.updatedAt);
+  state.updatedAt = Math.max(currentUpdMs, Date.parse(nowIso)) === Date.parse(nowIso) ? nowIso : state.updatedAt;
   writeRuntimeJson('inventory_audit.json', state);
+
+  const pushRes = skipCloud ? { ok: false } : runSupabaseAuditSyncOp('push', state);
+  const cloudSynced = Boolean(pushRes && pushRes.ok);
+  if (cloudSynced) _auditCloudCache.lastPullAt = Date.now();
+
   return {
     success: true,
     state,
-    count: Object.keys(state.items).length
+    count: Object.keys(state.items).length,
+    cloudSynced
   };
 }
 
@@ -1411,5 +1795,8 @@ module.exports = {
   processOfflineDeltaBatch,
   getDeltaSyncStatus,
   getInventoryAuditState,
-  saveInventoryAuditUpdate
+  saveInventoryAuditUpdate,
+  mergeInventoryAuditStates,
+  pullInventoryAuditFromSupabase,
+  pushInventoryAuditToSupabase
 };

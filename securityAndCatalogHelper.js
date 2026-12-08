@@ -46,6 +46,20 @@ function safeEqual(a, b) {
   return crypto.timingSafeEqual(bufA, bufB);
 }
 
+function isUsingDefaultAdminKey() {
+  const configuredKey = (process.env.ADMIN_API_KEY || process.env.RANI_ADMIN_KEY || '').trim();
+  return !configuredKey || configuredKey === 'admin123';
+}
+
+function getSecurityStatus() {
+  const usingDefaultAdminKey = isUsingDefaultAdminKey();
+  return {
+    usingDefaultAdminKey,
+    envConfigured: !usingDefaultAdminKey,
+    permissionsPolicyCameraSelf: true
+  };
+}
+
 function isAuthorizedAdmin(req, bodyKey = '') {
   const expectedKey = process.env.ADMIN_API_KEY || process.env.RANI_ADMIN_KEY || 'admin123';
   const headerKey = (req.headers && req.headers['x-admin-key']) || '';
@@ -147,5 +161,7 @@ module.exports = {
   isAllowedOrigin,
   applySecurityAndCorsHeaders,
   isAuthorizedAdmin,
+  isUsingDefaultAdminKey,
+  getSecurityStatus,
   getPaginatedCatalog
 };

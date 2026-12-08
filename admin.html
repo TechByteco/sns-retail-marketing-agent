@@ -574,7 +574,22 @@
     <!-- MAIN CONTENT -->
     <main class="max-w-[1540px] mx-auto w-full px-4 sm:px-8 py-8 lg:py-10 flex-1 space-y-8 lg:space-y-10">
 
-      
+      <!-- SUBTLE ADMIN SECURITY KEY REMINDER BANNER (Vercel Domain Readiness) -->
+      <div id="admin-security-key-banner" class="hidden glass px-4 py-2.5 rounded-2xl border border-amber-300/80 bg-amber-50/85 text-amber-950 shadow-2xs flex items-center justify-between gap-3 text-xs">
+        <div class="flex items-center gap-2.5 min-w-0">
+          <span class="w-7 h-7 rounded-xl bg-amber-100 border border-amber-300 text-amber-700 flex items-center justify-center shrink-0">
+            <i class="fa-solid fa-shield-halved"></i>
+          </span>
+          <p class="font-medium leading-snug">
+            <strong class="font-black text-amber-900">Production Security Check:</strong>
+            Configure <code class="px-1.5 py-0.5 rounded bg-amber-100/90 border border-amber-300/70 font-mono text-[11px] font-bold">ADMIN_API_KEY</code> in Vercel Environment Variables before binding <strong class="font-bold">ranihypermarket.com</strong> (keeps admin endpoints protected while leaving camera barcode scanning enabled).
+          </p>
+        </div>
+        <button type="button" onclick="dismissAdminSecurityBanner()" class="px-2.5 py-1 rounded-lg bg-amber-100 hover:bg-amber-200 text-amber-900 font-bold text-[11px] shrink-0 transition cursor-pointer" title="Dismiss for this session">
+          Dismiss
+        </button>
+      </div>
+
       <!-- MODULE 1: ANALYTICS & REVENUE -->
       <div id="module-sec-analytics" class="space-y-8">
 <!-- LOCAL DESKTOP POS & CLOUD LIVE SYNC CARD -->
@@ -11689,6 +11704,30 @@ Please confirm delivery schedule to 77088 34547. Thank you!`;
       }
       if (aiLabelEl) aiLabelEl.textContent = 'AI ' + f.shortLabel + ' Stock Advice';
       if (pillEl) pillEl.textContent = f.icon + ' ' + f.shortLabel + ' Stock (' + f.shortDate + ')';
+    })();
+
+    function dismissAdminSecurityBanner() {
+      const b = document.getElementById('admin-security-key-banner');
+      if (b) b.classList.add('hidden');
+      try { sessionStorage.setItem('rhm_sec_banner_dismissed', '1'); } catch (e) {}
+    }
+
+    (async function checkAdminSecurityKeyStatus() {
+      const banner = document.getElementById('admin-security-key-banner');
+      if (!banner) return;
+      try {
+        if (sessionStorage.getItem('rhm_sec_banner_dismissed') === '1') return;
+      } catch (e) {}
+      try {
+        const res = await fetch('/api/admin/security-status');
+        if (res && res.ok) {
+          const data = await res.json();
+          if (data && data.usingDefaultAdminKey === false) {
+            return;
+          }
+        }
+      } catch (e) {}
+      banner.classList.remove('hidden');
     })();
   </script>
 
